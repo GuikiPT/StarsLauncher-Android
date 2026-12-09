@@ -1,0 +1,85 @@
+name: Sync Mojo
+
+# Brings the newest stable MojoLauncher release into the sync branch
+# and opens a pull request from sync into dev.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-mojo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'GuikiPT/StarsLauncher-Android'
+    runs-on: ubuntu-latest
+    env:
+      UPSTREAM: MojoLauncher/MojoLauncher
+    steps:
+      - name: Check token
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::error::Add a SYNC_TOKEN secret (fine-grained token with Contents, Pull requests and Workflows: read and write)."
+            exit 1
+          fi
+
+      - name: Find latest stable Mojo release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)
+          if [ -z "$tag" ]; then
+            echo "::error::Could not read the latest release of $UPSTREAM"
+            exit 1
+          fi
+          echo "Latest stable Mojo release: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout sync
+        uses: actions/checkout@v7
+        with:
+          ref: sync
+          fetch-depth: 0
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - name: Merge release into sync
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git remote add upstream "https://github.com/$UPSTREAM.git"
+          git fetch --no-tags upstream "refs/tags/$TAG:refs/tags/$TAG"
+          if git merge-base --is-ancestor "$TAG" HEAD; then
+            echo "sync already has $TAG"
+          else
+            git merge --ff-only "$TAG"
+            git push origin HEAD:sync
+            echo "sync moved to $TAG"
+          fi
+
+      - name: Open pull request into dev
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          git fetch origin dev
+          if [ "$(git rev-list --count origin/dev..HEAD)" -eq 0 ]; then
+            echo "dev already has everything from sync"
+            exit 0
+          fi
+          open=$(gh pr list --repo "$GITHUB_REPOSITORY" --base dev --head sync --state open --json number --jq 'length')
+          if [ "$open" -gt 0 ]; then
+            echo "A pull request from sync into dev is already open"
+            exit 0
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base dev --head sync \
+            --title "Mojo $TAG" \
+            --body "Merges MojoLauncher release [$TAG](https://github.com/$UPSTREAM/releases/tag/$TAG) into dev. Build and test before merging."
