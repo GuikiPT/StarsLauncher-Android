@@ -345,3 +345,5 @@ dependencies {
 
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 }
+
+apply from: 'stars.gradle'
