@@ -113,7 +113,7 @@
     <string name="option_do_not_show_again">Não mostrar de novo</string>
     <string name="loading_screen_title">Abrindo o Stars…</string>
     <string name="loading_screen_booted">Pronto - rodando em %1$s!</string>
-    <string name="loading_screen_warning">Isso pode levar até 1 minuto. Não feche o app.\nSe passar de 3 minutos, feche e abra o Stars de novo.</string>
+    <string name="loading_screen_warning">Isso pode demorar um pouco. Não feche o app.\nSe parecer travado, feche e abra o Stars de novo.\nSe acontecer sempre, o jogo pode estar pesado para este celular: tente fechar os outros apps antes de jogar.</string>
     <string name="preference_metadata_clear">Limpar cache de metadados</string>
     <string name="preference_metadata_clear_summary">Apaga o cache de metadados e recria. Use se o launcher não mostrar versões novas do jogo ou de modloaders</string>
     <string name="preference_metadata_clear_fail">Falha ao apagar o cache</string>
