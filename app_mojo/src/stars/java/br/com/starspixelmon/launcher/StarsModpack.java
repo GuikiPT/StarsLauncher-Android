@@ -136,7 +136,7 @@ final class StarsModpack {
         StarsConfig.EXECUTOR.execute(() -> {
             try {
                 download(activity, plan);
-                apply(plan);
+                apply(activity, plan);
             } catch (Exception e) {
                 Log.w(TAG, "Install failed", e);
                 finish(activity, () -> error(activity));
@@ -390,7 +390,7 @@ final class StarsModpack {
 
     // ---- Putting it in place --------------------------------------------------------------------
 
-    private static void apply(Plan plan) throws IOException, JSONException {
+    private static void apply(Context context, Plan plan) throws IOException, JSONException {
         File gameDir = new File(Tools.DIR_GAME_HOME, "instances/StarsPixelmon");
 
         // NeoForge version file, with the auto-join to the server.
@@ -432,6 +432,7 @@ final class StarsModpack {
         }
 
         disableEarlyWindow(gameDir);
+        StarsControls.install(context);
         selectInstance(gameDir, plan.versionId);
     }
 
@@ -469,7 +470,8 @@ final class StarsModpack {
         }
         for (Instance instance : Instances.loadAllInstances()) {
             if (!gameDir.equals(instance.getGameDirectory())) continue;
-            if (!versionId.equals(instance.versionId) || !INSTANCE_NAME.equals(instance.name)) {
+            boolean changed = StarsControls.select(instance);
+            if (changed || !versionId.equals(instance.versionId) || !INSTANCE_NAME.equals(instance.name)) {
                 instance.versionId = versionId;
                 instance.name = INSTANCE_NAME;
                 instance.write();
