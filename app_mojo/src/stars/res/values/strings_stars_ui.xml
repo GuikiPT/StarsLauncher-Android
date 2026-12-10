@@ -36,4 +36,14 @@
     <string name="stars_memory_msg">Para o Stars rodar, o seu celular precisa ter pelo menos %1$s GB de memória livre. Agora ele só tem %2$s GB livres.\n\nA memória (RAM) é onde o celular guarda tudo o que está usando no momento: os apps abertos e os jogos. O Stars precisa de pelo menos %1$s GB só para ele, e enquanto você joga pode precisar de ainda mais.\n\nQuando falta memória, o jogo pode ficar lento, travar, fechar sozinho ou nem abrir. Isso é um limite do celular, não um problema do servidor.\n\nPara liberar memória:\n• Feche os outros apps abertos (no botão de apps recentes)\n• Se não resolver, reinicie o celular e abra só o Stars\n\nSe mesmo assim faltar memória, este celular pode não ter memória suficiente para o Stars.</string>
     <string name="stars_memory_play">Jogar mesmo assim</string>
     <string name="stars_memory_cancel">Cancelar</string>
+    <!-- Modpack install on JOGAR (StarsModpack). -->
+    <string name="stars_pack_checking">Verificando o Stars…</string>
+    <string name="stars_pack_downloading">Baixando o Stars: %1$s (%2$s de %3$s)</string>
+    <string name="stars_pack_mobile_title">Você não está no Wi-Fi</string>
+    <string name="stars_pack_mobile_msg">Para jogar, o Stars precisa baixar %1$s. Isso só acontece na primeira vez e quando o servidor é atualizado.\n\nNos dados móveis isso pode gastar o seu plano de internet. Se puder, conecte no Wi-Fi antes.\n\nQuer baixar agora mesmo assim?</string>
+    <string name="stars_pack_mobile_yes">Baixar mesmo assim</string>
+    <string name="stars_pack_space_title">Falta espaço no celular</string>
+    <string name="stars_pack_space_msg">Para baixar o Stars, o celular precisa ter %1$s livres, mas só tem %2$s.\n\nApague fotos, vídeos ou apps que você não usa e toque em JOGAR de novo.</string>
+    <string name="stars_pack_error_title">Não deu para baixar o Stars</string>
+    <string name="stars_pack_error_msg">Não conseguimos baixar os arquivos do jogo. Veja se a internet está funcionando e toque em JOGAR de novo.\n\nO que já foi baixado não se perde: o download continua de onde parou.</string>
 </resources>

@@ -63,7 +63,7 @@ final class StarsFiles {
         return cm != null && cm.getActiveNetwork() != null && !cm.isActiveNetworkMetered();
     }
 
-    private static HttpURLConnection open(String url) throws IOException {
+    static HttpURLConnection open(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);

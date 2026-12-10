@@ -56,7 +56,7 @@ final class StarsMemory {
         return String.format(Locale.getDefault(), "%.1f", gb);
     }
 
-    private static boolean hasAccount() {
+    static boolean hasAccount() {
         try {
             return !Accounts.load().accounts.isEmpty();
         } catch (IOException e) {

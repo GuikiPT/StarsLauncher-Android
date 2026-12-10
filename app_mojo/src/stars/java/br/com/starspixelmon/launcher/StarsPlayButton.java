@@ -76,10 +76,32 @@ public class StarsPlayButton extends MineButton {
         return super.onTouchEvent(event);
     }
 
-    /** Before starting the game, explain it if the phone is short on free memory. */
+    /**
+     * JOGAR: with an account, first the low-memory check, then the Stars modpack is installed or
+     * updated, and only then Mojo starts the game. Without an account Mojo opens the login.
+     */
     @Override
     public boolean performClick() {
-        if (StarsMemory.warnIfLow(getContext(), super::performClick)) return true;
-        return super.performClick();
+        if (!StarsMemory.hasAccount()) return super.performClick();
+        if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
+        return true;
+    }
+
+    private void installThenPlay() {
+        android.app.Activity activity = findActivity();
+        if (activity == null) {
+            super.performClick();
+            return;
+        }
+        StarsModpack.prepare(activity, super::performClick);
+    }
+
+    private android.app.Activity findActivity() {
+        Context c = getContext();
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof android.app.Activity) return (android.app.Activity) c;
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
     }
 }
