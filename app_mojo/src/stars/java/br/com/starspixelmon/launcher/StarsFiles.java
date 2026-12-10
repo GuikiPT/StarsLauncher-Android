@@ -72,7 +72,16 @@ final class StarsFiles {
     }
 
     static String downloadText(String url) throws IOException {
+        return downloadText(url, 0);
+    }
+
+    /** Like downloadText(url), giving up after timeoutMs to connect and to read (0: the usual). */
+    static String downloadText(String url, int timeoutMs) throws IOException {
         HttpURLConnection c = open(url);
+        if (timeoutMs > 0) {
+            c.setConnectTimeout(timeoutMs);
+            c.setReadTimeout(timeoutMs);
+        }
         c.setUseCaches(false);
         c.setRequestProperty("Cache-Control", "no-cache");
         try {

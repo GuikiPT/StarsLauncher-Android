@@ -77,8 +77,9 @@ public class StarsPlayButton extends MineButton {
     }
 
     /**
-     * JOGAR: with an account, first the low-memory check, then the Stars modpack is installed or
-     * updated, and only then Mojo starts the game. Without an account Mojo opens the login.
+     * JOGAR: with an account, first a newer launcher is offered if there is one (StarsUpdater),
+     * then the low-memory check, then the Stars modpack is installed or updated, and only then
+     * Mojo starts the game. Without an account Mojo opens the login.
      */
     @Override
     public boolean performClick() {
@@ -88,8 +89,14 @@ public class StarsPlayButton extends MineButton {
             return true;
         }
         if (!StarsMemory.hasAccount()) return super.performClick();
-        if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
+        android.app.Activity activity = findActivity();
+        if (activity == null) memoryThenPlay();
+        else StarsUpdater.beforePlay(activity, this::memoryThenPlay);
         return true;
+    }
+
+    private void memoryThenPlay() {
+        if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
     }
 
     private void installThenPlay() {

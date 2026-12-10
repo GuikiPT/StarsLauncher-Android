@@ -28,8 +28,9 @@ import git.artdeell.mojo.R;
 /**
  * Launcher updates from GitHub Releases.
  *
- * When the launcher screen opens, the latest release (tag "v1.2.3") is compared with this app's
- * version. A newer one is downloaded (right away on Wi-Fi, after asking on mobile data), checked
+ * When the launcher screen opens, and again on JOGAR, the latest release (tag "v1.2.3") is compared
+ * with this app's version. On JOGAR a newer one is offered first ("update" or "play anyway"); the
+ * check gives up quickly, so no internet never stops the game. A newer one is downloaded (right away on Wi-Fi, after asking on mobile data), checked
  * against GitHub's SHA-256, and handed to Android's installer. Android always asks the player to
  * confirm an install; the first time it also asks to allow the Stars app to install apps.
  *
@@ -39,6 +40,7 @@ final class StarsUpdater {
     static final String LATEST_URL = "https://api.github.com/repos/GuikiPT/StarsLauncher-Android/releases/latest";
     private static final String TAG = "StarsUpdater";
     private static final String PROGRESS = "stars_update";
+    private static final String PLAY_PROGRESS = "stars_update_check";
     private static final String AUTHORITY_SUFFIX = ".stars-updates";
 
     private static final class Release {
@@ -47,7 +49,12 @@ final class StarsUpdater {
         File apk;
     }
 
-    private static boolean sChecked, sRunning, sWaitingForPermission;
+    /** How long JOGAR waits for GitHub before playing anyway. */
+    private static final int PLAY_CHECK_TIMEOUT_MS = 4000;
+
+    // sChecking: the check when the launcher opens; sDownloading: an update being downloaded;
+    // sPlayCheck: the check on JOGAR; sPlayTapped: JOGAR was used, so it offers updates from now on.
+    private static boolean sChecked, sChecking, sDownloading, sWaitingForPermission, sPlayCheck, sPlayTapped;
     private static Release sReady;
 
     private StarsUpdater() {}
@@ -61,9 +68,9 @@ final class StarsUpdater {
             if (canInstall(activity)) install(activity, sReady);
             return;
         }
-        if (sChecked || sRunning) return;
+        if (sChecked || sChecking) return;
         sChecked = true;
-        sRunning = true;
+        sChecking = true;
         Context app = activity.getApplicationContext();
         StarsConfig.EXECUTOR.execute(() -> {
             Release release = null;
@@ -74,29 +81,86 @@ final class StarsUpdater {
             }
             Release r = release;
             StarsConfig.MAIN.post(() -> {
-                sRunning = false;
-                if (r == null || activity.isFinishing()) return;
+                sChecking = false;
+                // JOGAR was tapped meanwhile: its own check offers the update (no second dialog).
+                if (r == null || sPlayTapped || activity.isFinishing()) return;
                 if (r.apk.isFile()) {
                     sReady = r;
                     askInstall(activity, r);
-                } else if (StarsFiles.isUnmetered(activity)) {
-                    download(activity, r);
                 } else {
-                    new AlertDialog.Builder(activity)
-                            .setTitle(R.string.stars_update_title)
-                            .setMessage(activity.getString(R.string.stars_update_mobile_msg,
-                                    version(r.tag), StarsModpack.size(r.size)))
-                            .setPositiveButton(R.string.stars_update_download, (d, w) -> download(activity, r))
-                            .setNegativeButton(R.string.stars_update_later, null)
-                            .show();
+                    update(activity, r);
                 }
             });
         });
     }
 
+    /**
+     * JOGAR: first a quick look for a newer launcher. If there is one, the player picks between
+     * updating and playing anyway; with none, or no answer from GitHub in time, the game starts.
+     */
+    static void beforePlay(Activity activity, Runnable play) {
+        if (activity.getPackageName().endsWith(".debug")) {
+            play.run(); // the debug app never updates
+            return;
+        }
+        // JOGAR tapped again while checking, or an update is downloading (it is offered when done):
+        // the game does not start. Tapping fast cannot skip the check.
+        if (sPlayCheck || sDownloading) return;
+        sPlayCheck = true;
+        sPlayTapped = true;
+        Context app = activity.getApplicationContext();
+        ProgressLayout.setProgress(PLAY_PROGRESS, 0, app.getString(R.string.stars_update_checking));
+        StarsConfig.EXECUTOR.execute(() -> {
+            Release release = null;
+            try {
+                release = latest(app, PLAY_CHECK_TIMEOUT_MS);
+            } catch (Exception e) {
+                Log.w(TAG, "Could not check for updates", e);
+            }
+            Release r = release;
+            StarsConfig.MAIN.post(() -> {
+                ProgressLayout.clearProgress(PLAY_PROGRESS);
+                sPlayCheck = false;
+                if (activity.isFinishing()) return;
+                if (r == null) {
+                    play.run();
+                    return;
+                }
+                new AlertDialog.Builder(activity)
+                        .setTitle(R.string.stars_update_title)
+                        .setMessage(activity.getString(R.string.stars_update_play_msg, version(r.tag)))
+                        .setPositiveButton(R.string.stars_update_now, (d, w) -> update(activity, r))
+                        .setNegativeButton(R.string.stars_update_play_anyway, (d, w) -> play.run())
+                        .show();
+            });
+        });
+    }
+
+    /** Installs the release if it is downloaded, else downloads it (asking first on mobile data). */
+    private static void update(Activity activity, Release r) {
+        if (r.apk.isFile()) {
+            sReady = r;
+            install(activity, r);
+        } else if (StarsFiles.isUnmetered(activity)) {
+            download(activity, r);
+        } else {
+            new AlertDialog.Builder(activity)
+                    .setTitle(R.string.stars_update_title)
+                    .setMessage(activity.getString(R.string.stars_update_mobile_msg,
+                            version(r.tag), StarsModpack.size(r.size)))
+                    .setPositiveButton(R.string.stars_update_download, (d, w) -> download(activity, r))
+                    .setNegativeButton(R.string.stars_update_later, null)
+                    .show();
+        }
+    }
+
     /** The latest release if it is newer than this app and has an APK, else null. */
     private static Release latest(Context context) throws Exception {
-        JSONObject json = new JSONObject(StarsFiles.downloadText(LATEST_URL));
+        return latest(context, 0);
+    }
+
+    private static Release latest(Context context, int timeoutMs) throws Exception {
+        JSONObject json = new JSONObject(StarsFiles.downloadText(LATEST_URL, timeoutMs));
         Release r = new Release();
         r.tag = json.getString("tag_name");
         r.code = versionCode(r.tag);
@@ -125,8 +189,8 @@ final class StarsUpdater {
     }
 
     private static void download(Activity activity, Release r) {
-        if (sRunning) return;
-        sRunning = true;
+        if (sDownloading) return;
+        sDownloading = true;
         Context app = activity.getApplicationContext();
         ProgressLayout.setProgress(PROGRESS, 0, app.getString(R.string.stars_update_downloading,
                 StarsModpack.size(0), StarsModpack.size(r.size)));
@@ -142,7 +206,7 @@ final class StarsUpdater {
             boolean done = ok;
             StarsConfig.MAIN.post(() -> {
                 ProgressLayout.clearProgress(PROGRESS);
-                sRunning = false;
+                sDownloading = false;
                 if (!done) return; // tried again the next time the launcher starts
                 sReady = r;
                 if (!activity.isFinishing()) askInstall(activity, r);
