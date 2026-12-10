@@ -10,6 +10,8 @@ import com.kdt.mcgui.AccountSpinner;
 
 import java.lang.reflect.Field;
 
+import git.artdeell.mojo.R;
+
 /**
  * Mojo's account picker on the desktop's account pill art. Mojo always draws a line under it;
  * here it only shows while logging in (or on a login error), as a progress bar.
@@ -114,6 +116,76 @@ public class StarsAccountSpinner extends AccountSpinner implements StarsDesignLa
             return true;
         }
         return super.performClick();
+    }
+
+    /**
+     * Mojo shows sign-in errors as technical dialogs ("Bad Request", Xbox error numbers, a stack
+     * trace). Kids play on Stars, so this shows what happened and what to do in plain words.
+     * The red line under the pill stays, as in Mojo.
+     */
+    @Override
+    public void onLoginError(Throwable error) {
+        android.util.Log.w("StarsLogin", "Sign-in failed", error);
+        try {
+            if (sPaint != null) ((android.graphics.Paint) sPaint.get(this)).setColor(android.graphics.Color.RED);
+        } catch (Exception ignored) {}
+        invalidate();
+
+        android.app.Activity activity = findActivity();
+        if (activity == null || activity.isFinishing()) return;
+        if (activity instanceof androidx.lifecycle.LifecycleOwner
+                && ((androidx.lifecycle.LifecycleOwner) activity).getLifecycle().getCurrentState()
+                != androidx.lifecycle.Lifecycle.State.RESUMED) return;
+        int[] text = messageFor(error);
+        new androidx.appcompat.app.AlertDialog.Builder(activity)
+                .setTitle(text[0])
+                .setMessage(text[1])
+                .setPositiveButton(R.string.stars_login_ok, null)
+                .show();
+    }
+
+    /** Title and message for a sign-in error. */
+    private static int[] messageFor(Throwable error) {
+        int mojo = mojoMessage(error);
+        if (mojo == R.string.xerr_no_account)
+            return new int[]{R.string.stars_login_no_minecraft_title, R.string.stars_login_no_minecraft};
+        if (mojo == R.string.mc_not_owned)
+            return new int[]{R.string.stars_login_no_profile_title, R.string.stars_login_no_profile};
+        if (mojo == R.string.xerr_child)
+            return new int[]{R.string.stars_login_child_title, R.string.stars_login_child};
+        if (mojo == R.string.xerr_adult_verification)
+            return new int[]{R.string.stars_login_adult_title, R.string.stars_login_adult};
+        if (mojo == R.string.xerr_not_available)
+            return new int[]{R.string.stars_login_country_title, R.string.stars_login_country};
+        if (mojo == R.string.microsoft_login_retry_later)
+            return new int[]{R.string.stars_login_wait_title, R.string.stars_login_wait};
+        for (Throwable t = error; t != null; t = t.getCause()) {
+            if (t instanceof java.net.UnknownHostException || t instanceof java.net.SocketTimeoutException
+                    || t instanceof java.net.ConnectException || t instanceof javax.net.ssl.SSLException)
+                return new int[]{R.string.stars_login_no_internet_title, R.string.stars_login_no_internet};
+        }
+        return new int[]{R.string.stars_login_failed_title, R.string.stars_login_failed};
+    }
+
+    /** The message Mojo picked for the error, or 0. */
+    private static int mojoMessage(Throwable error) {
+        if (!(error instanceof git.artdeell.mojo.utils.PresentableException)) return 0;
+        try {
+            Field f = git.artdeell.mojo.utils.PresentableException.class.getDeclaredField("mCauseSubtitle");
+            f.setAccessible(true);
+            return f.getInt(error);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private android.app.Activity findActivity() {
+        Context c = getContext();
+        while (c instanceof android.content.ContextWrapper) {
+            if (c instanceof android.app.Activity) return (android.app.Activity) c;
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
     }
 
     private boolean isIdle() {

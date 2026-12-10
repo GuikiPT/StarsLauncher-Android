@@ -13,4 +13,22 @@
     <string name="stars_ready">Pronto para explorar o Stars</string>
     <string name="stars_edit_instance">Editar instância</string>
     <string name="stars_tools">Ferramentas</string>
+    <!-- Sign-in errors, written for kids: what happened and what to do. -->
+    <string name="stars_login_ok">Entendi</string>
+    <string name="stars_login_no_internet_title">Sem internet</string>
+    <string name="stars_login_no_internet">Não conseguimos falar com a Microsoft. Veja se o Wi-Fi ou os dados móveis estão ligados e tente de novo.</string>
+    <string name="stars_login_no_minecraft_title">Essa conta não tem Minecraft</string>
+    <string name="stars_login_no_minecraft">A conta Microsoft que você usou não tem o Minecraft: Java Edition.\n\nSe você comprou o jogo, peça para um adulto entrar uma vez em minecraft.net com essa conta e depois tente de novo.\n\nSe não tem o jogo, você pode entrar com uma Conta Pirata.</string>
+    <string name="stars_login_no_profile_title">Falta criar seu nome de jogador</string>
+    <string name="stars_login_no_profile">Essa conta ainda não tem um nome de jogador no Minecraft: Java Edition.\n\nSe você joga pelo Xbox Game Pass ou acabou de comprar, peça para um adulto entrar em minecraft.net com essa conta e escolher um nome. Depois tente de novo.\n\nSe não tem o jogo, você pode entrar com uma Conta Pirata.</string>
+    <string name="stars_login_child_title">Conta de criança</string>
+    <string name="stars_login_child">Essa conta é de criança. Um adulto precisa colocar ela em uma família Microsoft (em family.microsoft.com) para você poder jogar.</string>
+    <string name="stars_login_adult_title">Precisa de um adulto</string>
+    <string name="stars_login_adult">Um adulto precisa confirmar essa conta no site da Microsoft antes de você poder jogar.</string>
+    <string name="stars_login_country_title">Não funciona no seu país</string>
+    <string name="stars_login_country">O Xbox Live não funciona no país dessa conta, então não dá para entrar com ela.</string>
+    <string name="stars_login_wait_title">Muitas tentativas</string>
+    <string name="stars_login_wait">Você tentou entrar muitas vezes seguidas. Espere alguns minutos e tente de novo.</string>
+    <string name="stars_login_failed_title">Não deu para entrar</string>
+    <string name="stars_login_failed">Algo deu errado ao entrar na sua conta. Tente de novo.\n\nSe continuar acontecendo, feche o launcher e abra de novo.</string>
 </resources>
