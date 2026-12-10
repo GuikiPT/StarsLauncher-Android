@@ -40,20 +40,39 @@ final class StarsMemory {
         int needMb = Math.max(MIN_MB, LauncherPreferences.PREF_RAM_ALLOCATION);
         if (freeMb >= needMb) return false;
 
-        new androidx.appcompat.app.AlertDialog.Builder(activity)
+        androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(activity)
                 .setTitle(R.string.stars_memory_title)
                 .setMessage(activity.getString(R.string.stars_memory_msg, gb(needMb), gb(freeMb)))
                 .setPositiveButton(R.string.stars_memory_play, (d, w) -> play.run())
                 .setNegativeButton(R.string.stars_memory_cancel, null)
                 .show();
+        // "Jogar mesmo assim" unlocks after a few seconds, so the warning gets read first.
+        countDown(dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE),
+                activity.getString(R.string.stars_memory_play), WAIT_SECONDS);
         return true;
+    }
+
+    /** Seconds before "Jogar mesmo assim" can be tapped. */
+    private static final int WAIT_SECONDS = 5;
+
+    /** Shows "Jogar mesmo assim (5)", (4)... with the button off, then the plain label, on. */
+    private static void countDown(android.widget.Button button, String label, int seconds) {
+        if (button == null) return;
+        if (seconds <= 0) {
+            button.setText(label);
+            button.setEnabled(true);
+            return;
+        }
+        button.setEnabled(false);
+        button.setText(label + " (" + seconds + ")");
+        button.postDelayed(() -> countDown(button, label, seconds - 1), 1000);
     }
 
     /** "2", "1,5": whole numbers without decimals, others with one (comma in Portuguese). */
     private static String gb(long mb) {
         double gb = Math.floor(mb / 1024.0 * 10) / 10;
         if (gb == Math.floor(gb)) return String.valueOf((long) gb);
-        return String.format(Locale.getDefault(), "%.1f", gb);
+        return String.format(new Locale("pt", "BR"), "%.1f", gb);
     }
 
     static boolean hasAccount() {
