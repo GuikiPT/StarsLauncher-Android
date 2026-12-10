@@ -21,6 +21,8 @@ import git.artdeell.mojo.fragments.SelectAuthFragment;
  * Root of the Stars main activity. Keeps the music and launcher.yml checks running only while
  * the launcher is on screen, and gives Mojo's other screens (settings, login, instance editor)
  * a dark backdrop below the account bar so they stay readable over the background.
+ * Also makes the launcher fullscreen (Mojo shows the system bars on its launcher screen): the
+ * background fills the whole screen, the buttons stay clear of the camera cutout.
  */
 public class StarsRootLayout extends FrameLayout {
     private boolean mOnScreen;
@@ -28,6 +30,24 @@ public class StarsRootLayout extends FrameLayout {
     /** The current screen is a card in the middle (Mojo's "center" layouts). */
     private boolean mCenteredCard;
     private FragmentManager mFragmentManager;
+    private android.app.Activity mActivity;
+    /** Camera cutout space to keep the buttons and screens clear of. */
+    private final android.graphics.Rect mCutout = new android.graphics.Rect();
+
+    /** Mojo sets its window mode in onPostResume; this runs right after it. */
+    private final android.app.Application.ActivityLifecycleCallbacks mActivityCallbacks =
+            new android.app.Application.ActivityLifecycleCallbacks() {
+                @Override
+                public void onActivityResumed(@NonNull android.app.Activity activity) {
+                    if (activity == mActivity) post(StarsRootLayout.this::applyFullscreen);
+                }
+                @Override public void onActivityCreated(@NonNull android.app.Activity a, android.os.Bundle b) {}
+                @Override public void onActivityStarted(@NonNull android.app.Activity a) {}
+                @Override public void onActivityPaused(@NonNull android.app.Activity a) {}
+                @Override public void onActivityStopped(@NonNull android.app.Activity a) {}
+                @Override public void onActivitySaveInstanceState(@NonNull android.app.Activity a, @NonNull android.os.Bundle b) {}
+                @Override public void onActivityDestroyed(@NonNull android.app.Activity a) {}
+            };
 
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbacks =
             new FragmentManager.FragmentLifecycleCallbacks() {
@@ -61,8 +81,11 @@ public class StarsRootLayout extends FrameLayout {
         super.onAttachedToWindow();
         FragmentActivity activity = findActivity(getContext());
         if (activity != null) {
+            mActivity = activity;
             mFragmentManager = activity.getSupportFragmentManager();
             mFragmentManager.registerFragmentLifecycleCallbacks(mFragmentCallbacks, false);
+            activity.getApplication().registerActivityLifecycleCallbacks(mActivityCallbacks);
+            post(this::applyFullscreen);
         }
     }
 
@@ -71,6 +94,10 @@ public class StarsRootLayout extends FrameLayout {
         if (mFragmentManager != null) {
             mFragmentManager.unregisterFragmentLifecycleCallbacks(mFragmentCallbacks);
             mFragmentManager = null;
+        }
+        if (mActivity != null) {
+            mActivity.getApplication().unregisterActivityLifecycleCallbacks(mActivityCallbacks);
+            mActivity = null;
         }
         setOnScreen(false);
         super.onDetachedFromWindow();
@@ -95,12 +122,47 @@ public class StarsRootLayout extends FrameLayout {
         post(this::applyScreenStyle);
     }
 
+    /** Hides the status and navigation bars (a swipe from the edge shows them for a moment). */
+    private void applyFullscreen() {
+        if (mActivity == null) return;
+        // Mojo's own helper; it keeps the bars in split-screen. "true" lets the window use the
+        // cutout area too, so the background reaches the screen edge.
+        git.artdeell.mojo.Tools.setInsetsMode(mActivity, true, true);
+        post(this::applyCutout);
+    }
+
+    /** Keeps the buttons and Mojo's screens away from the camera cutout. */
+    private void applyCutout() {
+        int left = 0, top = 0, right = 0, bottom = 0;
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+            android.view.WindowInsets insets = getRootWindowInsets();
+            android.view.DisplayCutout cutout = insets == null ? null : insets.getDisplayCutout();
+            if (cutout != null) {
+                left = cutout.getSafeInsetLeft();
+                top = cutout.getSafeInsetTop();
+                right = cutout.getSafeInsetRight();
+                bottom = cutout.getSafeInsetBottom();
+            }
+        }
+        if (mCutout.left == left && mCutout.top == top && mCutout.right == right && mCutout.bottom == bottom) return;
+        mCutout.set(left, top, right, bottom);
+        // The top bar has no background: it just moves away from the cutout.
+        View topBar = findViewById(R.id.stars_top_bar);
+        if (topBar != null) {
+            MarginLayoutParams lp = (MarginLayoutParams) topBar.getLayoutParams();
+            lp.setMargins(left, top, right, bottom);
+            topBar.setLayoutParams(lp);
+        }
+        // The screens get it as padding, so their dim background still covers the cutout area.
+        applyScreenStyle();
+    }
+
     private void applyScreenStyle() {
         View container = findViewById(R.id.container_fragment);
         if (container == null) return;
         if (mMainMenu) {
             container.setBackground(null);
-            container.setPadding(0, 0, 0, 0);
+            container.setPadding(mCutout.left, mCutout.top, mCutout.right, mCutout.bottom);
         } else {
             // Below the account pill and settings button (they end at 170 in the design).
             // Mojo's screens are see-through on Stars (background_app is transparent): this one
@@ -111,7 +173,7 @@ public class StarsRootLayout extends FrameLayout {
             // whole screen instead of on the space below the account bar.
             int bottom = mCenteredCard ? top : 0;
             container.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.stars_dim));
-            container.setPadding(0, top, 0, bottom);
+            container.setPadding(mCutout.left, mCutout.top + top, mCutout.right, mCutout.bottom + bottom);
         }
     }
 }

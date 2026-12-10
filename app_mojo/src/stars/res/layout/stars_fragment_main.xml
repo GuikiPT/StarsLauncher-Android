@@ -71,8 +71,12 @@
         app:layout_designWidth="124"
         app:layout_designHeight="94" />
 
+    <!-- Hidden: the launcher will install the Stars modpack itself, like the desktop
+         (which shows this pill only with more than one server). Kept for MainMenuFragment;
+         "Editar instância" in the tools menu still works. -->
     <br.com.starspixelmon.launcher.StarsVersionSpinner
         android:id="@+id/mc_version_spinner"
+        android:visibility="gone"
         android:textColor="#FFFFFF"
         android:fontFamily="@font/avenir_heavy"
         android:maxLines="1"

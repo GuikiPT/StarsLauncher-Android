@@ -29,6 +29,15 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <!-- Pill box: right 125, top 81, 364 wide; the avatar is at 18, 11 inside it (68x68). -->
+        <View
+            android:id="@+id/stars_account_avatar_bg"
+            android:background="@drawable/stars_avatar_circle"
+            app:layout_designRight="403"
+            app:layout_designTop="92"
+            app:layout_designWidth="68"
+            app:layout_designHeight="68" />
+
         <ImageView
             android:id="@+id/stars_account_art"
             android:src="@drawable/stars_conta"
