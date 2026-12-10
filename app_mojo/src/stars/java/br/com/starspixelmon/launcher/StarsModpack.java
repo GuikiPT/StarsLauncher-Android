@@ -38,8 +38,9 @@ import git.artdeell.mojo.instances.Instances;
  * - NeoForge: its version file goes in Mojo's versions folder (with the auto-join to the server
  *   added), its libraries in Mojo's libraries folder. Mojo then downloads Minecraft itself.
  * - Mods go in the instance's mods folder; jars that aren't in the pack are removed.
- * - Files under ".config-defaults/" are copied into the game folder only when missing
- *   (servers.dat, so the server is in the list).
+ * - Files under ".config-defaults/" are copied into the game folder only when missing.
+ *   servers.dat is the exception: if the player removed the Stars server, it's put back
+ *   (Pixelmon would otherwise fill an empty list with its partner servers).
  * - The "Stars Pixelmon" instance is created if needed and selected.
  *
  * Every file is checked by size and MD5; files already right are skipped, so after the first
@@ -422,7 +423,12 @@ final class StarsModpack {
         for (Item item : plan.defaults) {
             String rel = item.dest.getPath().substring(new File(gameDir, ".stars/.config-defaults/").getPath().length() + 1);
             File target = new File(gameDir, rel);
-            if (!target.exists()) org.apache.commons.io.FileUtils.copyFile(item.dest, target);
+            if (rel.equals("servers.dat")) {
+                // Missing: copied. Present without the Stars server: it's put back at the top.
+                StarsServerList.ensureServer(target, item.dest);
+            } else if (!target.exists()) {
+                org.apache.commons.io.FileUtils.copyFile(item.dest, target);
+            }
         }
 
         selectInstance(gameDir, plan.versionId);
