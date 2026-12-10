@@ -10,3 +10,7 @@ app_mojo/.cxx/
 .vs/
 /curseforge_key.txt
 /app_mojo/libs/ltw-release.aar
+
+# Stars release key (kept by the owner and in GitHub secrets, never committed)
+app_mojo/stars-release.jks
+*.jks.b64

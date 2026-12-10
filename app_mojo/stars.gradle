@@ -4,6 +4,22 @@
 
 def starsApplicationId = 'br.com.starspixelmon.launcher'
 
+// Release version, from the release workflow's tag: STARS_VERSION=1.2.3 -> versionCode 1002003.
+// The launcher compares GitHub's latest release tag with the same rule (StarsUpdater).
+def starsVersion = System.getenv('STARS_VERSION')
+def starsVersionCode = { String v ->
+    def p = v.tokenize('.')
+    if (p.size() != 3 || p.any { !it.isInteger() } || p[1].toInteger() > 999 || p[2].toInteger() > 999) {
+        throw new GradleException("STARS_VERSION must look like 1.2.3, got: ${v}")
+    }
+    return p[0].toInteger() * 1_000_000 + p[1].toInteger() * 1_000 + p[2].toInteger()
+}
+
+// Release signing. Updates only install over an app signed with the same key, so every release
+// must use this one. The keystore is never committed: the release workflow writes it from the
+// STARS_KEYSTORE_BASE64 secret.
+def starsKeystore = file(System.getenv('STARS_KEYSTORE') ?: 'stars-release.jks')
+
 android {
     flavorDimensions.add('brand')
 
@@ -11,6 +27,26 @@ android {
         stars {
             dimension 'brand'
             applicationId starsApplicationId
+            if (starsVersion) {
+                versionName starsVersion
+                versionCode starsVersionCode(starsVersion)
+            }
+        }
+    }
+
+    if (starsKeystore.isFile()) {
+        signingConfigs {
+            starsRelease {
+                storeFile starsKeystore
+                storePassword System.getenv('STARS_KEYSTORE_PASSWORD')
+                keyAlias 'stars'
+                keyPassword System.getenv('STARS_KEYSTORE_PASSWORD')
+            }
+        }
+        buildTypes {
+            release {
+                signingConfig signingConfigs.starsRelease
+            }
         }
     }
 }
