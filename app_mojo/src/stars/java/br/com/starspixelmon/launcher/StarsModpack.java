@@ -432,6 +432,7 @@ final class StarsModpack {
         }
 
         disableEarlyWindow(gameDir);
+        StarsKeys.apply(gameDir);
         StarsControls.install(context);
         selectInstance(gameDir, plan.versionId);
     }
