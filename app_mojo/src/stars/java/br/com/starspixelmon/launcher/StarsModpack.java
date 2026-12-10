@@ -471,7 +471,7 @@ final class StarsModpack {
         }
         for (Instance instance : Instances.loadAllInstances()) {
             if (!gameDir.equals(instance.getGameDirectory())) continue;
-            boolean changed = StarsControls.select(instance);
+            boolean changed = StarsControls.unpin(instance);
             if (changed || !versionId.equals(instance.versionId) || !INSTANCE_NAME.equals(instance.name)) {
                 instance.versionId = versionId;
                 instance.name = INSTANCE_NAME;

@@ -25,6 +25,7 @@ import java.util.zip.ZipOutputStream;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.instances.Instance;
+import git.artdeell.mojo.prefs.LauncherPreferences;
 
 /**
  * The Stars touch controls (assets/Stars.json): Pixelmon, battle and map buttons, one set while
@@ -69,13 +70,21 @@ final class StarsControls {
         ICONS.put("zoom_in", R.drawable.stars_ic_zoom_in);
     }
 
+    /** Set once Stars made its layout the default, so a later pick by the player stays. */
+    private static final String DEFAULT_SET = "starsDefaultCtrlSet";
+
     private StarsControls() {}
 
     /**
      * Writes the layout to Mojo's controls folder when it is missing or this launcher ships a
-     * new one. A player's own edits to the file stay until the launcher brings a different layout.
+     * new one, and makes it Mojo's default layout unless the player picked their own.
+     *
+     * The layout is Mojo's default, not pinned to the instance: an instance's layout wins over
+     * the default, so a pinned one hid every layout a player edited, imported or picked as default
+     * in the controls editor (which opens the default). A player's edits to Stars.json itself
+     * also stay: a new Stars layout only replaces the file if it is still the one written here.
      */
-    static void install(Context context) throws IOException, JSONException {
+    static synchronized void install(Context context) throws IOException, JSONException {
         byte[] asset;
         try (InputStream in = context.getAssets().open(FILE)) {
             asset = org.apache.commons.io.IOUtils.toByteArray(in);
@@ -84,7 +93,19 @@ final class StarsControls {
         File target = new File(Tools.CTRLMAP_PATH, FILE);
         File marker = new File(Tools.CTRLMAP_PATH, ".stars-controls");
         String stamp = md5(asset) + " " + density + " " + DRAW_VERSION;
-        if (target.isFile() && marker.isFile() && stamp.equals(read(marker))) return;
+        String[] last = marker.isFile() ? read(marker).split(" ") : new String[0];
+        boolean edited = target.isFile() && last.length >= 4
+                && !last[3].equals(md5(org.apache.commons.io.FileUtils.readFileToByteArray(target)));
+        boolean current = target.isFile() && last.length >= 3
+                && stamp.equals(last[0] + " " + last[1] + " " + last[2]);
+        if (edited || current) {
+            // Markers from older versions lack the file's md5: add it, the file is still ours.
+            if (current && last.length == 3) {
+                StarsFiles.writeText(marker, stamp + " " + md5(org.apache.commons.io.FileUtils.readFileToByteArray(target)));
+            }
+            makeDefault(context, target);
+            return;
+        }
 
         JSONObject layout = new JSONObject(new String(asset, StandardCharsets.UTF_8));
         Map<String, Bitmap> pictures = new LinkedHashMap<>();
@@ -119,13 +140,65 @@ final class StarsControls {
             }
         }
         if (!tmp.renameTo(target)) throw new IOException("rename " + tmp);
-        StarsFiles.writeText(marker, stamp);
+        StarsFiles.writeText(marker, stamp + " " + md5(org.apache.commons.io.FileUtils.readFileToByteArray(target)));
+        makeDefault(context, target);
     }
 
-    /** Uses the Stars layout for the instance, unless the player picked another one. */
-    static boolean select(Instance instance) {
-        if (Tools.isValidString(instance.controlLayout)) return false;
-        instance.controlLayout = FILE;
+    private static boolean sInstalled;
+
+    /**
+     * install(), once per app start, when the launcher opens: so the Stars layout is already the
+     * default if the player opens the controls editor before pressing JOGAR (which installs again).
+     */
+    static void installOnce(Context context) {
+        if (sInstalled || Tools.CTRLMAP_PATH == null) return;
+        sInstalled = true;
+        try {
+            install(context);
+        } catch (IOException | JSONException | RuntimeException e) {
+            android.util.Log.w("StarsControls", "install failed", e);
+        }
+    }
+
+    /**
+     * Makes the Stars layout Mojo's default, once: only if the player has none of their own yet
+     * (no default, or Mojo's default.json as Mojo ships it). A default.json the player edited is
+     * theirs: older Stars versions pinned Stars.json to the instance while the editor edited
+     * default.json, so those edits never showed in the game; now they do. Whatever the player
+     * picks later in the editor stays, Mojo's default.json included.
+     */
+    private static void makeDefault(Context context, File layout) {
+        android.content.SharedPreferences prefs = LauncherPreferences.DEFAULT_PREF != null
+                ? LauncherPreferences.DEFAULT_PREF
+                : androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+        if (prefs.getBoolean(DEFAULT_SET, false)) return;
+        android.content.SharedPreferences.Editor edit = prefs.edit().putBoolean(DEFAULT_SET, true);
+        String current = prefs.getString("defaultCtrl", null);
+        if (current == null || (current.equals(Tools.CTRLDEF_FILE) && isStockDefault(context))) {
+            edit.putString("defaultCtrl", layout.getAbsolutePath());
+            LauncherPreferences.PREF_DEFAULTCTRL_PATH = layout.getAbsolutePath();
+        }
+        edit.apply();
+    }
+
+    /** True if Mojo's default.json is missing or still the one Mojo ships (assets/default.json). */
+    private static boolean isStockDefault(Context context) {
+        File file = new File(Tools.CTRLDEF_FILE);
+        if (!file.isFile()) return true;
+        try (InputStream in = context.getAssets().open("default.json")) {
+            return java.util.Arrays.equals(org.apache.commons.io.IOUtils.toByteArray(in), org.apache.commons.io.FileUtils.readFileToByteArray(file));
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Undoes the instance pin older Stars versions set, so the default layout (Stars, or the
+     * player's pick) is the one the game loads.
+     */
+    static boolean unpin(Instance instance) {
+        if (!FILE.equals(instance.controlLayout)) return false;
+        instance.controlLayout = null;
         return true;
     }
 
@@ -171,7 +244,7 @@ final class StarsControls {
     }
 
     private static String read(File f) throws IOException {
-        return new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).trim();
+        return new String(org.apache.commons.io.FileUtils.readFileToByteArray(f), StandardCharsets.UTF_8).trim();
     }
 
     private static String md5(byte[] data) {

@@ -13,8 +13,8 @@ import android.os.LocaleList;
  * Sets the app language to Brazilian Portuguese the first time, using Android's per-app
  * language (Android 13+), so it can still be changed in the phone's settings for this app.
  * Also gives every screen the Stars dialog style, sets the game's default RAM (2 GB), and checks
- * for launcher updates when the launcher screen opens (StarsUpdater), and offers a crash report
- * when the last game ended badly (StarsCrash).
+ * for launcher updates when the launcher screen opens (StarsUpdater), offers a crash report
+ * when the last game ended badly (StarsCrash), and installs the Stars controls (StarsControls).
  */
 public class StarsStartup extends ContentProvider {
     @Override
@@ -76,6 +76,9 @@ public class StarsStartup extends ContentProvider {
                 StarsCrash.onExitScreen(activity);
             }
             if (activity instanceof git.artdeell.mojo.LauncherActivity) {
+                // The Stars controls, as the default layout, before the player can open the
+                // controls editor (StarsControls).
+                StarsControls.installOnce(activity);
                 // Offer a report if the last game crashed or was closed (StarsCrash).
                 StarsCrash.onLauncherResumed(activity);
                 // Launcher updates from GitHub Releases (release builds only).
