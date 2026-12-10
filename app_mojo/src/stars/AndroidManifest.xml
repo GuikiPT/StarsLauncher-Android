@@ -2,6 +2,8 @@
 <!-- Stars changes to Mojo's manifest (merged into it). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <!-- Launcher updates (StarsUpdater): Android still asks the player before installing. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application android:localeConfig="@xml/stars_locales">
         <!-- Sets Brazilian Portuguese as the app language on the first start. -->
         <provider
@@ -14,6 +16,17 @@
             android:authorities="${applicationId}.stars-game-startup"
             android:process=":game"
             android:exported="false" />
+
+        <!-- Hands the downloaded update APK to Android's installer. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.stars-updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/stars_update_paths" />
+        </provider>
 
         <!-- The Stars screen is the desktop's landscape design: no portrait. -->
         <activity

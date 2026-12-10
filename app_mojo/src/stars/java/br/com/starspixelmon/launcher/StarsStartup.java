@@ -12,7 +12,8 @@ import android.os.LocaleList;
  * Runs when the app process starts (a provider starts before any screen).
  * Sets the app language to Brazilian Portuguese the first time, using Android's per-app
  * language (Android 13+), so it can still be changed in the phone's settings for this app.
- * Also gives every screen the Stars dialog style, and sets the game's default RAM (2 GB).
+ * Also gives every screen the Stars dialog style, sets the game's default RAM (2 GB), and checks
+ * for launcher updates when the launcher screen opens (StarsUpdater).
  */
 public class StarsStartup extends ContentProvider {
     @Override
@@ -62,7 +63,11 @@ public class StarsStartup extends ContentProvider {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) onActivityPreCreated(activity, state);
         }
         @Override public void onActivityStarted(android.app.Activity activity) {}
-        @Override public void onActivityResumed(android.app.Activity activity) {}
+        @Override
+        public void onActivityResumed(android.app.Activity activity) {
+            // Launcher updates from GitHub Releases (release builds only).
+            if (activity instanceof git.artdeell.mojo.LauncherActivity) StarsUpdater.onLauncherResumed(activity);
+        }
         @Override public void onActivityPaused(android.app.Activity activity) {}
         @Override public void onActivityStopped(android.app.Activity activity) {}
         @Override public void onActivitySaveInstanceState(android.app.Activity activity, android.os.Bundle state) {}

@@ -52,4 +52,13 @@
     <string name="stars_name_taken_msg">O nome %1$s já é usado por uma conta original do Minecraft.\n\nCom esse nome, o servidor pode achar que você é o dono dessa conta e não deixar você entrar.\n\nQue tal escolher um nome só seu? Por exemplo, o seu apelido com alguns números.</string>
     <string name="stars_name_taken_change">Escolher outro nome</string>
     <string name="stars_name_taken_use">Usar mesmo assim</string>
+    <string name="stars_update_title">Nova versão do Stars</string>
+    <string name="stars_update_ready_msg">A versão %1$s do Stars está pronta para instalar, com novidades e correções.</string>
+    <string name="stars_update_install">Instalar</string>
+    <string name="stars_update_later">Depois</string>
+    <string name="stars_update_mobile_msg">Tem uma versão nova do Stars (%1$s, %2$s).\n\nVocê não está no Wi-Fi: baixar pelos dados móveis pode gastar o seu plano de internet.\n\nQuer baixar agora?</string>
+    <string name="stars_update_download">Baixar</string>
+    <string name="stars_update_downloading">Baixando a atualização do Stars (%1$s de %2$s)</string>
+    <string name="stars_update_permission_msg">Para atualizar, o Android precisa que você deixe o Stars instalar apps.\n\nNa próxima tela, ative "Permitir desta fonte" e depois volte para o Stars.</string>
+    <string name="stars_update_permission_go">Abrir configurações</string>
 </resources>
