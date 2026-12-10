@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stars text field: dark purple, magenta border, yellow while typing. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#CC1E0838" />
+            <stroke android:width="2dp" android:color="@color/stars_yellow" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <solid android:color="#CC1E0838" />
+            <stroke android:width="2dp" android:color="@color/stars_magenta" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector>

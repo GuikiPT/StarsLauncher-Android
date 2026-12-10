@@ -13,6 +13,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.fragments.LocalLoginFragment;
 import git.artdeell.mojo.fragments.MainMenuFragment;
 import git.artdeell.mojo.fragments.ProfileTypeSelectFragment;
 import git.artdeell.mojo.fragments.SelectAuthFragment;
@@ -33,6 +34,8 @@ public class StarsRootLayout extends FrameLayout {
     private android.app.Activity mActivity;
     /** Camera cutout space to keep the buttons and screens clear of. */
     private final android.graphics.Rect mCutout = new android.graphics.Rect();
+    /** Keyboard height, when it is open. */
+    private int mKeyboard;
 
     /** Mojo sets its window mode in onPostResume; this runs right after it. */
     private final android.app.Application.ActivityLifecycleCallbacks mActivityCallbacks =
@@ -55,7 +58,8 @@ public class StarsRootLayout extends FrameLayout {
                 public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
                     if (f.getId() != R.id.container_fragment) return;
                     mMainMenu = f instanceof MainMenuFragment;
-                    mCenteredCard = f instanceof SelectAuthFragment || f instanceof ProfileTypeSelectFragment;
+                    mCenteredCard = f instanceof SelectAuthFragment || f instanceof ProfileTypeSelectFragment
+                            || f instanceof LocalLoginFragment;
                     applyScreenStyle();
                 }
             };
@@ -128,7 +132,24 @@ public class StarsRootLayout extends FrameLayout {
         // Mojo's own helper; it keeps the bars in split-screen. "true" lets the window use the
         // cutout area too, so the background reaches the screen edge.
         git.artdeell.mojo.Tools.setInsetsMode(mActivity, true, true);
-        post(this::applyCutout);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R
+                && !mActivity.isInMultiWindowMode()) {
+            // In fullscreen the window doesn't shrink for the keyboard ("adjustResize" only works
+            // with system bars), so the keyboard and cutout sizes are read here instead of
+            // Mojo's listener, which only handles the bars.
+            View content = mActivity.findViewById(android.R.id.content);
+            content.setOnApplyWindowInsetsListener((v, insets) -> {
+                v.setPadding(0, 0, 0, 0);
+                v.setBackground(null);
+                android.graphics.Insets cutout = insets.getInsets(android.view.WindowInsets.Type.displayCutout());
+                android.graphics.Insets ime = insets.getInsets(android.view.WindowInsets.Type.ime());
+                setInsets(cutout.left, cutout.top, cutout.right, cutout.bottom, ime.bottom);
+                return android.view.WindowInsets.CONSUMED;
+            });
+            content.requestApplyInsets();
+        } else {
+            post(this::applyCutout);
+        }
     }
 
     /** Keeps the buttons and Mojo's screens away from the camera cutout. */
@@ -144,14 +165,22 @@ public class StarsRootLayout extends FrameLayout {
                 bottom = cutout.getSafeInsetBottom();
             }
         }
-        if (mCutout.left == left && mCutout.top == top && mCutout.right == right && mCutout.bottom == bottom) return;
+        setInsets(left, top, right, bottom, 0);
+    }
+
+    private void setInsets(int left, int top, int right, int bottom, int keyboard) {
+        if (mCutout.left == left && mCutout.top == top && mCutout.right == right
+                && mCutout.bottom == bottom && mKeyboard == keyboard) return;
         mCutout.set(left, top, right, bottom);
+        mKeyboard = keyboard;
         // The top bar has no background: it just moves away from the cutout.
         View topBar = findViewById(R.id.stars_top_bar);
         if (topBar != null) {
             MarginLayoutParams lp = (MarginLayoutParams) topBar.getLayoutParams();
-            lp.setMargins(left, top, right, bottom);
-            topBar.setLayoutParams(lp);
+            if (lp.leftMargin != left || lp.topMargin != top || lp.rightMargin != right || lp.bottomMargin != bottom) {
+                lp.setMargins(left, top, right, bottom);
+                topBar.setLayoutParams(lp);
+            }
         }
         // The screens get it as padding, so their dim background still covers the cutout area.
         applyScreenStyle();
@@ -172,8 +201,10 @@ public class StarsRootLayout extends FrameLayout {
             // A card in the middle gets the same space at the bottom, so it is centered on the
             // whole screen instead of on the space below the account bar.
             int bottom = mCenteredCard ? top : 0;
+            // With the keyboard open, the screen ends where the keyboard starts.
+            bottom = Math.max(mCutout.bottom + bottom, mKeyboard);
             container.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.stars_dim));
-            container.setPadding(mCutout.left, mCutout.top + top, mCutout.right, mCutout.bottom + bottom);
+            container.setPadding(mCutout.left, mCutout.top + top, mCutout.right, bottom);
         }
     }
 }
