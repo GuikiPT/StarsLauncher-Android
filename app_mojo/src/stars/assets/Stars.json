@@ -52,7 +52,7 @@
    "passThruEnabled": false,
    "isDynamicBtn": false,
    "isHideable": true,
-   "starsIcon": "arrow_back"
+   "starsIcon": "undo"
   },
   {
    "name": "CHAT",
@@ -105,6 +105,32 @@
    "isDynamicBtn": false,
    "isHideable": true,
    "starsIcon": "keyboard"
+  },
+  {
+   "name": "JOGADORES",
+   "keycodes": [
+    61,
+    0,
+    0,
+    0
+   ],
+   "dynamicX": "${screen_width} * 0.2511",
+   "dynamicY": "${screen_height} * 0.0441",
+   "width": 46,
+   "height": 34,
+   "isToggle": true,
+   "opacity": 1,
+   "bgColor": -1339420854,
+   "strokeColor": -3703297,
+   "strokeWidth": 1.5,
+   "cornerRadius": 25,
+   "displayInGame": true,
+   "displayInMenu": false,
+   "isSwipeable": false,
+   "passThruEnabled": false,
+   "isDynamicBtn": false,
+   "isHideable": true,
+   "starsIcon": "groups"
   },
   {
    "name": "CURSOR",

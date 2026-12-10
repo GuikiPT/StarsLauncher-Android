@@ -41,7 +41,6 @@ final class StarsControls {
 
     private static final Map<String, Integer> ICONS = new HashMap<>();
     static {
-        ICONS.put("arrow_back", R.drawable.stars_ic_arrow_back);
         ICONS.put("autorenew", R.drawable.stars_ic_autorenew);
         ICONS.put("auto_awesome", R.drawable.stars_ic_auto_awesome);
         ICONS.put("backpack", R.drawable.stars_ic_backpack);
@@ -65,6 +64,7 @@ final class StarsControls {
         ICONS.put("pan_tool", R.drawable.stars_ic_pan_tool);
         ICONS.put("right_click", R.drawable.stars_ic_right_click);
         ICONS.put("swords", R.drawable.stars_ic_swords);
+        ICONS.put("undo", R.drawable.stars_ic_undo);
         ICONS.put("visibility_off", R.drawable.stars_ic_visibility_off);
         ICONS.put("zoom_in", R.drawable.stars_ic_zoom_in);
     }
