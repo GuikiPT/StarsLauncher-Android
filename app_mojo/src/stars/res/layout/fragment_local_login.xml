@@ -45,7 +45,8 @@
             android:textCursorDrawable="@drawable/stars_cursor"
             android:textSize="@dimen/_14ssp" />
 
-        <com.kdt.mcgui.MineButton
+        <!-- Warns when the name belongs to an original Minecraft account. -->
+        <br.com.starspixelmon.launcher.StarsOfflineLoginButton
             android:id="@+id/login_button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"

@@ -47,4 +47,9 @@
     <string name="stars_pack_error_title">Não deu para baixar o Stars</string>
     <string name="stars_pack_error_msg">Não conseguimos baixar os arquivos do jogo. Veja se a internet está funcionando e toque em JOGAR de novo.\n\nO que já foi baixado não se perde: o download continua de onde parou.</string>
     <string name="stars_wait_download">Espere o download terminar (a barra lá embaixo).</string>
+    <!-- Conta Pirata: the name belongs to an original Minecraft account (StarsOfflineLoginButton). -->
+    <string name="stars_name_taken_title">Esse nome já tem dono</string>
+    <string name="stars_name_taken_msg">O nome %1$s já é usado por uma conta original do Minecraft.\n\nCom esse nome, o servidor pode achar que você é o dono dessa conta e não deixar você entrar.\n\nQue tal escolher um nome só seu? Por exemplo, o seu apelido com alguns números.</string>
+    <string name="stars_name_taken_change">Escolher outro nome</string>
+    <string name="stars_name_taken_use">Usar mesmo assim</string>
 </resources>
