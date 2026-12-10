@@ -130,6 +130,33 @@ public class StarsRootLayout extends FrameLayout {
         post(this::applyScreenStyle);
     }
 
+    @Override
+    public void onWindowFocusChanged(boolean hasWindowFocus) {
+        super.onWindowFocusChanged(hasWindowFocus);
+        if (hasWindowFocus) {
+            // Back from a dialog, popup or another app: the bars may have stayed.
+            post(this::applyFullscreen);
+        } else {
+            // A dialog or popup took focus. It is a window of its own, and Android shows the
+            // bars for it unless that window also asks to hide them.
+            post(this::hideBarsInOtherWindows);
+        }
+    }
+
+    /** Hides the bars for this app's other windows (dialogs, the account list...). */
+    private void hideBarsInOtherWindows() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return;
+        if (mActivity == null || mActivity.isInMultiWindowMode()) return;
+        View mine = getRootView();
+        for (View root : android.view.inspector.WindowInspector.getGlobalWindowViews()) {
+            if (root == mine || !root.isAttachedToWindow()) continue;
+            android.view.WindowInsetsController controller = root.getWindowInsetsController();
+            if (controller == null) continue;
+            controller.setSystemBarsBehavior(android.view.WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            controller.hide(android.view.WindowInsets.Type.systemBars());
+        }
+    }
+
     /** Hides the status and navigation bars (a swipe from the edge shows them for a moment). */
     private void applyFullscreen() {
         if (mActivity == null) return;
