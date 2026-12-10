@@ -1,91 +1,77 @@
-<H1 align="center">MojoLauncher (a.k.a. MJLauncher)</H1>
+<h1 align="center">Launcher Stars Pixelmon (Android)</h1>
 
-<a href="./README_RU.md">Readme на русском</a>
+<p align="center">
+  <img src="./app_mojo/src/stars/res/drawable-nodpi/stars_logo.png" width="320" alt="Logo do Stars Pixelmon">
+</p>
 
-<img src="./app_mojo/src/main/assets/mojo.png" align="left" width="150" height="150" alt="MojoLauncher logo">
+O launcher Android do servidor de Minecraft **Stars Pixelmon**. Instale, entre na sua conta e toque em **JOGAR**: o launcher baixa o jogo, o NeoForge e o modpack do Stars, e entra no servidor.
 
-[![Android CI](https://github.com/MojoLauncher/MojoLauncher/workflows/Android%20CI/badge.svg)](https://github.com/MojoLauncher/MojoLauncher/actions)
-[![GitHub commit activity](https://img.shields.io/github/commit-activity/m/MojoLauncher/MojoLauncher)](https://github.com/MojoLauncher/MojoLauncher/actions)
-[![Discord](https://img.shields.io/discord/1365346109131722753.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/VHdwQFsaGX)
+Ele é feito a partir do [MojoLauncher](https://github.com/MojoLauncher/MojoLauncher), que por sua vez é baseado no [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). Todo o mérito de rodar o Minecraft: Java Edition no Android é deles.
 
-* MojoLauncher is a launcher, based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher), that allows you to play Minecraft: Java Edition on your Android device!
+## Navegação
+- [Recursos](#recursos)
+- [Download](#download)
+- [Compilar](#compilar)
+- [Publicar uma versão](#publicar-uma-versão)
+- [Atualizações do Mojo](#atualizações-do-mojo)
+- [Licença](#licença)
+- [Créditos e componentes de terceiros](#créditos-e-componentes-de-terceiros-e-suas-licenças)
 
-* It can run almost every version of Minecraft, allowing you to use .jar only installers to install modloaders such as [Forge](https://files.minecraftforge.net/) and [Fabric](http://fabricmc.net/) and mods like [OptiFine](https://optifine.net).
+## Recursos
+- Tela inicial do Stars: notícias, jogadores online, redes sociais e música, vindos do site do Stars.
+- Um toque para jogar: instala e atualiza o modpack do Stars (NeoForge, mods, configurações padrão) e entra no servidor.
+- Contas originais (Microsoft) e piratas, com um aviso quando um nome pirata pertence a uma conta original.
+- Controles de toque feitos para o Pixelmon e para o mapa, com ícones.
+- Atualizações do launcher pelo GitHub Releases: o próprio app oferece as versões novas.
+- Português do Brasil por padrão.
 
-## Navigation
-- [Introduction](#introduction)
-- [Getting MojoLauncher](#getting-mojolauncher)
-- [Building](#building) 
-- [Current roadmap](#current-roadmap) 
-- [License](#license) 
-- [Contributing](#contributing) 
-- [Credits & Third party components and their licenses](#credits--third-party-components-and-their-licenses-if-available)
+## Download
+Baixe o APK na [página de versões](https://github.com/GuikiPT/StarsLauncher-Android/releases/latest) e instale. As próximas versões são oferecidas pelo próprio launcher.
 
-## Introduction 
-* MojoLauncher is a Minecraft: Java Edition launcher for Android based on [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher)
-* This launcher can launch almost all available Minecraft versions ranging from rd-132211 to 26.x snapshots (including Combat Test versions). 
-* Modding via Forge and Fabric are also supported. 
+## Compilar
+Todo o código do Stars fica em `app_mojo/src/stars` (o product flavor `stars`) e em `app_mojo/stars.gradle`.
 
-## Getting MojoLauncher
-
-You can get MojoLauncher via four methods:
-
-1. You can get the prebuilt app from the [releases section](http://github.com/mojolauncher/mojolauncher/releases).
-
-2. You can get it from Google Play by clicking on this badge:
-[![Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png)](https://play.google.com/store/apps/details?id=git.artdeell.mjlaunch)
-
-3. You can get early builds from [Github Actions](http://github.com/mojolauncher/mojolauncher/actions).
-
-4. You can [build](#building) from source.
-## Building   
-* Build the launcher (it will automatically download all required components)
+```bash
+./gradlew :app_mojo:assembleFullStarsDebug
 ```
-./gradlew :app_mojo:assembleDebug
+
+O APK fica em `app_mojo/build/outputs/apk/fullStars/debug/`. O app de debug (`br.com.starspixelmon.launcher.debug`) é instalado ao lado do app normal.
+
+No Windows, use `.\gradlew.bat` e confira se `mojoexec`, `sdl` e `glfw` têm links simbólicos em `app_mojo/src/main/jni/`.
+
+## Publicar uma versão
+Crie e envie uma tag de versão a partir da `main`:
+
+```bash
+git tag -a v1.2.3 -m "Stars Pixelmon 1.2.3" && git push origin v1.2.3
 ```
-If you are building on Windows:
-* Replace `./gradlew` with `.\gradlew.bat`
-* Make sure `mojoexec`, `sdl`, `glfw` are symlinked into `app_mojo/src/main/jni/`
 
-## Current roadmap
-- [x] Instance system in favor of profiles
-- [x] Out-of-the box 1.21.5 support
-- [x] mrpack/CurseForge zip import
-- [x] LTW: enable compute shader/image extensions
-- [x] LTW: resolve issues with Create
-- [ ] LTW: switch to a color-renderable format for framebuffers
-- [ ] Modpack/mod management tool
-- [ ] MMC-compatible instance import
-- [ ] Vintage Story support
-- [ ] Implement common native library standard
+O workflow **Stars release** compila o APK, assina com a chave de release do Stars e publica como uma GitHub Release. Os launchers instalados oferecem então a atualização. O workflow precisa dos secrets `STARS_KEYSTORE_BASE64` e `STARS_KEYSTORE_PASSWORD` no repositório; toda versão tem que ser assinada com a mesma chave.
 
-## Known Issues
-- Some physical mice may have very slow mouse speed
-- On Holy GL4ES, large texture atlases may be distorted (resulting in stretched/blocky textures in modpacks)
-- Probably more, that's why we have a bug tracker ;) 
+## Atualizações do Mojo
+A branch `sync` acompanha as versões do MojoLauncher (workflow **Sync Mojo**) e entra na `dev` por um pull request. O [FORK_CHANGES.md](./FORK_CHANGES.md) lista os poucos arquivos do Mojo que o Stars altera e o que rodar depois de um merge.
 
-## License
-- MojoLauncher is licensed under [GNU LGPLv3](https://github.com/MojoLauncher/MojoLauncher/blob/v3_openjdk/LICENSE).
+## Licença
+Assim como o MojoLauncher, este launcher usa a licença [GNU LGPLv3](./LICENSE).
 
-## Contributing
-Contributions are welcome! We appreciate any type of contribution, not only code. For example, you can help the wiki shape up. You can help the [translation](https://mojolauncher.ru/translate/translator.html) too!
+O Stars Pixelmon não tem ligação com a Mojang, a Microsoft, a equipe do Pixelmon nem a equipe do MojoLauncher.
 
-
-Any code change to this repository should be submitted as a pull request. The description should explain what the code does and give steps to execute it.
-
-## Third party components, licenses and sources (when applicable)
-- [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher): [GNU LGPLv3 License](https://github.com/PojavLauncherTeam/PojavLauncher/blob/v3_openjdk/LICENSE)
-- Android Support Libraries: [Apache License 2.0](https://android.googlesource.com/platform/prebuilts/maven_repo/android/+/master/NOTICE.txt).
-- [Holy GL4ES](https://github.com/artdeell/gl4es_extra_extra/): [MIT License](https://github.com/ptitSeb/gl4es/blob/master/LICENSE).
-- [OpenJDK](https://github.com/PojavLauncherTeam/openjdk-multiarch-jdk8u): [GNU GPLv2 License](https://openjdk.java.net/legal/gplv2+ce.html).
-- [GLFW](https://github.com/MojoLauncher/glfw): [zlib license](https://github.com/MojoLauncher/glfw/blob/glfw34/LICENSE.md)
-- [SDL](https://github.com/MojoLauncher/MojoSDL): [zlib license](https://github.com/MojoLauncher/MojoSDL/blob/main/LICENSE.txt)
-- [LWJGL2-GLFW](https://github.com/MojoLauncher/lwjgl2-glfw): 3-Clause BSD license
-- [LWJGL3](https://github.com/LWJGL/lwjgl3): [BSD-3 License](https://github.com/LWJGL/lwjgl3/blob/master/LICENSE.md).
-- [mojoexec](https://github.com/MojoLauncher/mojoexec): [MIT License](https://github.com/MojoLauncher/mojoexec/blob/master/LICENSE)
-- [Mesa 3D Graphics Library](https://gitlab.freedesktop.org/mesa/mesa): [MIT License](https://docs.mesa3d.org/license.html).
-- [pro-grade](https://github.com/pro-grade/pro-grade) (Java sandboxing security manager): [Apache License 2.0](https://github.com/pro-grade/pro-grade/blob/master/LICENSE.txt).
-- [Authlib-Injector](https://github.com/yushijinhun/authlib-injector) (Used for authorisation via ely.by): [AGPL-3.0](https://github.com/yushijinhun/authlib-injector/blob/develop/LICENSE).
-- [alsoft](https://github.com/kcat/openal-soft/) (Audio output library): [GNU Library General Public License](https://github.com/kcat/openal-soft/blob/master/COPYING) and [Modified PFFFT](https://github.com/kcat/openal-soft/blob/master/LICENSE-pffft).
-- [oboe](https://github.com/google/oboe): [Apache License 2.0](https://github.com/google/oboe/blob/main/LICENSE).
-- Thanks to [Mineskin](https://mineskin.eu/) for providing Minecraft avatars.
+## Créditos e componentes de terceiros, e suas licenças
+- [MojoLauncher](https://github.com/MojoLauncher/MojoLauncher): [Licença GNU LGPLv3](https://github.com/MojoLauncher/MojoLauncher/blob/v3_openjdk/LICENSE)
+- [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher): [Licença GNU LGPLv3](https://github.com/PojavLauncherTeam/PojavLauncher/blob/v3_openjdk/LICENSE)
+- Bibliotecas de suporte do Android: [Licença Apache 2.0](https://android.googlesource.com/platform/prebuilts/maven_repo/android/+/master/NOTICE.txt).
+- [Material Symbols / Material Icons](https://github.com/google/material-design-icons) (ícones dos controles de toque): [Licença Apache 2.0](https://github.com/google/material-design-icons/blob/master/LICENSE).
+- [SnakeYAML](https://bitbucket.org/snakeyaml/snakeyaml) (lê as configurações do site do Stars): [Licença Apache 2.0](https://bitbucket.org/snakeyaml/snakeyaml/src/master/LICENSE.txt).
+- [Holy GL4ES](https://github.com/artdeell/gl4es_extra_extra/): [Licença MIT](https://github.com/ptitSeb/gl4es/blob/master/LICENSE).
+- [OpenJDK](https://github.com/PojavLauncherTeam/openjdk-multiarch-jdk8u): [Licença GNU GPLv2](https://openjdk.java.net/legal/gplv2+ce.html).
+- [GLFW](https://github.com/MojoLauncher/glfw): [licença zlib](https://github.com/MojoLauncher/glfw/blob/glfw34/LICENSE.md)
+- [SDL](https://github.com/MojoLauncher/MojoSDL): [licença zlib](https://github.com/MojoLauncher/MojoSDL/blob/main/LICENSE.txt)
+- [LWJGL2-GLFW](https://github.com/MojoLauncher/lwjgl2-glfw): licença BSD de 3 cláusulas
+- [LWJGL3](https://github.com/LWJGL/lwjgl3): [Licença BSD-3](https://github.com/LWJGL/lwjgl3/blob/master/LICENSE.md).
+- [mojoexec](https://github.com/MojoLauncher/mojoexec): [Licença MIT](https://github.com/MojoLauncher/mojoexec/blob/master/LICENSE)
+- [Mesa 3D Graphics Library](https://gitlab.freedesktop.org/mesa/mesa): [Licença MIT](https://docs.mesa3d.org/license.html).
+- [pro-grade](https://github.com/pro-grade/pro-grade) (gerenciador de segurança para isolar o Java): [Licença Apache 2.0](https://github.com/pro-grade/pro-grade/blob/master/LICENSE.txt).
+- [Authlib-Injector](https://github.com/yushijinhun/authlib-injector) (usado para entrar com contas ely.by): [AGPL-3.0](https://github.com/yushijinhun/authlib-injector/blob/develop/LICENSE).
+- [alsoft](https://github.com/kcat/openal-soft/) (biblioteca de saída de áudio): [GNU Library General Public License](https://github.com/kcat/openal-soft/blob/master/COPYING) e [PFFFT modificado](https://github.com/kcat/openal-soft/blob/master/LICENSE-pffft).
+- [oboe](https://github.com/google/oboe): [Licença Apache 2.0](https://github.com/google/oboe/blob/main/LICENSE).
+- Obrigado ao [Mineskin](https://mineskin.eu/) pelos avatares do Minecraft.
