@@ -75,4 +75,11 @@ public class StarsPlayButton extends MineButton {
         }
         return super.onTouchEvent(event);
     }
+
+    /** Before starting the game, explain it if the phone is short on free memory. */
+    @Override
+    public boolean performClick() {
+        if (StarsMemory.warnIfLow(getContext(), super::performClick)) return true;
+        return super.performClick();
+    }
 }

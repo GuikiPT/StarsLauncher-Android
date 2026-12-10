@@ -12,7 +12,7 @@ import android.os.LocaleList;
  * Runs when the app process starts (a provider starts before any screen).
  * Sets the app language to Brazilian Portuguese the first time, using Android's per-app
  * language (Android 13+), so it can still be changed in the phone's settings for this app.
- * Also gives every screen the Stars dialog style.
+ * Also gives every screen the Stars dialog style, and sets the game's default RAM (2 GB).
  */
 public class StarsStartup extends ContentProvider {
     @Override
@@ -20,6 +20,7 @@ public class StarsStartup extends ContentProvider {
         if (getContext() != null) {
             ((android.app.Application) getContext().getApplicationContext())
                     .registerActivityLifecycleCallbacks(new DialogStyle());
+            setDefaultRam(getContext());
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && getContext() != null) {
             android.content.SharedPreferences prefs =
@@ -33,6 +34,20 @@ public class StarsStartup extends ContentProvider {
             }
         }
         return true;
+    }
+
+    /**
+     * The game gets 2 GB by default on every phone (the minimum Stars needs; it can use more while
+     * playing). A player can still change it in settings. Mojo's low-memory warning is replaced
+     * by Stars' own, clearer one on JOGAR (StarsPlayButton).
+     */
+    private static void setDefaultRam(android.content.Context context) {
+        android.content.SharedPreferences prefs =
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+        android.content.SharedPreferences.Editor edit = prefs.edit();
+        if (!prefs.contains("allocation")) edit.putInt("allocation", StarsMemory.MIN_MB);
+        if (!prefs.contains("showMemoryWarning")) edit.putBoolean("showMemoryWarning", false);
+        edit.apply();
     }
 
     /** Adds the Stars dialog style to each screen's theme as it is created. */

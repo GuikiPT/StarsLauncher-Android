@@ -164,4 +164,5 @@
     <string name="pref_clean_partfiles_subtitle">Apaga arquivos do jogo baixados pela metade. %.2f MB em uso</string>
     <string name="clean_partfiles_wait">Limpando o cache de downloads…</string>
     <string name="warn_auth_type_missing">%s não está disponível, usando conta pirata</string>
+    <string name="address_memory_warning_msg">Este celular é de 32 bits e só consegue dar %1$d MB de memória para o jogo, mas o Stars precisa de pelo menos 2 GB.\n\nPor isso o jogo deve fechar sozinho ou nem abrir. Isso é um limite do celular, não um problema do servidor.</string>
 </resources>
