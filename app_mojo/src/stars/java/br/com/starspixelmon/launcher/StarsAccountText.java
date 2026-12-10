@@ -99,11 +99,13 @@ public class StarsAccountText extends ExtendedTextView {
     /** The account type is written below the name, so Mojo's type icon at the end is dropped. */
     @Override
     public void setCompoundDrawablesRelative(Drawable start, Drawable top, Drawable end, Drawable bottom) {
-        if (start instanceof BitmapDrawable && ((BitmapDrawable) start).getBitmap() != null) {
+        android.graphics.Bitmap skin = start instanceof BitmapDrawable ? ((BitmapDrawable) start).getBitmap() : null;
+        // Offline accounts have no skin: Mojo gives an empty head, Stars shows Steve.
+        if (start instanceof BitmapDrawable && skin == null) skin = StarsSteveHead.get(getContext());
+        if (skin != null) {
             // Skin heads: round, to fit the pill's avatar hole, and with sharp pixels.
             androidx.core.graphics.drawable.RoundedBitmapDrawable head =
-                    androidx.core.graphics.drawable.RoundedBitmapDrawableFactory.create(
-                            getResources(), ((BitmapDrawable) start).getBitmap());
+                    androidx.core.graphics.drawable.RoundedBitmapDrawableFactory.create(getResources(), skin);
             head.setCircular(true);
             head.setFilterBitmap(false);
             start = head;

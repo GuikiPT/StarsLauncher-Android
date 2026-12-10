@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentManager;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.fragments.LocalLoginFragment;
 import git.artdeell.mojo.fragments.MainMenuFragment;
+import git.artdeell.mojo.fragments.WebViewCompletionFragment;
 import git.artdeell.mojo.fragments.ProfileTypeSelectFragment;
 import git.artdeell.mojo.fragments.SelectAuthFragment;
 
@@ -30,6 +31,8 @@ public class StarsRootLayout extends FrameLayout {
     private boolean mMainMenu = true;
     /** The current screen is a card in the middle (Mojo's "center" layouts). */
     private boolean mCenteredCard;
+    /** Microsoft's sign-in page: it needs the whole screen, so the account bar steps aside. */
+    private boolean mWebLogin;
     private FragmentManager mFragmentManager;
     private android.app.Activity mActivity;
     /** Camera cutout space to keep the buttons and screens clear of. */
@@ -60,6 +63,7 @@ public class StarsRootLayout extends FrameLayout {
                     mMainMenu = f instanceof MainMenuFragment;
                     mCenteredCard = f instanceof SelectAuthFragment || f instanceof ProfileTypeSelectFragment
                             || f instanceof LocalLoginFragment;
+                    mWebLogin = f instanceof WebViewCompletionFragment;
                     applyScreenStyle();
                 }
             };
@@ -144,6 +148,12 @@ public class StarsRootLayout extends FrameLayout {
                 android.graphics.Insets cutout = insets.getInsets(android.view.WindowInsets.Type.displayCutout());
                 android.graphics.Insets ime = insets.getInsets(android.view.WindowInsets.Type.ime());
                 setInsets(cutout.left, cutout.top, cutout.right, cutout.bottom, ime.bottom);
+                // Opening the keyboard brings the bars back (and some pages keep them): once it
+                // closes, hide them again.
+                if (ime.bottom == 0 && insets.isVisible(android.view.WindowInsets.Type.systemBars())) {
+                    android.view.WindowInsetsController controller = mActivity.getWindow().getInsetsController();
+                    if (controller != null) controller.hide(android.view.WindowInsets.Type.systemBars());
+                }
                 return android.view.WindowInsets.CONSUMED;
             });
             content.requestApplyInsets();
@@ -184,12 +194,39 @@ public class StarsRootLayout extends FrameLayout {
         }
         // The screens get it as padding, so their dim background still covers the cutout area.
         applyScreenStyle();
+        if (mWebLogin && keyboard > 0) postDelayed(this::showWebField, 300);
+    }
+
+    /** The sign-in page doesn't scroll its field above the keyboard by itself: do it for it. */
+    private void showWebField() {
+        View container = findViewById(R.id.container_fragment);
+        android.webkit.WebView web = findWebView(container);
+        if (web != null) web.evaluateJavascript(
+                "document.activeElement && document.activeElement.scrollIntoView({block:'center'})", null);
+    }
+
+    private static android.webkit.WebView findWebView(View v) {
+        if (v instanceof android.webkit.WebView) return (android.webkit.WebView) v;
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                android.webkit.WebView w = findWebView(g.getChildAt(i));
+                if (w != null) return w;
+            }
+        }
+        return null;
     }
 
     private void applyScreenStyle() {
         View container = findViewById(R.id.container_fragment);
         if (container == null) return;
-        if (mMainMenu) {
+        View topBar = findViewById(R.id.stars_top_bar);
+        if (topBar != null) topBar.setVisibility(mWebLogin ? GONE : VISIBLE);
+        if (mWebLogin) {
+            // Back (or the page's own X) leaves it, as in Mojo.
+            container.setBackgroundColor(ContextCompat.getColor(getContext(), R.color.stars_dim));
+            container.setPadding(mCutout.left, mCutout.top, mCutout.right, Math.max(mCutout.bottom, mKeyboard));
+        } else if (mMainMenu) {
             container.setBackground(null);
             container.setPadding(mCutout.left, mCutout.top, mCutout.right, mCutout.bottom);
         } else {

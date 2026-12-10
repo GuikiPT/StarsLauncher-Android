@@ -12,10 +12,15 @@ import android.os.LocaleList;
  * Runs when the app process starts (a provider starts before any screen).
  * Sets the app language to Brazilian Portuguese the first time, using Android's per-app
  * language (Android 13+), so it can still be changed in the phone's settings for this app.
+ * Also gives every screen the Stars dialog style.
  */
 public class StarsStartup extends ContentProvider {
     @Override
     public boolean onCreate() {
+        if (getContext() != null) {
+            ((android.app.Application) getContext().getApplicationContext())
+                    .registerActivityLifecycleCallbacks(new DialogStyle());
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && getContext() != null) {
             android.content.SharedPreferences prefs =
                     getContext().getSharedPreferences("stars", android.content.Context.MODE_PRIVATE);
@@ -28,6 +33,25 @@ public class StarsStartup extends ContentProvider {
             }
         }
         return true;
+    }
+
+    /** Adds the Stars dialog style to each screen's theme as it is created. */
+    private static final class DialogStyle implements android.app.Application.ActivityLifecycleCallbacks {
+        @Override
+        public void onActivityPreCreated(android.app.Activity activity, android.os.Bundle state) {
+            activity.getTheme().applyStyle(git.artdeell.mojo.R.style.Stars_DialogOverlay, true);
+        }
+        @Override
+        public void onActivityCreated(android.app.Activity activity, android.os.Bundle state) {
+            // Android 9 and older have no onActivityPreCreated.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) onActivityPreCreated(activity, state);
+        }
+        @Override public void onActivityStarted(android.app.Activity activity) {}
+        @Override public void onActivityResumed(android.app.Activity activity) {}
+        @Override public void onActivityPaused(android.app.Activity activity) {}
+        @Override public void onActivityStopped(android.app.Activity activity) {}
+        @Override public void onActivitySaveInstanceState(android.app.Activity activity, android.os.Bundle state) {}
+        @Override public void onActivityDestroyed(android.app.Activity activity) {}
     }
 
     @Override

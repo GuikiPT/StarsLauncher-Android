@@ -33,12 +33,52 @@ public class StarsAccountSpinner extends AccountSpinner implements StarsDesignLa
         }
     }
 
+    /** Accounts in the list (plus the "Adicionar conta" row), to notice when one is removed. */
+    private int mCount = -1;
+
     public StarsAccountSpinner(@NonNull Context context) {
         super(context);
+        watchRemovals();
     }
 
     public StarsAccountSpinner(@NonNull Context context, AttributeSet attrs) {
         super(context, attrs);
+        watchRemovals();
+    }
+
+    /**
+     * After an account is removed Mojo leaves the list open, and with only "Adicionar conta"
+     * left it sat on top of the pill. Close it instead, the way Mojo closes it after a pick.
+     */
+    private void watchRemovals() {
+        getAdapter().registerDataSetObserver(new android.database.DataSetObserver() {
+            @Override
+            public void onChanged() {
+                int count = getCount();
+                // Mojo empties and refills the list on reload: wait for the refilled size.
+                if (count <= 1 && mCount > 1) post(() -> {
+                    if (getCount() < mCount) closeList();
+                    mCount = getCount();
+                });
+                else if (count > 1) mCount = count;
+                else if (mCount < 0) mCount = count;
+            }
+        });
+    }
+
+    private void closeList() {
+        onDetachedFromWindow();
+        onAttachedToWindow();
+    }
+
+    /**
+     * The list is as wide as the pill. Mojo's default subtracts the padding, which here is the
+     * space for the pill's arrow, so the list came out narrower than the pill.
+     */
+    @Override
+    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+        super.onSizeChanged(w, h, oldw, oldh);
+        setDropDownWidth(w);
     }
 
     /**

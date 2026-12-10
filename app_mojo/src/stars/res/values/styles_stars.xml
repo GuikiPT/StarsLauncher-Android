@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Stars-style dialogs (remove account, errors, settings prompts). StarsStartup adds this to
+        every screen's theme, so it works with each of Mojo's app theme variants.
+    -->
+    <style name="Stars.DialogOverlay" parent="">
+        <item name="alertDialogTheme">@style/Stars.Dialog</item>
+        <item name="android:alertDialogTheme">@style/Stars.Dialog.Platform</item>
+    </style>
+
+    <style name="Stars.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/stars_dialog</item>
+        <item name="colorAccent">@color/stars_yellow</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">@color/stars_text_soft</item>
+        <item name="android:fontFamily">@font/avenir_heavy</item>
+        <item name="buttonBarButtonStyle">@style/Stars.Dialog.Button</item>
+    </style>
+
+    <style name="Stars.Dialog.Button" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/stars_yellow</item>
+        <item name="android:fontFamily">@font/avenir_black</item>
+    </style>
+
+    <!-- Same look for the few dialogs Mojo builds with the platform's AlertDialog. -->
+    <style name="Stars.Dialog.Platform" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/stars_dialog</item>
+        <item name="android:colorAccent">@color/stars_yellow</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">@color/stars_text_soft</item>
+        <item name="android:fontFamily">@font/avenir_heavy</item>
+        <item name="android:buttonBarButtonStyle">@style/Stars.Dialog.Button.Platform</item>
+    </style>
+
+    <style name="Stars.Dialog.Button.Platform" parent="android:Widget.Material.Button.Borderless.Colored">
+        <item name="android:textColor">@color/stars_yellow</item>
+        <item name="android:fontFamily">@font/avenir_black</item>
+    </style>
+</resources>
