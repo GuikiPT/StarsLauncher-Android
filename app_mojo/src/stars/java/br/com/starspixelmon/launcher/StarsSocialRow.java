@@ -129,7 +129,17 @@ public class StarsSocialRow extends LinearLayout implements StarsConfig.Listener
                     : target.getContentDescription();
             menu.getMenu().add(0, TOOLS[i], i, label);
         }
+        // Stars' own: send a report with the logs and phone details (StarsCrash).
+        menu.getMenu().add(0, R.id.stars_report_item, TOOLS.length, R.string.stars_report_send);
         menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.stars_report_item) {
+                android.content.Context c = getContext();
+                while (c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity)) {
+                    c = ((android.content.ContextWrapper) c).getBaseContext();
+                }
+                if (c instanceof android.app.Activity) StarsCrash.askReport((android.app.Activity) c);
+                return true;
+            }
             View target = menuRoot.findViewById(item.getItemId());
             if (target != null) target.performClick();
             return true;

@@ -13,7 +13,8 @@ import android.os.LocaleList;
  * Sets the app language to Brazilian Portuguese the first time, using Android's per-app
  * language (Android 13+), so it can still be changed in the phone's settings for this app.
  * Also gives every screen the Stars dialog style, sets the game's default RAM (2 GB), and checks
- * for launcher updates when the launcher screen opens (StarsUpdater).
+ * for launcher updates when the launcher screen opens (StarsUpdater), and offers a crash report
+ * when the last game ended badly (StarsCrash).
  */
 public class StarsStartup extends ContentProvider {
     @Override
@@ -62,11 +63,24 @@ public class StarsStartup extends ContentProvider {
             // Android 9 and older have no onActivityPreCreated.
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) onActivityPreCreated(activity, state);
         }
+        @Override
+        public void onActivityPostCreated(android.app.Activity activity, android.os.Bundle state) {
+            // Mojo's "game exited with code X" screen is replaced by the Stars crash dialog.
+            if (activity instanceof git.artdeell.mojo.ExitActivity) StarsCrash.onExitScreen(activity);
+        }
         @Override public void onActivityStarted(android.app.Activity activity) {}
         @Override
         public void onActivityResumed(android.app.Activity activity) {
-            // Launcher updates from GitHub Releases (release builds only).
-            if (activity instanceof git.artdeell.mojo.LauncherActivity) StarsUpdater.onLauncherResumed(activity);
+            // Android 9 and older have no onActivityPostCreated.
+            if (activity instanceof git.artdeell.mojo.ExitActivity && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                StarsCrash.onExitScreen(activity);
+            }
+            if (activity instanceof git.artdeell.mojo.LauncherActivity) {
+                // Offer a report if the last game crashed or was closed (StarsCrash).
+                StarsCrash.onLauncherResumed(activity);
+                // Launcher updates from GitHub Releases (release builds only).
+                StarsUpdater.onLauncherResumed(activity);
+            }
         }
         @Override public void onActivityPaused(android.app.Activity activity) {}
         @Override public void onActivityStopped(android.app.Activity activity) {}

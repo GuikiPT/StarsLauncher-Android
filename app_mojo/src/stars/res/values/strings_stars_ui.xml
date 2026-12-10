@@ -61,4 +61,21 @@
     <string name="stars_update_downloading">Baixando a atualização do Stars (%1$s de %2$s)</string>
     <string name="stars_update_permission_msg">Para atualizar, o Android precisa que você deixe o Stars instalar apps.\n\nNa próxima tela, ative "Permitir desta fonte" e depois volte para o Stars.</string>
     <string name="stars_update_permission_go">Abrir configurações</string>
+    <!-- Crash reports (StarsCrash): sent to mclo.gs, the player gets a link. %1$s = the link. -->
+    <string name="stars_crash_title">O jogo fechou com um erro</string>
+    <string name="stars_crash_msg">Algo deu errado e o jogo fechou.\n\nSe isso continuar acontecendo, envie um relatório: ele junta o log do jogo e as informações do seu celular num link, para você mandar no Discord da Stars.</string>
+    <string name="stars_closed_title">O jogo foi fechado</string>
+    <string name="stars_closed_msg">O jogo fechou sozinho. Isso costuma acontecer quando o celular fica sem memória, ou quando você sai do jogo para outro app.\n\nSe aconteceu sem você sair do jogo, envie um relatório: ele junta o log do jogo e as informações do seu celular num link, para você mandar no Discord da Stars.</string>
+    <string name="stars_report_title">Enviar relatório</string>
+    <string name="stars_report_msg">O relatório junta o log do jogo e as informações do seu celular (modelo, memória, configurações) num link, para você mandar no Discord da Stars quando algo der errado.\n\nQuem tiver o link pode ver o relatório. Senhas e códigos de login nunca são enviados.</string>
+    <string name="stars_report_send">Enviar relatório</string>
+    <string name="stars_report_close">Fechar</string>
+    <string name="stars_report_sending">Enviando relatório…</string>
+    <string name="stars_report_done_title">Relatório enviado</string>
+    <string name="stars_report_done_msg">Mande este link no Discord da Stars, junto com o que aconteceu:\n\n%1$s\n\nO link já foi copiado.</string>
+    <string name="stars_report_share">Compartilhar</string>
+    <string name="stars_report_ok">OK</string>
+    <string name="stars_report_error_title">Não deu para enviar</string>
+    <string name="stars_report_error_msg">Não conseguimos enviar o relatório. Veja se a internet está funcionando e tente de novo.</string>
+    <string name="stars_report_retry">Tentar de novo</string>
 </resources>

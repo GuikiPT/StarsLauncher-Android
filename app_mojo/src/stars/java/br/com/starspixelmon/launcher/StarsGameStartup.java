@@ -15,6 +15,8 @@ public class StarsGameStartup extends ContentProvider {
         if (getContext() != null) {
             ((android.app.Application) getContext().getApplicationContext())
                     .registerActivityLifecycleCallbacks(new StarsGameLoading());
+            // A game is starting: lets the launcher notice later if it ended badly (StarsCrash).
+            StarsCrash.onGameProcessStarted(getContext());
         }
         return true;
     }

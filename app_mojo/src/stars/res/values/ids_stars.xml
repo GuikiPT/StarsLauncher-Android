@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ferramentas menu item: send a report (StarsSocialRow, StarsCrash). -->
+    <item name="stars_report_item" type="id" />
+</resources>
