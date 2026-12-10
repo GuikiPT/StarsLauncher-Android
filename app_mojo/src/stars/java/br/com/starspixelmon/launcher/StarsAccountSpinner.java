@@ -62,6 +62,20 @@ public class StarsAccountSpinner extends AccountSpinner implements StarsDesignLa
         super.onItemSelected(adapterView, view, i, l);
     }
 
+    /**
+     * Without accounts the list only has "Adicionar conta", so a tap goes straight to the login
+     * screen instead of opening a one-row list first. On the login screen itself Mojo ignores
+     * the request, so tapping again does nothing.
+     */
+    @Override
+    public boolean performClick() {
+        if (getCount() <= 1) {
+            git.artdeell.mojo.extra.ExtraCore.setValue(git.artdeell.mojo.extra.ExtraConstants.SELECT_AUTH_METHOD, true);
+            return true;
+        }
+        return super.performClick();
+    }
+
     private boolean isIdle() {
         if (sStep == null) return false;
         try {
