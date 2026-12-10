@@ -114,7 +114,7 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.8596",
+   "dynamicX": "${right} - px(186)",
    "dynamicY": "${screen_height} * 0.0441",
    "width": 46,
    "height": 34,
@@ -140,7 +140,7 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.9191",
+   "dynamicX": "${right} - px(136)",
    "dynamicY": "${screen_height} * 0.0441",
    "width": 46,
    "height": 34,
@@ -611,7 +611,7 @@
      0,
      0
     ],
-    "dynamicX": "${screen_width} * 0.8000",
+    "dynamicX": "${right} - px(236)",
     "dynamicY": "${screen_height} * 0.0441",
     "width": 46,
     "height": 34,
@@ -629,18 +629,18 @@
     "isHideable": true,
     "starsIcon": "more_horiz"
    },
-   "orientation": "DOWN",
+   "orientation": "FREE",
    "buttonProperties": [
     {
-     "name": "POKÉDEX",
+     "name": "VISÃO NOTURNA",
      "keycodes": [
-      37,
+      137,
       0,
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
+     "dynamicX": "${right} - px(236)",
+     "dynamicY": "${screen_height} * 0.0441 + px(38)",
      "width": 46,
      "height": 34,
      "isToggle": false,
@@ -655,33 +655,7 @@
      "passThruEnabled": false,
      "isDynamicBtn": false,
      "isHideable": true,
-     "starsIcon": "menu_book"
-    },
-    {
-     "name": "RESUMO",
-     "keycodes": [
-      36,
-      0,
-      0,
-      0
-     ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
-     "width": 46,
-     "height": 34,
-     "isToggle": false,
-     "opacity": 1,
-     "bgColor": -1339420854,
-     "strokeColor": -3703297,
-     "strokeWidth": 1.5,
-     "cornerRadius": 25,
-     "displayInGame": true,
-     "displayInMenu": false,
-     "isSwipeable": false,
-     "passThruEnabled": false,
-     "isDynamicBtn": false,
-     "isHideable": true,
-     "starsIcon": "info"
+     "starsIcon": "nightlight"
     },
     {
      "name": "CARTÃO",
@@ -691,8 +665,8 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
+     "dynamicX": "${right} - px(236)",
+     "dynamicY": "${screen_height} * 0.0441 + px(76)",
      "width": 46,
      "height": 34,
      "isToggle": false,
@@ -710,67 +684,15 @@
      "starsIcon": "badge"
     },
     {
-     "name": "AÇÃO",
-     "keycodes": [
-      50,
-      0,
-      0,
-      0
-     ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
-     "width": 46,
-     "height": 34,
-     "isToggle": false,
-     "opacity": 1,
-     "bgColor": -1339420854,
-     "strokeColor": -3703297,
-     "strokeWidth": 1.5,
-     "cornerRadius": 25,
-     "displayInGame": true,
-     "displayInMenu": false,
-     "isSwipeable": false,
-     "passThruEnabled": false,
-     "isDynamicBtn": false,
-     "isHideable": true,
-     "starsIcon": "bolt"
-    },
-    {
-     "name": "WIKI",
-     "keycodes": [
-      39,
-      0,
-      0,
-      0
-     ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
-     "width": 46,
-     "height": 34,
-     "isToggle": false,
-     "opacity": 1,
-     "bgColor": -1339420854,
-     "strokeColor": -3703297,
-     "strokeWidth": 1.5,
-     "cornerRadius": 25,
-     "displayInGame": true,
-     "displayInMenu": false,
-     "isSwipeable": false,
-     "passThruEnabled": false,
-     "isDynamicBtn": false,
-     "isHideable": true,
-     "starsIcon": "help"
-    },
-    {
-     "name": "MARCAR",
+     "name": "PRÓX. MOVIMENTO",
      "keycodes": [
       30,
       0,
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
+     "dynamicX": "${right} - px(236)",
+     "dynamicY": "${screen_height} * 0.0441 + px(114)",
      "width": 46,
      "height": 34,
      "isToggle": false,
@@ -785,7 +707,7 @@
      "passThruEnabled": false,
      "isDynamicBtn": false,
      "isHideable": true,
-     "starsIcon": "add_location"
+     "starsIcon": "autorenew"
     },
     {
      "name": "ZOOM",
@@ -795,8 +717,8 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.8000",
-     "dynamicY": "${screen_height} * 0.0441",
+     "dynamicX": "${right} - px(236)",
+     "dynamicY": "${screen_height} * 0.0441 + px(152)",
      "width": 46,
      "height": 34,
      "isToggle": false,

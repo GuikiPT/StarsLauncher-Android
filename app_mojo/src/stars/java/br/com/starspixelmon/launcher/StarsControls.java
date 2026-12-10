@@ -41,12 +41,11 @@ final class StarsControls {
 
     private static final Map<String, Integer> ICONS = new HashMap<>();
     static {
-        ICONS.put("add_location", R.drawable.stars_ic_add_location);
         ICONS.put("arrow_back", R.drawable.stars_ic_arrow_back);
+        ICONS.put("autorenew", R.drawable.stars_ic_autorenew);
         ICONS.put("auto_awesome", R.drawable.stars_ic_auto_awesome);
         ICONS.put("backpack", R.drawable.stars_ic_backpack);
         ICONS.put("badge", R.drawable.stars_ic_badge);
-        ICONS.put("bolt", R.drawable.stars_ic_bolt);
         ICONS.put("catching_pokemon", R.drawable.stars_ic_catching_pokemon);
         ICONS.put("chat", R.drawable.stars_ic_chat);
         ICONS.put("check", R.drawable.stars_ic_check);
@@ -54,17 +53,15 @@ final class StarsControls {
         ICONS.put("chevron_right", R.drawable.stars_ic_chevron_right);
         ICONS.put("directions_run", R.drawable.stars_ic_directions_run);
         ICONS.put("groups", R.drawable.stars_ic_groups);
-        ICONS.put("help", R.drawable.stars_ic_help);
-        ICONS.put("info", R.drawable.stars_ic_info);
         ICONS.put("keyboard", R.drawable.stars_ic_keyboard);
         ICONS.put("keyboard_double_arrow_down", R.drawable.stars_ic_keyboard_double_arrow_down);
         ICONS.put("keyboard_double_arrow_up", R.drawable.stars_ic_keyboard_double_arrow_up);
         ICONS.put("left_click", R.drawable.stars_ic_left_click);
         ICONS.put("map", R.drawable.stars_ic_map);
         ICONS.put("menu", R.drawable.stars_ic_menu);
-        ICONS.put("menu_book", R.drawable.stars_ic_menu_book);
         ICONS.put("more_horiz", R.drawable.stars_ic_more_horiz);
         ICONS.put("mouse", R.drawable.stars_ic_mouse);
+        ICONS.put("nightlight", R.drawable.stars_ic_nightlight);
         ICONS.put("pan_tool", R.drawable.stars_ic_pan_tool);
         ICONS.put("right_click", R.drawable.stars_ic_right_click);
         ICONS.put("swords", R.drawable.stars_ic_swords);
