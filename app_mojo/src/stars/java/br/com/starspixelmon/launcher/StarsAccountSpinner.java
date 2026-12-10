@@ -41,11 +41,53 @@ public class StarsAccountSpinner extends AccountSpinner implements StarsDesignLa
     public StarsAccountSpinner(@NonNull Context context) {
         super(context);
         watchRemovals();
+        stopListeningWhenClosed();
     }
 
     public StarsAccountSpinner(@NonNull Context context, AttributeSet attrs) {
         super(context, attrs);
         watchRemovals();
+        stopListeningWhenClosed();
+    }
+
+    /**
+     * Mojo's picker listens for finished sign-ins from the moment it is made and never stops.
+     * After the launcher was closed with Back and opened again, the old screen's picker was
+     * still listening, so one Microsoft sign-in ran twice or more: the first one used up
+     * Microsoft's one-time code, the others failed with "Bad Request" and showed the error.
+     * When the screen is closed for good, its picker stops listening.
+     * (Not on onDetachedFromWindow: Mojo calls that itself to close the list, even right
+     * before "Adicionar conta".)
+     */
+    private void stopListeningWhenClosed() {
+        android.content.Context c = getContext();
+        while (c instanceof android.content.ContextWrapper && !(c instanceof androidx.lifecycle.LifecycleOwner)) {
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        if (!(c instanceof androidx.lifecycle.LifecycleOwner)) return;
+        ((androidx.lifecycle.LifecycleOwner) c).getLifecycle().addObserver(
+                (androidx.lifecycle.LifecycleEventObserver) (owner, event) -> {
+                    if (event == androidx.lifecycle.Lifecycle.Event.ON_DESTROY) stopListening();
+                });
+    }
+
+    private void stopListening() {
+        String[][] listeners = {
+                {"mMicrosoftLoginListener", git.artdeell.mojo.extra.ExtraConstants.MICROSOFT_LOGIN_TODO},
+                {"mElyByLoginListener", git.artdeell.mojo.extra.ExtraConstants.ELYBY_LOGIN_TODO},
+                {"mMojangLoginListener", git.artdeell.mojo.extra.ExtraConstants.MOJANG_LOGIN_TODO},
+                {"mRefreshAccountsListener", git.artdeell.mojo.extra.ExtraConstants.REFRESH_ACCOUNT_SPINNER},
+        };
+        for (String[] l : listeners) {
+            try {
+                Field f = AccountSpinner.class.getDeclaredField(l[0]);
+                f.setAccessible(true);
+                git.artdeell.mojo.extra.ExtraCore.removeExtraListenerFromValue(
+                        l[1], (git.artdeell.mojo.extra.ExtraListener) f.get(this));
+            } catch (Exception ignored) {
+                // Mojo renamed it: nothing to remove.
+            }
+        }
     }
 
     /**
