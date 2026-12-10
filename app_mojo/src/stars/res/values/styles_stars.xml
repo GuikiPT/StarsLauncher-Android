@@ -16,10 +16,25 @@
         <item name="android:textColorSecondary">@color/stars_text_soft</item>
         <item name="android:fontFamily">@font/avenir_heavy</item>
         <item name="buttonBarButtonStyle">@style/Stars.Dialog.Button</item>
+        <item name="android:windowTitleStyle">@style/Stars.Dialog.Title</item>
+    </style>
+
+    <!-- Bigger than the message, so the dialog's subject stands out. -->
+    <style name="Stars.Dialog.Title" parent="RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:fontFamily">@font/avenir_black</item>
+        <item name="android:textAppearance">@style/Stars.Dialog.TitleText</item>
+    </style>
+
+    <style name="Stars.Dialog.TitleText" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:fontFamily">@font/avenir_black</item>
     </style>
 
     <style name="Stars.Dialog.Button" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
-        <item name="android:textColor">@color/stars_yellow</item>
+        <item name="android:textColor">@color/stars_dialog_button</item>
         <item name="android:fontFamily">@font/avenir_black</item>
     </style>
 
@@ -31,10 +46,20 @@
         <item name="android:textColorSecondary">@color/stars_text_soft</item>
         <item name="android:fontFamily">@font/avenir_heavy</item>
         <item name="android:buttonBarButtonStyle">@style/Stars.Dialog.Button.Platform</item>
+        <item name="android:windowTitleStyle">@style/Stars.Dialog.Title.Platform</item>
+    </style>
+
+    <style name="Stars.Dialog.Title.Platform">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:fontFamily">@font/avenir_black</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:scrollHorizontally">false</item>
+        <item name="android:textAppearance">@style/Stars.Dialog.TitleText</item>
     </style>
 
     <style name="Stars.Dialog.Button.Platform" parent="android:Widget.Material.Button.Borderless.Colored">
-        <item name="android:textColor">@color/stars_yellow</item>
+        <item name="android:textColor">@color/stars_dialog_button</item>
         <item name="android:fontFamily">@font/avenir_black</item>
     </style>
 </resources>

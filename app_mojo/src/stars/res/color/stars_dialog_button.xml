@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog button text: faded while the button can't be tapped yet (e.g. a countdown). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/stars_yellow" android:alpha="0.35" />
+    <item android:color="@color/stars_yellow" />
+</selector>
