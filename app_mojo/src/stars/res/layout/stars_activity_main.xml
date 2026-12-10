@@ -65,13 +65,14 @@
             app:layout_designWidth="89"
             app:layout_designHeight="89" />
 
-        <!-- Download progress shows where JOGAR is, like on desktop. -->
+        <!-- Download progress: a bar along the bottom, under the news panel and JOGAR. -->
         <br.com.starspixelmon.launcher.StarsProgressLayout
             android:id="@+id/progress_layout"
             android:visibility="gone"
+            app:layout_designLeft="51"
             app:layout_designRight="19"
-            app:layout_designBottom="69"
-            app:layout_designWidth="526" />
+            app:layout_designBottom="14"
+            app:layout_designHeight="52" />
     </br.com.starspixelmon.launcher.StarsDesignLayout>
 
 </br.com.starspixelmon.launcher.StarsRootLayout>

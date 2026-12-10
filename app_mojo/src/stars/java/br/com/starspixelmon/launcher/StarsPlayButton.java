@@ -82,6 +82,11 @@ public class StarsPlayButton extends MineButton {
      */
     @Override
     public boolean performClick() {
+        // A download is still running (the bar at the bottom): JOGAR waits for it.
+        if (git.artdeell.mojo.progresskeeper.ProgressKeeper.hasOngoingTasks()) {
+            android.widget.Toast.makeText(getContext(), R.string.stars_wait_download, android.widget.Toast.LENGTH_SHORT).show();
+            return true;
+        }
         if (!StarsMemory.hasAccount()) return super.performClick();
         if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
         return true;

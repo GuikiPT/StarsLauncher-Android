@@ -46,4 +46,5 @@
     <string name="stars_pack_space_msg">Para baixar o Stars, o celular precisa ter %1$s livres, mas só tem %2$s.\n\nApague fotos, vídeos ou apps que você não usa e toque em JOGAR de novo.</string>
     <string name="stars_pack_error_title">Não deu para baixar o Stars</string>
     <string name="stars_pack_error_msg">Não conseguimos baixar os arquivos do jogo. Veja se a internet está funcionando e toque em JOGAR de novo.\n\nO que já foi baixado não se perde: o download continua de onde parou.</string>
+    <string name="stars_wait_download">Espere o download terminar (a barra lá embaixo).</string>
 </resources>
