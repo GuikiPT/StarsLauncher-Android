@@ -106,7 +106,11 @@ final class StarsGameLoading implements Application.ActivityLifecycleCallbacks {
         return Math.round(dp * c.getResources().getDisplayMetrics().density);
     }
 
-    @Override public void onActivityResumed(@NonNull Activity activity) {}
+    @Override
+    public void onActivityResumed(@NonNull Activity activity) {
+        // The side menu opens again by itself when the controls editor starts (StarsEditorMenu).
+        if (activity instanceof git.artdeell.mojo.game.GameActivity) StarsEditorMenu.attach(activity);
+    }
     @Override public void onActivityPaused(@NonNull Activity activity) {}
     @Override public void onActivityStopped(@NonNull Activity activity) {}
     @Override public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
