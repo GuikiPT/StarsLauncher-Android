@@ -431,7 +431,28 @@ final class StarsModpack {
             }
         }
 
+        disableEarlyWindow(gameDir);
         selectInstance(gameDir, plan.versionId);
+    }
+
+    /**
+     * Turns off NeoForge's early loading window (config/fml.toml). On phones, the red screen it
+     * draws turns into a black box once Minecraft takes over, for the whole resource loading.
+     * Without it, Stars' own waiting screen shows first, then Minecraft's loading bar.
+     * NeoForge fills in the file's other settings itself when they are missing.
+     */
+    private static void disableEarlyWindow(File gameDir) throws IOException {
+        File fml = new File(gameDir, "config/fml.toml");
+        if (!fml.isFile()) {
+            File config = fml.getParentFile();
+            if (!config.isDirectory() && !config.mkdirs()) throw new IOException("mkdirs " + config);
+            StarsFiles.writeText(fml, "earlyWindowControl = false\n");
+            return;
+        }
+        String text = new String(java.nio.file.Files.readAllBytes(fml.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        String fixed = text.replaceAll("(?m)^(\\s*earlyWindowControl\\s*=\\s*)true\\b", "$1false");
+        if (!fixed.contains("earlyWindowControl")) fixed = "earlyWindowControl = false\n" + fixed;
+        if (!fixed.equals(text)) StarsFiles.writeText(fml, fixed);
     }
 
     /** Makes the game folder a Mojo instance named "Stars Pixelmon" if needed, and selects it. */

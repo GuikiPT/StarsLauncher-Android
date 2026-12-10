@@ -8,6 +8,12 @@
             android:name="br.com.starspixelmon.launcher.StarsStartup"
             android:authorities="${applicationId}.stars-startup"
             android:exported="false" />
+        <!-- Same idea for the game's process (Mojo runs the game in ":game"). -->
+        <provider
+            android:name="br.com.starspixelmon.launcher.StarsGameStartup"
+            android:authorities="${applicationId}.stars-game-startup"
+            android:process=":game"
+            android:exported="false" />
 
         <!-- The Stars screen is the desktop's landscape design: no portrait. -->
         <activity

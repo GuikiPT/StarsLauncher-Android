@@ -111,9 +111,9 @@
     <string name="preference_show_memory_warning_title">Mostrar aviso de memória</string>
     <string name="preference_show_memory_warning_summary">Mostra um aviso ao abrir o jogo se a memória livre for menor que a reservada para o jogo</string>
     <string name="option_do_not_show_again">Não mostrar de novo</string>
-    <string name="loading_screen_title">Esperando a janela do jogo abrir…</string>
+    <string name="loading_screen_title">Abrindo o Stars…</string>
     <string name="loading_screen_booted">Pronto - rodando em %1$s!</string>
-    <string name="loading_screen_warning">Se ficar preso aqui, o jogo pode ter travado</string>
+    <string name="loading_screen_warning">Isso pode levar até 1 minuto. Não feche o app.\nSe passar de 3 minutos, feche e abra o Stars de novo.</string>
     <string name="preference_metadata_clear">Limpar cache de metadados</string>
     <string name="preference_metadata_clear_summary">Apaga o cache de metadados e recria. Use se o launcher não mostrar versões novas do jogo ou de modloaders</string>
     <string name="preference_metadata_clear_fail">Falha ao apagar o cache</string>
