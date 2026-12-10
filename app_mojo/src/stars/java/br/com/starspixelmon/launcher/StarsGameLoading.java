@@ -47,7 +47,19 @@ final class StarsGameLoading implements Application.ActivityLifecycleCallbacks {
         style((FrameLayout) screen);
     }
 
-    @Override public void onActivityCreated(@NonNull Activity activity, Bundle state) {}
+    // Mojo's dialogs in the game (leave the editor, pick a layout, ...) get the Stars style, like
+    // the launcher's (StarsStartup does it there, but only in the launcher's process).
+    @Override
+    public void onActivityPreCreated(@NonNull Activity activity, Bundle state) {
+        activity.getTheme().applyStyle(R.style.Stars_DialogOverlay, true);
+    }
+    @Override
+    public void onActivityCreated(@NonNull Activity activity, Bundle state) {
+        // Android 9 and older have no onActivityPreCreated.
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) {
+            onActivityPreCreated(activity, state);
+        }
+    }
 
     private static void style(FrameLayout screen) {
         android.content.Context c = screen.getContext();
@@ -108,8 +120,8 @@ final class StarsGameLoading implements Application.ActivityLifecycleCallbacks {
 
     @Override
     public void onActivityResumed(@NonNull Activity activity) {
-        // The side menu opens again by itself when the controls editor starts (StarsEditorMenu).
-        if (activity instanceof git.artdeell.mojo.game.GameActivity) StarsEditorMenu.attach(activity);
+        // The side menu's Stars look, and it opens again when the controls editor starts.
+        if (activity instanceof git.artdeell.mojo.game.GameActivity) StarsGameMenu.attach(activity);
     }
     @Override public void onActivityPaused(@NonNull Activity activity) {}
     @Override public void onActivityStopped(@NonNull Activity activity) {}
