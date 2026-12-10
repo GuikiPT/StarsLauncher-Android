@@ -58,7 +58,7 @@ final class StarsControls {
         ICONS.put("keyboard_double_arrow_up", R.drawable.stars_ic_keyboard_double_arrow_up);
         ICONS.put("left_click", R.drawable.stars_ic_left_click);
         ICONS.put("map", R.drawable.stars_ic_map);
-        ICONS.put("menu", R.drawable.stars_ic_menu);
+        ICONS.put("settings", R.drawable.stars_ic_settings);
         ICONS.put("more_horiz", R.drawable.stars_ic_more_horiz);
         ICONS.put("mouse", R.drawable.stars_ic_mouse);
         ICONS.put("nightlight", R.drawable.stars_ic_nightlight);
