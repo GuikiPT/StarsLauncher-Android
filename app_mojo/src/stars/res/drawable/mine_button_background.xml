@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stars look for Mojo's buttons (login choices, dialogs...): purple panel, magenta border. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <gradient android:angle="270" android:startColor="#5A1590" android:endColor="#3D0C68" />
+            <stroke android:width="3dp" android:color="@color/stars_yellow" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item android:state_enabled="false">
+        <shape>
+            <solid android:color="#802A0A4A" />
+            <stroke android:width="2dp" android:color="#80D65FE4" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:angle="270" android:startColor="@color/stars_panel_top" android:endColor="@color/stars_panel_bottom" />
+            <stroke android:width="3dp" android:color="@color/stars_magenta" />
+            <corners android:radius="14dp" />
+        </shape>
+    </item>
+</selector>

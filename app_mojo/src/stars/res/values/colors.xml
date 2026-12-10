@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stars Pixelmon colors, from the desktop launcher (stars.css). Overrides Mojo's colors.xml. -->
+<resources>
+    <color name="stars_yellow">#FFD23C</color>
+    <color name="stars_yellow_deep">#FFB81C</color>
+    <color name="stars_ink">#2E0B4F</color>
+    <color name="stars_magenta">#D65FE4</color>
+    <color name="stars_panel_top">#3D0C68</color>
+    <color name="stars_panel_bottom">#2A0A4A</color>
+    <color name="stars_night">#120624</color>
+    <color name="stars_dim">#E0120624</color>
+    <color name="stars_text_soft">#F3ECFF</color>
+
+    <color name="minebutton_color">@color/stars_yellow</color>
+    <color name="minebutton_secondary">@color/stars_ink</color>
+    <!-- Mojo's screens (settings, login...) paint this. Transparent: StarsRootLayout dims behind them. -->
+    <color name="background_app">@android:color/transparent</color>
+    <color name="background_overlay">#4A1A7A</color>
+    <color name="background_status_bar">@android:color/transparent</color>
+    <color name="background_bottom_bar">@color/stars_panel_bottom</color>
+    <color name="secondary_text">#CDB6EA</color>
+</resources>

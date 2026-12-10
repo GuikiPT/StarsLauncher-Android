@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Overrides Mojo's settings icon (set by LauncherActivity on the main screen). -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/stars_configuracoes" />

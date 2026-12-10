@@ -15,6 +15,12 @@ android {
     }
 }
 
+dependencies {
+    // Reads the site's launcher.yml (Stars screen: background, music, links, news).
+    // SafeConstructor only, so the file can't create Java objects.
+    starsImplementation 'org.yaml:snakeyaml:1.33:android'
+}
+
 // Mojo's build types hard-code its own package and file provider authority.
 // Build type values beat flavor values, so they are replaced per variant here.
 androidComponents {

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Overrides Mojo's "back to main screen" icon (set by LauncherActivity outside the main screen).
+    Same 170x171 canvas as the settings art: the button is the 89x89 square at 41,41.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="170dp" android:height="171dp" android:viewportWidth="170" android:viewportHeight="171">
+    <path android:fillColor="#3D0C68" android:strokeColor="#D65FE4" android:strokeWidth="4"
+        android:pathData="M59,43h52a16,16 0,0 1,16 16v52a16,16 0,0 1,-16 16h-52a16,16 0,0 1,-16 -16v-52a16,16 0,0 1,16 -16z" />
+    <group android:translateX="63" android:translateY="63.5" android:scaleX="1.8333" android:scaleY="1.8333">
+        <path android:fillColor="#FFFFFF" android:pathData="M10,20v-6h4v6h5v-8h3L12,3 2,12h3v8z" />
+    </group>
+</vector>

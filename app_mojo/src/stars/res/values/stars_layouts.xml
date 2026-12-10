@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mojo's main activity and main menu use the Stars layouts. -->
+<resources>
+    <item name="activity_mojo_ui" type="layout">@layout/stars_activity_main</item>
+    <item name="fragment_launcher" type="layout">@layout/stars_fragment_main</item>
+</resources>

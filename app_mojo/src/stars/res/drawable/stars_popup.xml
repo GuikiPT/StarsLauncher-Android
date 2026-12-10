@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drop-down lists (accounts, instances), like #accountMenu on desktop. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient android:angle="270" android:startColor="#F23D0C68" android:endColor="#F22A0A4A" />
+    <stroke android:width="2dp" android:color="@color/stars_magenta" />
+    <corners android:radius="16dp" />
+</shape>

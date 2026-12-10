@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stars main screen texts (Portuguese, like the desktop launcher). -->
+<resources>
+    <string name="stars_news_empty_title">Sem novidades por enquanto</string>
+    <string name="stars_news_empty_message">As novidades do servidor aparecem aqui.</string>
+    <string name="stars_players_offline">OFFLINE</string>
+    <string name="stars_account_microsoft">Conta Original</string>
+    <string name="stars_account_elyby">Conta Ely.by</string>
+    <string name="stars_account_local">Conta Pirata</string>
+    <string name="stars_music">Música</string>
+    <string name="stars_play">Jogar</string>
+    <string name="stars_settings">Configurações</string>
+    <string name="stars_ready">Pronto para explorar o Stars</string>
+    <string name="stars_edit_instance">Editar instância</string>
+    <string name="stars_tools">Ferramentas</string>
+</resources>

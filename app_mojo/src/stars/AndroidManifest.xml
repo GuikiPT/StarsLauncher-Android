@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Stars changes to Mojo's manifest (merged into it). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application android:localeConfig="@xml/stars_locales">
+        <!-- Sets Brazilian Portuguese as the app language on the first start. -->
+        <provider
+            android:name="br.com.starspixelmon.launcher.StarsStartup"
+            android:authorities="${applicationId}.stars-startup"
+            android:exported="false" />
+
+        <!-- The Stars screen is the desktop's landscape design: no portrait. -->
+        <activity
+            android:name="git.artdeell.mojo.LauncherActivity"
+            android:screenOrientation="sensorLandscape"
+            tools:node="merge" />
+    </application>
+</manifest>

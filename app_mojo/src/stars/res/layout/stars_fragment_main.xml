@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Stars replacement for Mojo's fragment_launcher (see values/stars_layouts.xml).
+    Keeps every ID MainMenuFragment uses; Mojo's extra buttons stay hidden.
+    Positions are in pixels of the desktop launcher's 1920x1080 design;
+    news, players and JOGAR are a little larger than on desktop for touch screens.
+-->
+<br.com.starspixelmon.launcher.StarsDesignLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/fragment_menu_main"
+    android:clipChildren="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/stars_logo"
+        android:src="@drawable/stars_logo"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/app_short_name"
+        app:layout_designLeft="34"
+        app:layout_designTop="-6"
+        app:layout_designWidth="466"
+        app:layout_designHeight="348" />
+
+    <br.com.starspixelmon.launcher.StarsSocialRow
+        android:id="@+id/stars_social_row"
+        app:layout_designRight="19"
+        app:layout_designTop="192"
+        app:layout_designHeight="70" />
+
+    <ImageView
+        android:id="@+id/stars_news_art"
+        android:src="@drawable/stars_novidades"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no"
+        app:layout_designLeft="-23"
+        app:layout_designBottom="27"
+        app:layout_designWidth="931"
+        app:layout_designHeight="499" />
+
+    <br.com.starspixelmon.launcher.StarsNewsList
+        android:id="@+id/stars_news_list"
+        app:layout_designLeft="51"
+        app:layout_designBottom="87"
+        app:layout_designWidth="790"
+        app:layout_designHeight="288" />
+
+    <ImageView
+        android:id="@+id/stars_players_art"
+        android:src="@drawable/stars_jogadores"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no"
+        app:layout_designRight="555"
+        app:layout_designBottom="108"
+        app:layout_designWidth="220"
+        app:layout_designHeight="94" />
+
+    <br.com.starspixelmon.launcher.StarsPlayerCount
+        android:id="@+id/stars_player_count"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="#FFFFFF"
+        android:fontFamily="@font/avenir_black"
+        android:shadowColor="#D9140428"
+        android:shadowDy="3"
+        android:shadowRadius="10"
+        app:designTextSize="48"
+        app:layout_designRight="575"
+        app:layout_designBottom="108"
+        app:layout_designWidth="124"
+        app:layout_designHeight="94" />
+
+    <br.com.starspixelmon.launcher.StarsVersionSpinner
+        android:id="@+id/mc_version_spinner"
+        android:textColor="#FFFFFF"
+        android:fontFamily="@font/avenir_heavy"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:designTextSize="22"
+        app:layout_designRight="40"
+        app:layout_designBottom="258"
+        app:layout_designWidth="500"
+        app:layout_designHeight="60" />
+
+    <br.com.starspixelmon.launcher.StarsPlayButton
+        android:id="@+id/play_button"
+        android:contentDescription="@string/stars_play"
+        android:text=""
+        app:layout_designRight="19"
+        app:layout_designBottom="69"
+        app:layout_designWidth="526"
+        app:layout_designHeight="173" />
+
+    <TextView
+        android:id="@+id/stars_status_text"
+        android:text="@string/stars_ready"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="#E5D6FF"
+        android:fontFamily="@font/avenir_medium"
+        android:shadowColor="#D9140428"
+        android:shadowDy="2"
+        android:shadowRadius="6"
+        app:designTextSize="22"
+        app:layout_designRight="19"
+        app:layout_designBottom="20"
+        app:layout_designWidth="526"
+        app:layout_designHeight="46" />
+
+    <!-- Mojo's own main-menu buttons: kept for MainMenuFragment, hidden.
+         The tools button in the social row opens them from a menu. -->
+    <Button android:id="@+id/news_button" android:text="@string/mcl_tab_wiki" android:visibility="gone" />
+    <Button android:id="@+id/social_media_button" android:text="@string/mcl_button_social_media" android:visibility="gone" />
+    <Button android:id="@+id/custom_control_button" android:text="@string/mcl_option_customcontrol" android:visibility="gone" />
+    <Button android:id="@+id/install_jar_button" android:text="@string/main_install_jar_file" android:visibility="gone" />
+    <Button android:id="@+id/share_logs_button" android:text="@string/main_share_logs" android:visibility="gone" />
+    <Button android:id="@+id/open_files_button" android:text="@string/mcl_button_open_directory" android:visibility="gone" />
+    <ImageButton android:id="@+id/edit_profile_button" android:contentDescription="@string/stars_edit_instance" android:visibility="gone" />
+</br.com.starspixelmon.launcher.StarsDesignLayout>

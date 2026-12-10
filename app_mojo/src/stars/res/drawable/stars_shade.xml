@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Soft vignette over the background, like #bgShade on desktop. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <gradient android:type="radial" android:gradientRadius="75%p"
+                android:centerX="0.5" android:centerY="0.45"
+                android:startColor="#00120624" android:centerColor="#00120624" android:endColor="#80120624" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <gradient android:angle="90" android:startColor="#61120624" android:centerY="0.32"
+                android:centerColor="#00120624" android:endColor="#00120624" />
+        </shape>
+    </item>
+</layer-list>

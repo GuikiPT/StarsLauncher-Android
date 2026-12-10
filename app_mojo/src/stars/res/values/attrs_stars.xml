@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Position of a child of StarsDesignLayout, in pixels of the desktop launcher's 1920x1080 design. -->
+    <declare-styleable name="StarsDesignLayout_Layout">
+        <attr name="layout_designLeft" format="float" />
+        <attr name="layout_designTop" format="float" />
+        <attr name="layout_designRight" format="float" />
+        <attr name="layout_designBottom" format="float" />
+        <attr name="layout_designWidth" format="float" />
+        <attr name="layout_designHeight" format="float" />
+    </declare-styleable>
+    <!-- Text size in pixels of the 1920x1080 design. -->
+    <declare-styleable name="StarsDesignText">
+        <attr name="designTextSize" format="float" />
+    </declare-styleable>
+</resources>
