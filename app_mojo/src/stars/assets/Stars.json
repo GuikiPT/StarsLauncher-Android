@@ -12,8 +12,8 @@
    ],
    "dynamicX": "${screen_width} * 0.0128",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 60,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -25,7 +25,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "menu"
   },
   {
    "name": "VOLTAR",
@@ -35,10 +36,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.0957",
+   "dynamicX": "${screen_width} * 0.0723",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 64,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -50,7 +51,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "arrow_back"
   },
   {
    "name": "CHAT",
@@ -60,10 +62,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.1809",
+   "dynamicX": "${screen_width} * 0.1319",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 54,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -75,7 +77,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "chat"
   },
   {
    "name": "TECLADO",
@@ -85,10 +88,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.2489",
+   "dynamicX": "${screen_width} * 0.1915",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 72,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -100,7 +103,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "keyboard"
   },
   {
    "name": "CURSOR",
@@ -110,10 +114,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.8234",
+   "dynamicX": "${screen_width} * 0.8596",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 66,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -125,7 +129,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "mouse"
   },
   {
    "name": "OCULTAR",
@@ -135,10 +140,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.9085",
+   "dynamicX": "${screen_width} * 0.9191",
    "dynamicY": "${screen_height} * 0.0441",
-   "width": 66,
-   "height": 28,
+   "width": 46,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -150,7 +155,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "visibility_off"
   },
   {
    "name": "BOLSA",
@@ -160,10 +166,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.0745",
-   "dynamicY": "${screen_height} * 0.5242",
-   "width": 80,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.1957",
+   "dynamicY": "${screen_height} * 0.4317",
+   "width": 52,
+   "height": 42,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -175,7 +181,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "backpack"
   },
   {
    "name": "POKÉMON",
@@ -186,8 +193,34 @@
     0
    ],
    "dynamicX": "${screen_width} * 0.1957",
-   "dynamicY": "${screen_height} * 0.5595",
-   "width": 88,
+   "dynamicY": "${screen_height} * 0.5463",
+   "width": 52,
+   "height": 42,
+   "isToggle": false,
+   "opacity": 1,
+   "bgColor": -1339420854,
+   "strokeColor": -3703297,
+   "strokeWidth": 1.5,
+   "cornerRadius": 25,
+   "displayInGame": true,
+   "displayInMenu": false,
+   "isSwipeable": false,
+   "passThruEnabled": false,
+   "isDynamicBtn": false,
+   "isHideable": true,
+   "starsIcon": "catching_pokemon"
+  },
+  {
+   "name": "◀",
+   "keycodes": [
+    19,
+    0,
+    0,
+    0
+   ],
+   "dynamicX": "${screen_width} * 0.1957",
+   "dynamicY": "${screen_height} * 0.6608",
+   "width": 40,
    "height": 34,
    "isToggle": false,
    "opacity": 1,
@@ -200,32 +233,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
-  },
-  {
-   "name": "◀",
-   "keycodes": [
-    19,
-    0,
-    0,
-    0
-   ],
-   "dynamicX": "${screen_width} * 0.1957",
-   "dynamicY": "${screen_height} * 0.6652",
-   "width": 40,
-   "height": 32,
-   "isToggle": false,
-   "opacity": 1,
-   "bgColor": -1339420854,
-   "strokeColor": -3703297,
-   "strokeWidth": 1.5,
-   "cornerRadius": 25,
-   "displayInGame": true,
-   "displayInMenu": false,
-   "isSwipeable": false,
-   "passThruEnabled": false,
-   "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "chevron_left"
   },
   {
    "name": "▶",
@@ -236,9 +245,9 @@
     0
    ],
    "dynamicX": "${screen_width} * 0.2489",
-   "dynamicY": "${screen_height} * 0.6652",
+   "dynamicY": "${screen_height} * 0.6608",
    "width": 40,
-   "height": 32,
+   "height": 34,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -250,7 +259,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "chevron_right"
   },
   {
    "name": "CORRER",
@@ -261,9 +271,9 @@
     0
    ],
    "dynamicX": "${screen_width} * 0.1957",
-   "dynamicY": "${screen_height} * 0.7753",
-   "width": 80,
-   "height": 30,
+   "dynamicY": "${screen_height} * 0.7665",
+   "width": 52,
+   "height": 38,
    "isToggle": true,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -275,7 +285,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "directions_run"
   },
   {
    "name": "MAPA",
@@ -287,8 +298,8 @@
    ],
    "dynamicX": "${screen_width} * 0.1957",
    "dynamicY": "${screen_height} * 0.8722",
-   "width": 80,
-   "height": 30,
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -300,7 +311,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "map"
   },
   {
    "name": "HABIL.",
@@ -310,10 +322,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.8128",
-   "dynamicY": "${screen_height} * 0.5154",
-   "width": 70,
-   "height": 30,
+   "dynamicX": "${screen_width} * 0.8255",
+   "dynamicY": "${screen_height} * 0.4934",
+   "width": 52,
+   "height": 40,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -325,7 +337,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "auto_awesome"
   },
   {
    "name": "ATACAR",
@@ -350,7 +363,8 @@
    "isSwipeable": false,
    "passThruEnabled": true,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "swords"
   },
   {
    "name": "USAR",
@@ -375,7 +389,8 @@
    "isSwipeable": false,
    "passThruEnabled": true,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "pan_tool"
   },
   {
    "name": "AGACHAR",
@@ -387,8 +402,8 @@
    ],
    "dynamicX": "${screen_width} * 0.8021",
    "dynamicY": "${screen_height} * 0.7930",
-   "width": 66,
-   "height": 58,
+   "width": 60,
+   "height": 60,
    "isToggle": true,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -400,7 +415,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "keyboard_double_arrow_down"
   },
   {
    "name": "PULAR",
@@ -412,8 +428,8 @@
    ],
    "dynamicX": "${screen_width} * 0.8936",
    "dynamicY": "${screen_height} * 0.7930",
-   "width": 66,
-   "height": 58,
+   "width": 60,
+   "height": 60,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -425,7 +441,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "keyboard_double_arrow_up"
   },
   {
    "name": "OK",
@@ -436,9 +453,9 @@
     0
    ],
    "dynamicX": "${screen_width} * 0.0213",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 60,
-   "height": 32,
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -450,7 +467,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "check"
   },
   {
    "name": "MAPA",
@@ -460,10 +478,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.1021",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 68,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.0851",
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -475,7 +493,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "map"
   },
   {
    "name": "EQUIPE",
@@ -485,10 +504,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.6404",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 68,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.7447",
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -500,7 +519,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "groups"
   },
   {
    "name": "BOLSA",
@@ -510,10 +530,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.7277",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 68,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.8085",
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -525,7 +545,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "backpack"
   },
   {
    "name": "DIREITO",
@@ -535,10 +556,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.8149",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 68,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.8723",
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -550,7 +571,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "right_click"
   },
   {
    "name": "CLIQUE",
@@ -560,10 +582,10 @@
     0,
     0
    ],
-   "dynamicX": "${screen_width} * 0.9021",
-   "dynamicY": "${screen_height} * 0.8546",
-   "width": 68,
-   "height": 32,
+   "dynamicX": "${screen_width} * 0.9362",
+   "dynamicY": "${screen_height} * 0.8458",
+   "width": 52,
+   "height": 38,
    "isToggle": false,
    "opacity": 1,
    "bgColor": -1339420854,
@@ -575,7 +597,8 @@
    "isSwipeable": false,
    "passThruEnabled": false,
    "isDynamicBtn": false,
-   "isHideable": true
+   "isHideable": true,
+   "starsIcon": "left_click"
   }
  ],
  "mDrawerDataList": [
@@ -588,10 +611,10 @@
      0,
      0
     ],
-    "dynamicX": "${screen_width} * 0.7447",
+    "dynamicX": "${screen_width} * 0.8000",
     "dynamicY": "${screen_height} * 0.0441",
-    "width": 54,
-    "height": 28,
+    "width": 46,
+    "height": 34,
     "isToggle": false,
     "opacity": 1,
     "bgColor": -1339420854,
@@ -603,7 +626,8 @@
     "isSwipeable": false,
     "passThruEnabled": false,
     "isDynamicBtn": false,
-    "isHideable": true
+    "isHideable": true,
+    "starsIcon": "more_horiz"
    },
    "orientation": "DOWN",
    "buttonProperties": [
@@ -615,10 +639,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -630,7 +654,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "menu_book"
     },
     {
      "name": "RESUMO",
@@ -640,10 +665,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -655,7 +680,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "info"
     },
     {
      "name": "CARTÃO",
@@ -665,10 +691,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -680,7 +706,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "badge"
     },
     {
      "name": "AÇÃO",
@@ -690,10 +717,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -705,7 +732,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "bolt"
     },
     {
      "name": "WIKI",
@@ -715,10 +743,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -730,7 +758,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "help"
     },
     {
      "name": "MARCAR",
@@ -740,10 +769,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -755,7 +784,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "add_location"
     },
     {
      "name": "ZOOM",
@@ -765,10 +795,10 @@
       0,
       0
      ],
-     "dynamicX": "${screen_width} * 0.7447",
+     "dynamicX": "${screen_width} * 0.8000",
      "dynamicY": "${screen_height} * 0.0441",
-     "width": 84,
-     "height": 28,
+     "width": 46,
+     "height": 34,
      "isToggle": false,
      "opacity": 1,
      "bgColor": -1339420854,
@@ -780,7 +810,8 @@
      "isSwipeable": false,
      "passThruEnabled": false,
      "isDynamicBtn": false,
-     "isHideable": true
+     "isHideable": true,
+     "starsIcon": "zoom_in"
     }
    ]
   }
