@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: a different name on the home screen, so the debug app ("...debug")
+     is easy to tell apart from the released Stars app installed next to it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:label="@string/stars_debug_app_name"
+        tools:replace="android:label">
+        <activity
+            android:name="git.artdeell.mojo.TestStorageActivity"
+            android:label="@string/stars_debug_app_name"
+            tools:replace="android:label" />
+        <activity
+            android:name="git.artdeell.mojo.LauncherActivity"
+            android:label="@string/stars_debug_app_name"
+            tools:replace="android:label" />
+    </application>
+</manifest>

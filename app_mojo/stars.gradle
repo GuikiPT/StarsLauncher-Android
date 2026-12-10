@@ -34,6 +34,15 @@ android {
         }
     }
 
+    // Debug builds are named "Stars Debug" on the home screen (src/starsDebug), so they are easy
+    // to tell apart from the released app installed next to them.
+    sourceSets {
+        debug {
+            manifest.srcFile 'src/starsDebug/AndroidManifest.xml'
+            res.srcDirs += 'src/starsDebug/res'
+        }
+    }
+
     if (starsKeystore.isFile()) {
         signingConfigs {
             starsRelease {

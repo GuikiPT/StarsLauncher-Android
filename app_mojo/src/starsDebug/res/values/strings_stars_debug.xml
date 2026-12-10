@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen name of the debug app (not translated: it's for testing). -->
+    <string name="stars_debug_app_name" translatable="false">Stars Debug</string>
+</resources>
