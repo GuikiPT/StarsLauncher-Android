@@ -37,8 +37,8 @@ import git.artdeell.mojo.Tools;
 
 /**
  * Builds the text of a Stars report: the phone (model, CPU, GPU, memory, storage, screen), the
- * launcher and game settings, the mod list, the latest crash report and the game and launcher
- * logs. Login tokens are removed before it leaves the phone (see {@link #redact}).
+ * launcher and game settings, the mod list, the latest crash report, how Android says the game
+ * ended, the Java VM's fatal error file, and the game, launcher and Android logs. Login tokens are removed before it leaves the phone (see {@link #redact}).
  * StarsCrash uploads it to mclo.gs.
  */
 final class StarsReport {
@@ -175,11 +175,29 @@ final class StarsReport {
             out.append(limit(read(crash), 3_000)).append('\n');
         }
 
+        section(out, "How the game's process ended (Android)");
+        androidExits(context, out, summary, sessionStart);
+
+        section(out, "Java fatal error (hs_err)");
+        File hsErr = newestHsErr(game);
+        if (hsErr == null) {
+            out.append("(none)\n");
+        } else {
+            line(out, "File", hsErr.getName() + " (" + time(hsErr.lastModified()) + ")");
+            if (sessionStart > 0 && hsErr.lastModified() < sessionStart) {
+                out.append("(older than the last game)\n");
+            }
+            out.append(limit(read(hsErr), 700)).append('\n');
+        }
+
         section(out, "Minecraft log (logs/latest.log)");
-        out.append(limit(read(new File(game, "logs/latest.log")), 9_000)).append('\n');
+        out.append(limit(read(new File(game, "logs/latest.log")), 7_000)).append('\n');
 
         section(out, "Launcher log (latestlog.txt)");
-        out.append(limit(read(new File(Tools.DIR_GAME_HOME, "latestlog.txt")), 6_000)).append('\n');
+        out.append(limit(read(new File(Tools.DIR_GAME_HOME, "latestlog.txt")), 4_500)).append('\n');
+
+        section(out, "Android log (logcat, this app only)");
+        out.append(limit(logcat(), 3_500)).append('\n');
 
         String text = redact(out.toString());
         String[] lines = text.split("\n", -1);
@@ -187,6 +205,73 @@ final class StarsReport {
             text = TextUtils.join("\n", Arrays.copyOf(lines, MAX_LINES)) + "\n(cortado)";
         }
         return new StarsReport(text, summary);
+    }
+
+    // --- Android's side ---
+
+    /** Android's records of how the launcher's processes ended, newest first. */
+    private static void androidExits(Context context, StringBuilder out, List<Info> summary, long sessionStart) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            out.append("(needs Android 11 or newer)\n");
+            return;
+        }
+        List<android.app.ApplicationExitInfo> exits = StarsGameExit.all(context, 12);
+        if (exits.isEmpty()) {
+            out.append("(none)\n");
+            return;
+        }
+        boolean summarized = false;
+        for (android.app.ApplicationExitInfo info : exits) {
+            String process = info.getProcessName() == null ? "?" : info.getProcessName();
+            boolean game = process.endsWith(":game");
+            out.append(time(info.getTimestamp())).append("  ")
+                    .append(process.substring(process.lastIndexOf(':') + 1)).append("  ")
+                    .append(StarsGameExit.describe(info))
+                    .append(sessionStart > 0 && info.getTimestamp() >= sessionStart ? "  <- last game" : "")
+                    .append('\n');
+            if (game && !summarized && info.getTimestamp() >= sessionStart) {
+                summary.add(new Info("exit", "Fim do jogo (Android)", StarsGameExit.describe(info)));
+                summarized = true;
+            }
+            String trace = StarsGameExit.trace(info);
+            if (trace != null) out.append(limit(trace, 400)).append('\n');
+        }
+    }
+
+    /** The newest "hs_err_pid*.log" the Java VM writes when it dies in native code. */
+    private static File newestHsErr(File game) {
+        File best = null;
+        for (File dir : new File[]{game, new File(Tools.DIR_GAME_HOME)}) {
+            File[] files = dir.listFiles((d, name) -> name.startsWith("hs_err_pid") && name.endsWith(".log"));
+            if (files == null) continue;
+            for (File f : files) {
+                if (best == null || f.lastModified() > best.lastModified()) best = f;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Android's log. An app only sees its own lines (both the launcher and the game), and they
+     * are kept for a while after the game closes, so this shows what Android said about it.
+     */
+    private static String logcat() {
+        Process p = null;
+        try {
+            p = new ProcessBuilder("logcat", "-d", "-v", "threadtime", "-t", "6000")
+                    .redirectErrorStream(true).start();
+            try (InputStream in = p.getInputStream()) {
+                ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                byte[] b = new byte[16384];
+                int n;
+                while ((n = in.read(b)) > 0 && buf.size() < 4_000_000) buf.write(b, 0, n);
+                return buf.toString(StandardCharsets.UTF_8.name());
+            }
+        } catch (Exception e) {
+            return "(logcat: " + e + ")";
+        } finally {
+            if (p != null) p.destroy();
+        }
     }
 
     // --- Removing login secrets ---
