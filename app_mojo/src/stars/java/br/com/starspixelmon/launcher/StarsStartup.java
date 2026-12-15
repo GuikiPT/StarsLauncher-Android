@@ -88,7 +88,10 @@ public class StarsStartup extends ContentProvider {
         @Override public void onActivityPaused(android.app.Activity activity) {}
         @Override public void onActivityStopped(android.app.Activity activity) {}
         @Override public void onActivitySaveInstanceState(android.app.Activity activity, android.os.Bundle state) {}
-        @Override public void onActivityDestroyed(android.app.Activity activity) {}
+        @Override
+        public void onActivityDestroyed(android.app.Activity activity) {
+            if (activity instanceof git.artdeell.mojo.LauncherActivity) StarsCrash.onLauncherDestroyed(activity);
+        }
     }
 
     @Override

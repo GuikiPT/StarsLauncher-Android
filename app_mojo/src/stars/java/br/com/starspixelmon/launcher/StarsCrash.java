@@ -35,8 +35,10 @@ import git.artdeell.mojo.Tools;
  * The game's process (":game") writes a session file when it starts. When the launcher screen
  * opens again and the game is no longer running, the session file says how it ended:
  * - Mojo's "game exited with code X" screen was shown (crash): its exit code was recorded;
- * - the game log ends with "Stopping!": the player quit normally, nothing to show;
- * - otherwise the game was closed from outside, usually by Android to free memory.
+ * - on Android 11+, Android's own record of why the game's process ended (StarsGameExit): a crash,
+ *   Android closing it to free memory, or the player swiping it away (nothing to show);
+ * - otherwise the game log: ending with "Stopping!" means the player quit normally, nothing to
+ *   show; anything else means it was closed from outside, usually by Android to free memory.
  * Mojo's exit screen is replaced by this one, so the player sees a single Stars dialog.
  * A report can also be sent any time from Ferramentas.
  */
@@ -45,8 +47,6 @@ final class StarsCrash {
     private static final String SESSION = "stars-session.json";
     private static final String UPLOAD_URL = "https://api.mclo.gs/1/log";
     private static final String SOURCE = "Stars Launcher Android";
-
-    private static boolean sShowing;
 
     private StarsCrash() {}
 
@@ -59,6 +59,26 @@ final class StarsCrash {
         } catch (Exception e) {
             Log.w(TAG, "Could not write the game session", e);
         }
+    }
+
+    /**
+     * In the game's process: the game went on or off screen. Remembered in the session file, so
+     * a game closed while in the background (swiped away in the recent apps) shows no dialog.
+     * Mojo keeps a foreground service in the game's process, so Android's own record can't tell.
+     */
+    static void onGameShown(Context context, boolean shown) {
+        File file = new File(context.getFilesDir(), SESSION);
+        StarsConfig.EXECUTOR.execute(() -> {
+            try {
+                if (!file.isFile()) return;
+                JSONObject s = new JSONObject(StarsReport.read(file));
+                if (shown) s.remove("hidden");
+                else s.put("hidden", System.currentTimeMillis());
+                StarsFiles.writeText(file, s.toString());
+            } catch (Exception e) {
+                Log.w(TAG, "Could not record the game's visibility", e);
+            }
+        });
     }
 
     /** Mojo's "game exited with code X" screen: keep the code, show the Stars dialog instead. */
@@ -80,44 +100,133 @@ final class StarsCrash {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
     }
 
-    /** The launcher screen came to the front: if the last game ended badly, say so once. */
+    /** A report offer that the player has not answered yet (kept across launcher screens). */
+    private static final class Pending {
+        final boolean crashed;
+        final String reason;
+        final long sessionStart;
+        Pending(boolean crashed, String reason, long sessionStart) {
+            this.crashed = crashed;
+            this.reason = reason;
+            this.sessionStart = sessionStart;
+        }
+    }
+
+    private static Pending sPending;
+    private static boolean sChecking;
+    private static AlertDialog sDialog;
+    private static Activity sDialogOwner;
+
+    /**
+     * The launcher screen came to the front: if the last game ended badly, say so.
+     * The offer stays until the player answers it: Android can rebuild the launcher screen right
+     * after it opens (turning it sideways, for example), which used to take the dialog away for good.
+     */
     static void onLauncherResumed(Activity activity) {
-        if (sShowing) return;
+        if (sPending != null) {
+            show(activity);
+            return;
+        }
+        if (sChecking) return;
         File file = new File(activity.getFilesDir(), SESSION);
         if (!file.isFile()) return;
         long start = 0;
         String exit = null;
+        boolean hidden = false;
         try {
             JSONObject s = new JSONObject(StarsReport.read(file));
             start = s.optLong("start");
             exit = s.optString("exit", null);
+            hidden = s.has("hidden");
         } catch (Exception ignored) {}
         // After Mojo's exit screen the game's process is already on its way out.
         if (exit == null && gameRunning(activity)) return;
-        sShowing = true;
+        sChecking = true;
         long sessionStart = start;
         String exitInfo = exit;
+        boolean wasHidden = hidden;
+        Context app = activity.getApplicationContext();
         StarsConfig.EXECUTOR.execute(() -> {
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-            String ending = exitInfo != null ? "crash" : endingFromLog(sessionStart);
+            Pending pending = decide(app, sessionStart, exitInfo, wasHidden);
             onUi(activity, () -> {
-                sShowing = false;
-                if (ending == null || activity.isFinishing()) return;
-                boolean crashed = ending.equals("crash");
-                String reason = crashed
-                        ? "O jogo fechou com um erro" + (exitInfo != null ? " (" + exitInfo + ")" : "")
-                        : "O jogo foi fechado sem o jogador sair (provavelmente o Android, por falta de memória)";
-                sShowing = true;
-                new AlertDialog.Builder(activity)
-                        .setTitle(crashed ? R.string.stars_crash_title : R.string.stars_closed_title)
-                        .setMessage(crashed ? R.string.stars_crash_msg : R.string.stars_closed_msg)
-                        .setPositiveButton(R.string.stars_report_send, (d, w) -> send(activity, reason, sessionStart))
-                        .setNegativeButton(R.string.stars_report_close, null)
-                        .setOnDismissListener(d -> sShowing = false)
-                        .show();
+                sChecking = false;
+                if (pending == null) {
+                    //noinspection ResultOfMethodCallIgnored
+                    file.delete();
+                    return;
+                }
+                sPending = pending;
+                show(activity);
             });
         });
+    }
+
+    /** The launcher screen is going away: close its dialog without counting it as answered. */
+    static void onLauncherDestroyed(Activity activity) {
+        if (sDialogOwner != activity) return;
+        if (sDialog != null) {
+            try {
+                sDialog.dismiss();
+            } catch (Exception ignored) {}
+        }
+        sDialog = null;
+        sDialogOwner = null;
+    }
+
+    /** What to tell the player about the last game, or null when there is nothing to say. */
+    private static Pending decide(Context app, long sessionStart, String exitInfo, boolean hidden) {
+        if (exitInfo != null) {
+            return new Pending(true, "O jogo fechou com um erro (" + exitInfo + ")", sessionStart);
+        }
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            android.app.ApplicationExitInfo info = StarsGameExit.find(app, sessionStart);
+            if (info != null) {
+                String android = StarsGameExit.describe(info) + (hidden ? ", game in the background" : ", game on screen");
+                switch (StarsGameExit.kind(info, !hidden)) {
+                    case CRASH:
+                        return new Pending(true, "O jogo fechou com um erro (Android: " + android + ")", sessionStart);
+                    case CLOSED:
+                        return new Pending(false, "O Android fechou o jogo (" + android + ")", sessionStart);
+                    case NONE:
+                        Log.i(TAG, "Game closed by the player or in the background: " + android);
+                        return null;
+                    case UNKNOWN:
+                    default:
+                        break;
+                }
+            }
+        }
+        String ending = endingFromLog(sessionStart);
+        // Closed while the player was in another app or the recent apps: not worth a dialog.
+        if (ending == null || (hidden && ending.equals("closed"))) return null;
+        return ending.equals("crash")
+                ? new Pending(true, "O jogo fechou com um erro", sessionStart)
+                : new Pending(false, "O jogo foi fechado sem o jogador sair (provavelmente o Android, por falta de memória)", sessionStart);
+    }
+
+    private static void show(Activity activity) {
+        Pending p = sPending;
+        if (p == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (sDialog != null && sDialogOwner == activity && sDialog.isShowing()) return;
+        sDialogOwner = activity;
+        sDialog = new AlertDialog.Builder(activity)
+                .setTitle(p.crashed ? R.string.stars_crash_title : R.string.stars_closed_title)
+                .setMessage(p.crashed ? R.string.stars_crash_msg : R.string.stars_closed_msg)
+                .setPositiveButton(R.string.stars_report_send, (d, w) -> {
+                    answered(activity);
+                    send(activity, p.reason, p.sessionStart);
+                })
+                .setNegativeButton(R.string.stars_report_close, (d, w) -> answered(activity))
+                .setOnCancelListener(d -> answered(activity))
+                .show();
+    }
+
+    private static void answered(Context context) {
+        sPending = null;
+        sDialog = null;
+        sDialogOwner = null;
+        //noinspection ResultOfMethodCallIgnored
+        new File(context.getFilesDir(), SESSION).delete();
     }
 
     /** Ferramentas > Enviar relatório. */
