@@ -84,6 +84,8 @@ public final class StarsReport {
         summary.add(new Info("phone", "Celular", phone));
         summary.add(new Info("android", "Android", android));
         summary.add(new Info("ram", "RAM", ram));
+        boolean lite = br.com.starspixelmon.launcher.play.StarsLite.isOn(context);
+        summary.add(new Info("lite", "Modo batata", lite ? "ligado" : "desligado"));
 
         out.append("Stars Pixelmon - relatório do launcher Android\n");
         line(out, "Reason", reason);
@@ -93,6 +95,7 @@ public final class StarsReport {
         section(out, "Launcher");
         line(out, "Package", context.getPackageName());
         line(out, "Version", version);
+        line(out, "Lite mode", lite ? "on" : "off");
 
         section(out, "Phone");
         line(out, "Model", phone + " (" + Build.DEVICE + ", " + Build.PRODUCT + ")");

@@ -87,6 +87,14 @@
         app:layout_designWidth="500"
         app:layout_designHeight="60" />
 
+    <!-- Modo batata (lite mode) on/off, above JOGAR (StarsLite). -->
+    <br.com.starspixelmon.launcher.play.StarsLiteButton
+        android:id="@+id/stars_lite_button"
+        app:layout_designRight="42"
+        app:layout_designBottom="252"
+        app:layout_designWidth="480"
+        app:layout_designHeight="104" />
+
     <br.com.starspixelmon.launcher.play.StarsPlayButton
         android:id="@+id/play_button"
         android:contentDescription="@string/stars_play"

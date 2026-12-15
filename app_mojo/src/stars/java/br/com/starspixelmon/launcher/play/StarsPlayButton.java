@@ -100,7 +100,13 @@ public class StarsPlayButton extends MineButton {
     private void memoryThenPlay() {
         if (StarsMemory.blockIfUnsupported(getContext())) return;
         StarsMemory.fixAllocation(getContext());
-        if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
+        android.app.Activity activity = findActivity();
+        Runnable next = () -> {
+            if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
+        };
+        // Without an account JOGAR opens the login screen: nothing to offer yet.
+        if (activity == null || !StarsMemory.hasAccount()) next.run();
+        else StarsLite.offerOnce(activity, next);
     }
 
     private void installThenPlay() {

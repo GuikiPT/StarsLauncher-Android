@@ -188,6 +188,7 @@ public final class StarsModpack {
         File versions = new File(Tools.DIR_HOME_VERSION);
         JSONArray modules = server.getJSONArray("modules");
         for (int i = 0; i < modules.length(); i++) {
+            if (StarsLite.skips(context, modules.getJSONObject(i))) continue;
             addModule(plan, modules.getJSONObject(i), gameDir, libraries, versions);
         }
         if (plan.versionId == null) throw new IOException("No loader in the pack");
@@ -438,6 +439,7 @@ public final class StarsModpack {
 
         disableEarlyWindow(gameDir);
         StarsKeys.apply(gameDir);
+        StarsLite.apply(context, gameDir);
         StarsControls.install(context);
         selectInstance(gameDir, plan.versionId);
     }

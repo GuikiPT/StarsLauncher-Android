@@ -98,6 +98,10 @@ public final class StarsFiles {
         }
     }
 
+    public static String readText(File file) throws IOException {
+        return new String(org.apache.commons.io.FileUtils.readFileToByteArray(file), StandardCharsets.UTF_8);
+    }
+
     public static void writeText(File file, String text) throws IOException {
         File tmp = new File(file.getPath() + ".tmp");
         try (OutputStream out = new FileOutputStream(tmp)) {
