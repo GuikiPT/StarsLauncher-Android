@@ -96,6 +96,8 @@ public class StarsPlayButton extends MineButton {
     }
 
     private void memoryThenPlay() {
+        if (StarsMemory.blockIfUnsupported(getContext())) return;
+        StarsMemory.fixAllocation(getContext());
         if (!StarsMemory.warnIfLow(getContext(), this::installThenPlay)) installThenPlay();
     }
 

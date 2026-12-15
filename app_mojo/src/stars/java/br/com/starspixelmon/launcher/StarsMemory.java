@@ -52,6 +52,35 @@ final class StarsMemory {
         return true;
     }
 
+    /**
+     * Phones that only run 32-bit apps can't give the game the 2 GB Stars needs (the Java VM
+     * stops with "Could not reserve enough space"). Says so and returns true; nothing to play.
+     */
+    static boolean blockIfUnsupported(Context context) {
+        if (android.os.Build.SUPPORTED_64_BIT_ABIS.length > 0 || !hasAccount()) return false;
+        Activity activity = findActivity(context);
+        if (activity == null) return false;
+        new androidx.appcompat.app.AlertDialog.Builder(activity)
+                .setTitle(R.string.stars_32bit_title)
+                .setMessage(R.string.stars_32bit_msg)
+                .setPositiveButton(R.string.stars_report_ok, null)
+                .show();
+        return true;
+    }
+
+    /**
+     * The game never starts with less than {@link #MIN_MB} (it runs out of memory while loading),
+     * so a lower setting is raised back to it before playing.
+     */
+    static void fixAllocation(Context context) {
+        if (LauncherPreferences.PREF_RAM_ALLOCATION >= MIN_MB) return;
+        android.util.Log.i("StarsMemory", "RAM for the game raised from "
+                + LauncherPreferences.PREF_RAM_ALLOCATION + " to " + MIN_MB + " MB");
+        LauncherPreferences.PREF_RAM_ALLOCATION = MIN_MB;
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .edit().putInt("allocation", MIN_MB).apply();
+    }
+
     /** Seconds before "Jogar mesmo assim" can be tapped. */
     private static final int WAIT_SECONDS = 5;
 

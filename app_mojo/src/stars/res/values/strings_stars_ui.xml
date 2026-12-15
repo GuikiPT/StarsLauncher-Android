@@ -36,6 +36,8 @@
     <string name="stars_memory_msg">Para o Stars rodar, o seu celular precisa ter pelo menos %1$s GB de memória livre. Agora ele só tem %2$s GB livres.\n\nA memória (RAM) é onde o celular guarda tudo o que está usando no momento: os apps abertos e os jogos. O Stars precisa de pelo menos %1$s GB só para ele, e enquanto você joga pode precisar de ainda mais.\n\nQuando falta memória, o jogo pode ficar lento, travar, fechar sozinho ou nem abrir. Isso é um limite do celular, não um problema do servidor.\n\nPara liberar memória:\n• Feche os outros apps abertos (no botão de apps recentes)\n• Se não resolver, reinicie o celular e abra só o Stars\n\nSe mesmo assim faltar memória, este celular pode não ter memória suficiente para o Stars.</string>
     <string name="stars_memory_play">Jogar mesmo assim</string>
     <string name="stars_memory_cancel">Cancelar</string>
+    <string name="stars_32bit_title">Este celular não roda o Stars</string>
+    <string name="stars_32bit_msg">Este celular só consegue usar apps de 32 bits, e com eles o jogo não consegue os 2 GB de memória que o Stars precisa para abrir.\n\nNão é um problema do servidor: o Stars só roda em celulares de 64 bits.</string>
     <!-- Modpack install on JOGAR (StarsModpack). -->
     <string name="stars_pack_checking">Verificando o Stars…</string>
     <string name="stars_pack_downloading">Baixando o Stars: %1$s (%2$s de %3$s)</string>
