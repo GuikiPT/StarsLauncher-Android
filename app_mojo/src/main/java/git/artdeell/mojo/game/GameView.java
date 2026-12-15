@@ -302,7 +302,10 @@ public class GameView extends FrameLayout implements PlatformGrabListener, Surfa
         MCOptionUtils.save();
         getMcScale();
 
-        new Thread(() -> {
+        // Stars: the Java VM, and Minecraft's render thread with it, runs on this thread, so its
+        // stack is the game's. Android's default (about 1 MB) overflows in some GPU drivers
+        // (PowerVR) while compiling shaders; 16 MB is only reserved, not used, until needed.
+        new Thread(null, () -> {
             try {
                 // Wait until the listener is attached
                 synchronized(mSurfaceReadyListenerLock) {
@@ -313,7 +316,7 @@ public class GameView extends FrameLayout implements PlatformGrabListener, Surfa
             } catch (Throwable e) {
                 Tools.showError(getContext(), e, true);
             }
-        }, "JVM Main thread").start();
+        }, "JVM Main thread", 16L * 1024 * 1024).start();
     }
 
     @Override
