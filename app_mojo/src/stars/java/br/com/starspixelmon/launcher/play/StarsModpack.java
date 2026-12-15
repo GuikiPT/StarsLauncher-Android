@@ -192,6 +192,7 @@ public final class StarsModpack {
             addModule(plan, modules.getJSONObject(i), gameDir, libraries, versions);
         }
         if (plan.versionId == null) throw new IOException("No loader in the pack");
+        addForcedMods(plan, gameDir);
 
         for (Item item : plan.files) {
             if (!isValid(context, item)) {
@@ -200,6 +201,34 @@ public final class StarsModpack {
             }
         }
         return plan;
+    }
+
+    /**
+     * Memory and loading mods the launcher always adds, in normal and lite mode: phones have
+     * far less memory than PCs. Both work on the client alone (the server doesn't need them).
+     * Skipped if the server's pack already has a jar of the same mod.
+     * {name, jar, url, size, md5}
+     */
+    private static final String[][] FORCED_MODS = {
+            {"FerriteCore", "ferritecore-7.0.3-neoforge.jar",
+                    "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+                    "121559", "e0374dac41d6c641903f9e241911e1d3"},
+            {"ModernFix", "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+                    "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
+                    "643128", "d1a7b653f6f8023f75c894ef952acb39"},
+    };
+
+    private static void addForcedMods(Plan plan, File gameDir) {
+        for (String[] mod : FORCED_MODS) {
+            String prefix = mod[1].substring(0, mod[1].indexOf('-')).toLowerCase(java.util.Locale.ROOT);
+            boolean inPack = false;
+            for (String name : plan.modNames) {
+                if (name.toLowerCase(java.util.Locale.ROOT).startsWith(prefix)) inPack = true;
+            }
+            if (inPack) continue;
+            plan.modNames.add(mod[1]);
+            plan.files.add(new Item(mod[0], mod[2], new File(gameDir, "mods/" + mod[1]), Long.parseLong(mod[3]), mod[4]));
+        }
     }
 
     private static JSONObject mainServer(JSONObject distribution) throws JSONException {
