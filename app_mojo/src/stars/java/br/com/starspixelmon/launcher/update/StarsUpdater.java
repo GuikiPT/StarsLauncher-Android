@@ -61,11 +61,32 @@ public final class StarsUpdater {
     private static boolean sChecked, sChecking, sDownloading, sWaitingForPermission, sPlayCheck, sPlayTapped;
     private static Release sReady;
 
+    /**
+     * An update dialog the player has not answered yet. It is kept until answered and shown
+     * again on the new launcher screen when Android rebuilds it (the background video starting
+     * right after the launcher opens did that, and the dialog went away for good).
+     */
+    private static Offer sOffer;
+
+    /** Builds an update dialog for a launcher screen (java.util.function needs Android 7). */
+    private interface Offer {
+        AlertDialog.Builder build(Activity activity);
+    }
+    private static AlertDialog sDialog;
+    private static Activity sDialogOwner;
+    /** The launcher screen in front (the one a late answer from GitHub shows its dialog on). */
+    private static Activity sCurrent;
+
     private StarsUpdater() {}
 
     /** Called each time the launcher screen comes to the front. */
     public static void onLauncherResumed(Activity activity) {
         if (activity.getPackageName().endsWith(".debug")) return;
+        sCurrent = activity;
+        if (sOffer != null) {
+            showOffer(activity);
+            return;
+        }
         if (sWaitingForPermission && sReady != null) {
             // Back from Android's "install unknown apps" setting.
             sWaitingForPermission = false;
@@ -87,12 +108,13 @@ public final class StarsUpdater {
             StarsConfig.MAIN.post(() -> {
                 sChecking = false;
                 // JOGAR was tapped meanwhile: its own check offers the update (no second dialog).
-                if (r == null || sPlayTapped || activity.isFinishing()) return;
+                if (r == null || sPlayTapped) return;
+                Activity now = current(activity);
                 if (r.apk.isFile()) {
                     sReady = r;
-                    askInstall(activity, r);
+                    askInstall(now, r);
                 } else {
-                    update(activity, r);
+                    update(now, r);
                 }
             });
         });
@@ -148,13 +170,15 @@ public final class StarsUpdater {
         } else if (StarsFiles.isUnmetered(activity)) {
             download(activity, r);
         } else {
-            new AlertDialog.Builder(activity)
+            offer(activity, a -> new AlertDialog.Builder(a)
                     .setTitle(R.string.stars_update_title)
-                    .setMessage(activity.getString(R.string.stars_update_mobile_msg,
+                    .setMessage(a.getString(R.string.stars_update_mobile_msg,
                             version(r.tag), StarsModpack.size(r.size)))
-                    .setPositiveButton(R.string.stars_update_download, (d, w) -> download(activity, r))
-                    .setNegativeButton(R.string.stars_update_later, null)
-                    .show();
+                    .setPositiveButton(R.string.stars_update_download, (d, w) -> {
+                        answered();
+                        download(a, r);
+                    })
+                    .setNegativeButton(R.string.stars_update_later, (d, w) -> answered()));
         }
     }
 
@@ -213,7 +237,7 @@ public final class StarsUpdater {
                 sDownloading = false;
                 if (!done) return; // tried again the next time the launcher starts
                 sReady = r;
-                if (!activity.isFinishing()) askInstall(activity, r);
+                askInstall(current(activity), r);
             });
         });
     }
@@ -266,26 +290,72 @@ public final class StarsUpdater {
     }
 
     private static void askInstall(Activity activity, Release r) {
-        new AlertDialog.Builder(activity)
+        offer(activity, a -> new AlertDialog.Builder(a)
                 .setTitle(R.string.stars_update_title)
-                .setMessage(activity.getString(R.string.stars_update_ready_msg, version(r.tag)))
-                .setPositiveButton(R.string.stars_update_install, (d, w) -> install(activity, r))
-                .setNegativeButton(R.string.stars_update_later, null)
-                .show();
+                .setMessage(a.getString(R.string.stars_update_ready_msg, version(r.tag)))
+                .setPositiveButton(R.string.stars_update_install, (d, w) -> {
+                    answered();
+                    install(a, r);
+                })
+                .setNegativeButton(R.string.stars_update_later, (d, w) -> answered()));
+    }
+
+    /** The launcher screen in front now, or the given one if none has come up since. */
+    private static Activity current(Activity fallback) {
+        Activity a = sCurrent;
+        return a != null && !a.isFinishing() && !a.isDestroyed() ? a : fallback;
+    }
+
+    /** Shows a dialog that stays offered until the player answers it (see sOffer). */
+    private static void offer(Activity activity, Offer dialog) {
+        if (sDialog != null) {
+            try {
+                sDialog.dismiss();
+            } catch (Exception ignored) {}
+            sDialog = null;
+        }
+        sOffer = dialog;
+        showOffer(activity);
+    }
+
+    private static void showOffer(Activity activity) {
+        if (sOffer == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (sDialog != null && sDialogOwner == activity && sDialog.isShowing()) return;
+        sDialogOwner = activity;
+        sDialog = sOffer.build(activity).setOnCancelListener(d -> answered()).show();
+    }
+
+    private static void answered() {
+        sOffer = null;
+        sDialog = null;
+        sDialogOwner = null;
+    }
+
+    /** The launcher screen is going away: close its dialog without counting it as answered. */
+    public static void onLauncherDestroyed(Activity activity) {
+        if (sCurrent == activity) sCurrent = null;
+        if (sDialogOwner != activity) return;
+        if (sDialog != null) {
+            try {
+                sDialog.dismiss();
+            } catch (Exception ignored) {}
+        }
+        sDialog = null;
+        sDialogOwner = null;
     }
 
     private static void install(Activity activity, Release r) {
         if (!canInstall(activity)) {
-            new AlertDialog.Builder(activity)
+            offer(activity, a -> new AlertDialog.Builder(a)
                     .setTitle(R.string.stars_update_title)
                     .setMessage(R.string.stars_update_permission_msg)
                     .setPositiveButton(R.string.stars_update_permission_go, (d, w) -> {
+                        answered();
                         sWaitingForPermission = true;
-                        activity.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                                Uri.parse("package:" + activity.getPackageName())));
+                        a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:" + a.getPackageName())));
                     })
-                    .setNegativeButton(R.string.stars_update_later, null)
-                    .show();
+                    .setNegativeButton(R.string.stars_update_later, (d, w) -> answered()));
             return;
         }
         Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + AUTHORITY_SUFFIX, r.apk);
