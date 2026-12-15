@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.account;
+
+import br.com.starspixelmon.launcher.ui.StarsDesignLayout;
 
 import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;

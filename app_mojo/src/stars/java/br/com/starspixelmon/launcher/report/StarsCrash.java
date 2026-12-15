@@ -1,4 +1,7 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.report;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.core.StarsFiles;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -42,7 +45,7 @@ import git.artdeell.mojo.Tools;
  * Mojo's exit screen is replaced by this one, so the player sees a single Stars dialog.
  * A report can also be sent any time from Ferramentas.
  */
-final class StarsCrash {
+public final class StarsCrash {
     private static final String TAG = "StarsCrash";
     private static final String SESSION = "stars-session.json";
     private static final String UPLOAD_URL = "https://api.mclo.gs/1/log";
@@ -51,7 +54,7 @@ final class StarsCrash {
     private StarsCrash() {}
 
     /** In the game's process, when it starts: remember that a game is running. */
-    static void onGameProcessStarted(Context context) {
+    public static void onGameProcessStarted(Context context) {
         try {
             JSONObject s = new JSONObject();
             s.put("start", System.currentTimeMillis());
@@ -66,7 +69,7 @@ final class StarsCrash {
      * a game closed while in the background (swiped away in the recent apps) shows no dialog.
      * Mojo keeps a foreground service in the game's process, so Android's own record can't tell.
      */
-    static void onGameShown(Context context, boolean shown) {
+    public static void onGameShown(Context context, boolean shown) {
         File file = new File(context.getFilesDir(), SESSION);
         StarsConfig.EXECUTOR.execute(() -> {
             try {
@@ -82,7 +85,7 @@ final class StarsCrash {
     }
 
     /** Mojo's "game exited with code X" screen: keep the code, show the Stars dialog instead. */
-    static void onExitScreen(Activity exit) {
+    public static void onExitScreen(Activity exit) {
         if (exit.isFinishing()) return;
         Bundle extras = exit.getIntent().getExtras();
         int code = extras == null ? -1 : extras.getInt("code", -1);
@@ -122,7 +125,7 @@ final class StarsCrash {
      * The offer stays until the player answers it: Android can rebuild the launcher screen right
      * after it opens (turning it sideways, for example), which used to take the dialog away for good.
      */
-    static void onLauncherResumed(Activity activity) {
+    public static void onLauncherResumed(Activity activity) {
         if (sPending != null) {
             show(activity);
             return;
@@ -162,7 +165,7 @@ final class StarsCrash {
     }
 
     /** The launcher screen is going away: close its dialog without counting it as answered. */
-    static void onLauncherDestroyed(Activity activity) {
+    public static void onLauncherDestroyed(Activity activity) {
         if (sDialogOwner != activity) return;
         if (sDialog != null) {
             try {
@@ -230,7 +233,7 @@ final class StarsCrash {
     }
 
     /** Ferramentas > Enviar relatório. */
-    static void askReport(Activity activity) {
+    public static void askReport(Activity activity) {
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.stars_report_title)
                 .setMessage(R.string.stars_report_msg)

@@ -1,4 +1,7 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.account;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.core.StarsFiles;
 
 import android.app.Activity;
 import android.content.Context;

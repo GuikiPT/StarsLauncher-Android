@@ -1,4 +1,7 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.account;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.core.StarsFiles;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -17,7 +20,7 @@ import git.artdeell.mojo.extra.ExtraCore;
  * The skin comes once from the site Mojo uses for Microsoft heads and is drawn with Mojo's
  * head renderer, so both kinds of head look alike. Cached in the Stars folder.
  */
-final class StarsSteveHead {
+public final class StarsSteveHead {
     private static final String SKIN_URL = "https://mineskin.eu/skin/MHF_Steve";
     private static Bitmap sHead;
     private static boolean sLoading;

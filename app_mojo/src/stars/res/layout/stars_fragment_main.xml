@@ -5,7 +5,7 @@
     Positions are in pixels of the desktop launcher's 1920x1080 design;
     news, players and JOGAR are a little larger than on desktop for touch screens.
 -->
-<br.com.starspixelmon.launcher.StarsDesignLayout
+<br.com.starspixelmon.launcher.ui.StarsDesignLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/fragment_menu_main"
@@ -23,7 +23,7 @@
         app:layout_designWidth="466"
         app:layout_designHeight="348" />
 
-    <br.com.starspixelmon.launcher.StarsSocialRow
+    <br.com.starspixelmon.launcher.ui.StarsSocialRow
         android:id="@+id/stars_social_row"
         app:layout_designRight="19"
         app:layout_designTop="192"
@@ -39,7 +39,7 @@
         app:layout_designWidth="931"
         app:layout_designHeight="499" />
 
-    <br.com.starspixelmon.launcher.StarsNewsList
+    <br.com.starspixelmon.launcher.ui.StarsNewsList
         android:id="@+id/stars_news_list"
         app:layout_designLeft="51"
         app:layout_designBottom="87"
@@ -56,7 +56,7 @@
         app:layout_designWidth="220"
         app:layout_designHeight="94" />
 
-    <br.com.starspixelmon.launcher.StarsPlayerCount
+    <br.com.starspixelmon.launcher.ui.StarsPlayerCount
         android:id="@+id/stars_player_count"
         android:gravity="center"
         android:maxLines="1"
@@ -74,7 +74,7 @@
     <!-- Hidden: the launcher will install the Stars modpack itself, like the desktop
          (which shows this pill only with more than one server). Kept for MainMenuFragment;
          "Editar instância" in the tools menu still works. -->
-    <br.com.starspixelmon.launcher.StarsVersionSpinner
+    <br.com.starspixelmon.launcher.play.StarsVersionSpinner
         android:id="@+id/mc_version_spinner"
         android:visibility="gone"
         android:textColor="#FFFFFF"
@@ -87,7 +87,7 @@
         app:layout_designWidth="500"
         app:layout_designHeight="60" />
 
-    <br.com.starspixelmon.launcher.StarsPlayButton
+    <br.com.starspixelmon.launcher.play.StarsPlayButton
         android:id="@+id/play_button"
         android:contentDescription="@string/stars_play"
         android:text=""
@@ -121,4 +121,4 @@
     <Button android:id="@+id/share_logs_button" android:text="@string/main_share_logs" android:visibility="gone" />
     <Button android:id="@+id/open_files_button" android:text="@string/mcl_button_open_directory" android:visibility="gone" />
     <ImageButton android:id="@+id/edit_profile_button" android:contentDescription="@string/stars_edit_instance" android:visibility="gone" />
-</br.com.starspixelmon.launcher.StarsDesignLayout>
+</br.com.starspixelmon.launcher.ui.StarsDesignLayout>

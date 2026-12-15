@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.play;
+
+import br.com.starspixelmon.launcher.update.StarsUpdater;
 
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;

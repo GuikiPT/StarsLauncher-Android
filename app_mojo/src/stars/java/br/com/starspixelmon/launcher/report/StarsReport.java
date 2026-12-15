@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.report;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -41,7 +41,7 @@ import git.artdeell.mojo.Tools;
  * ended, the Java VM's fatal error file, and the game, launcher and Android logs. Login tokens are removed before it leaves the phone (see {@link #redact}).
  * StarsCrash uploads it to mclo.gs.
  */
-final class StarsReport {
+public final class StarsReport {
     /** mclo.gs keeps at most 25,000 lines and 10 MiB; stay under both. */
     private static final int MAX_LINES = 24_000;
     private static final int MAX_SECTION_CHARS = 2_500_000;

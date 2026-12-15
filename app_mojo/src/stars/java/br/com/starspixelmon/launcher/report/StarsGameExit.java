@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.report;
 
 import android.app.ActivityManager;
 import android.app.ApplicationExitInfo;
@@ -16,7 +16,7 @@ import java.util.List;
  * (ApplicationExitInfo, Android 11+). Tells a crash apart from the player closing the app
  * (swiping it away in the recent apps) and from Android closing it to free memory.
  */
-final class StarsGameExit {
+public final class StarsGameExit {
     /** How the game ended, for the dialog StarsCrash shows. */
     enum Kind {
         /** The game crashed: show the crash dialog. */

@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.game;
+
+import br.com.starspixelmon.launcher.core.StarsFiles;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -35,7 +37,7 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
  * here, at this phone's density, and saved with the layout as a Mojo layout zip (layout.json plus
  * one picture per button look).
  */
-final class StarsControls {
+public final class StarsControls {
     static final String FILE = "Stars.json";
     /** Bump when the drawing below changes, so installed layouts are redrawn. */
     private static final int DRAW_VERSION = 1;
@@ -85,7 +87,7 @@ final class StarsControls {
      * in the controls editor (which opens the default). A player's edits to Stars.json itself
      * also stay: a new Stars layout only replaces the file if it is still the one written here.
      */
-    static synchronized void install(Context context) throws IOException, JSONException {
+    public static synchronized void install(Context context) throws IOException, JSONException {
         byte[] asset;
         try (InputStream in = context.getAssets().open(FILE)) {
             asset = org.apache.commons.io.IOUtils.toByteArray(in);
@@ -151,7 +153,7 @@ final class StarsControls {
      * install(), once per app start, when the launcher opens: so the Stars layout is already the
      * default if the player opens the controls editor before pressing JOGAR (which installs again).
      */
-    static void installOnce(Context context) {
+    public static void installOnce(Context context) {
         if (sInstalled || Tools.CTRLMAP_PATH == null) return;
         sInstalled = true;
         try {
@@ -197,7 +199,7 @@ final class StarsControls {
      * Undoes the instance pin older Stars versions set, so the default layout (Stars, or the
      * player's pick) is the one the game loads.
      */
-    static boolean unpin(Instance instance) {
+    public static boolean unpin(Instance instance) {
         if (!FILE.equals(instance.controlLayout)) return false;
         instance.controlLayout = null;
         return true;

@@ -8,7 +8,7 @@
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
-    <br.com.starspixelmon.launcher.StarsAccountText
+    <br.com.starspixelmon.launcher.account.StarsAccountText
         android:id="@+id/account_item"
         android:layout_width="0dp"
         android:layout_height="wrap_content"

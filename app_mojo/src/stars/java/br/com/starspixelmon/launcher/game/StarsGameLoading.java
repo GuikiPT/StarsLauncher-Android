@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.game;
+
+import br.com.starspixelmon.launcher.report.StarsCrash;
 
 import android.app.Activity;
 import android.app.Application;
@@ -24,7 +26,7 @@ import git.artdeell.mojo.R;
  * background, logo and fonts instead of a see-through black box. It stays until Minecraft opens
  * its window and shows its own loading bar.
  */
-final class StarsGameLoading implements Application.ActivityLifecycleCallbacks {
+public final class StarsGameLoading implements Application.ActivityLifecycleCallbacks {
     private static final String GAME_ACTIVITY = "git.artdeell.mojo.game.GameActivity";
 
     // onActivityCreated runs inside the activity's super.onCreate(), before its layout exists;

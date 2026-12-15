@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.core;
 
 import android.content.Context;
 import android.net.ConnectivityManager;
@@ -18,12 +18,12 @@ import java.util.HashSet;
 import java.util.Set;
 
 /** Downloads and the folder that keeps the Stars screen files (launcher.yml, music, video). */
-final class StarsFiles {
+public final class StarsFiles {
     private static final Set<String> sRunning = Collections.synchronizedSet(new HashSet<>());
 
     private StarsFiles() {}
 
-    static File dir(Context context) {
+    public static File dir(Context context) {
         File dir = new File(context.getFilesDir(), "stars");
         //noinspection ResultOfMethodCallIgnored
         dir.mkdirs();
@@ -31,7 +31,7 @@ final class StarsFiles {
     }
 
     /** A file name for a URL, keeping its extension: the same URL always gives the same file. */
-    static String nameFor(String prefix, String url) {
+    public static String nameFor(String prefix, String url) {
         String ext = "";
         int dot = url.lastIndexOf('.');
         if (dot > url.lastIndexOf('/')) ext = url.substring(dot).replaceAll("[^.A-Za-z0-9]", "");
@@ -46,7 +46,7 @@ final class StarsFiles {
     }
 
     /** Deletes the files starting with prefix + "-", except keep. */
-    static void deleteOthers(File dir, String prefix, String keep) {
+    public static void deleteOthers(File dir, String prefix, String keep) {
         File[] files = dir.listFiles();
         if (files == null) return;
         for (File f : files) {
@@ -58,12 +58,12 @@ final class StarsFiles {
         }
     }
 
-    static boolean isUnmetered(Context context) {
+    public static boolean isUnmetered(Context context) {
         ConnectivityManager cm = context.getSystemService(ConnectivityManager.class);
         return cm != null && cm.getActiveNetwork() != null && !cm.isActiveNetworkMetered();
     }
 
-    static HttpURLConnection open(String url) throws IOException {
+    public static HttpURLConnection open(String url) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(15000);
         c.setReadTimeout(30000);
@@ -71,12 +71,12 @@ final class StarsFiles {
         return c;
     }
 
-    static String downloadText(String url) throws IOException {
+    public static String downloadText(String url) throws IOException {
         return downloadText(url, 0);
     }
 
     /** Like downloadText(url), giving up after timeoutMs to connect and to read (0: the usual). */
-    static String downloadText(String url, int timeoutMs) throws IOException {
+    public static String downloadText(String url, int timeoutMs) throws IOException {
         HttpURLConnection c = open(url);
         if (timeoutMs > 0) {
             c.setConnectTimeout(timeoutMs);
@@ -98,7 +98,7 @@ final class StarsFiles {
         }
     }
 
-    static void writeText(File file, String text) throws IOException {
+    public static void writeText(File file, String text) throws IOException {
         File tmp = new File(file.getPath() + ".tmp");
         try (OutputStream out = new FileOutputStream(tmp)) {
             out.write(text.getBytes(StandardCharsets.UTF_8));
@@ -111,7 +111,7 @@ final class StarsFiles {
      * With unmeteredOnly it stops as soon as the phone leaves Wi-Fi; the next call resumes.
      * Returns true when dest is complete. Runs on the calling thread; one download per file.
      */
-    static boolean download(Context context, String url, File dest, boolean unmeteredOnly) {
+    public static boolean download(Context context, String url, File dest, boolean unmeteredOnly) {
         if (dest.isFile()) return true;
         if (unmeteredOnly && !isUnmetered(context)) return false;
         if (!sRunning.add(dest.getPath())) return false;

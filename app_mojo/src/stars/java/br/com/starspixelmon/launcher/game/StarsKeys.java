@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.game;
+
+import br.com.starspixelmon.launcher.core.StarsFiles;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,7 +22,7 @@ import java.util.Map;
  * the game ignores every touch on its menus (keys still work). From the second run on the
  * game's own file has the line, which is why only the first start after installing broke.
  */
-final class StarsKeys {
+public final class StarsKeys {
     /** Bump when {@link #KEYS} changes. */
     private static final int VERSION = 1;
     /** Minecraft 1.21.1's data version. Any modern one skips the pre-1.13 conversions. */
@@ -38,7 +40,7 @@ final class StarsKeys {
 
     private StarsKeys() {}
 
-    static void apply(File gameDir) throws IOException {
+    public static void apply(File gameDir) throws IOException {
         File marker = new File(gameDir, ".stars/phone-keys");
         String version = Integer.toString(VERSION);
         boolean keysDone = marker.isFile() && version.equals(read(marker));

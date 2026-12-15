@@ -46,7 +46,7 @@
             android:textSize="@dimen/_14ssp" />
 
         <!-- Warns when the name belongs to an original Minecraft account. -->
-        <br.com.starspixelmon.launcher.StarsOfflineLoginButton
+        <br.com.starspixelmon.launcher.account.StarsOfflineLoginButton
             android:id="@+id/login_button"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_38sdp"

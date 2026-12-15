@@ -1,5 +1,10 @@
 package br.com.starspixelmon.launcher;
 
+import br.com.starspixelmon.launcher.game.StarsControls;
+import br.com.starspixelmon.launcher.report.StarsCrash;
+import br.com.starspixelmon.launcher.play.StarsMemory;
+import br.com.starspixelmon.launcher.update.StarsUpdater;
+
 import android.app.LocaleManager;
 import android.content.ContentProvider;
 import android.content.ContentValues;

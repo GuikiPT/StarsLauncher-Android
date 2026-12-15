@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.ui;
 
 import android.content.Context;
 import android.graphics.Canvas;

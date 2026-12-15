@@ -1,5 +1,8 @@
 package br.com.starspixelmon.launcher;
 
+import br.com.starspixelmon.launcher.report.StarsCrash;
+import br.com.starspixelmon.launcher.game.StarsGameLoading;
+
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.database.Cursor;

@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.ui;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
 
 import android.content.Context;
 import android.content.Intent;

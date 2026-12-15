@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.play;
 
 import android.app.Activity;
 import android.app.ActivityManager;
@@ -17,9 +17,9 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
  * uses GB and explains, for kids, what free memory is and why the game may not run, so it is
  * clear the problem is the phone and not the server.
  */
-final class StarsMemory {
+public final class StarsMemory {
     /** The least RAM Stars gives the game (and its default). The game can use more while playing. */
-    static final int MIN_MB = 2048;
+    public static final int MIN_MB = 2048;
 
     private StarsMemory() {}
 

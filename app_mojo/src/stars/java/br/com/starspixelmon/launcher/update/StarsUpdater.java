@@ -1,4 +1,8 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.update;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.core.StarsFiles;
+import br.com.starspixelmon.launcher.play.StarsModpack;
 
 import android.app.Activity;
 import android.content.Context;
@@ -36,7 +40,7 @@ import git.artdeell.mojo.R;
  *
  * Release builds only: the debug app (".debug") is a different app and is never replaced.
  */
-final class StarsUpdater {
+public final class StarsUpdater {
     static final String LATEST_URL = "https://api.github.com/repos/GuikiPT/StarsLauncher-Android/releases/latest";
     private static final String TAG = "StarsUpdater";
     private static final String PROGRESS = "stars_update";
@@ -60,7 +64,7 @@ final class StarsUpdater {
     private StarsUpdater() {}
 
     /** Called each time the launcher screen comes to the front. */
-    static void onLauncherResumed(Activity activity) {
+    public static void onLauncherResumed(Activity activity) {
         if (activity.getPackageName().endsWith(".debug")) return;
         if (sWaitingForPermission && sReady != null) {
             // Back from Android's "install unknown apps" setting.
@@ -98,7 +102,7 @@ final class StarsUpdater {
      * JOGAR: first a quick look for a newer launcher. If there is one, the player picks between
      * updating and playing anyway; with none, or no answer from GitHub in time, the game starts.
      */
-    static void beforePlay(Activity activity, Runnable play) {
+    public static void beforePlay(Activity activity, Runnable play) {
         if (activity.getPackageName().endsWith(".debug")) {
             play.run(); // the debug app never updates
             return;

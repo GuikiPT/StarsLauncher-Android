@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.play;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -18,7 +18,7 @@ import java.util.Locale;
  * servers.dat is uncompressed NBT: a compound holding a "servers" list of compounds (name, ip,
  * ...). Only that list is changed; the rest of the file is copied byte for byte.
  */
-final class StarsServerList {
+public final class StarsServerList {
     private StarsServerList() {}
 
     /** Where the "servers" list's entries are in the file. */

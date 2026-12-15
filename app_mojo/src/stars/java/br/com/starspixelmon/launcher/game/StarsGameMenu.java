@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.game;
 
 import android.app.Activity;
 import android.graphics.Typeface;
@@ -24,7 +24,7 @@ import git.artdeell.mojo.R;
  * editor's options (add, load, save, set default, leave) are only in the menu after opening it
  * again. The menu opens again by itself, right as the editor starts.
  */
-final class StarsGameMenu {
+public final class StarsGameMenu {
     private StarsGameMenu() {}
 
     /** Hooks the game screen's side menu (GameActivity), once. */

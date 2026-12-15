@@ -4,7 +4,7 @@
     Keeps the IDs LauncherActivity uses: account_spinner, setting_button, container_fragment, progress_layout.
     Positions are in pixels of the desktop launcher's 1920x1080 design.
 -->
-<br.com.starspixelmon.launcher.StarsRootLayout
+<br.com.starspixelmon.launcher.ui.StarsRootLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/stars_root"
@@ -12,7 +12,7 @@
     android:layout_height="match_parent"
     android:background="@color/stars_night">
 
-    <br.com.starspixelmon.launcher.StarsBackgroundView
+    <br.com.starspixelmon.launcher.ui.StarsBackgroundView
         android:id="@+id/stars_background"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -23,7 +23,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <br.com.starspixelmon.launcher.StarsDesignLayout
+    <br.com.starspixelmon.launcher.ui.StarsDesignLayout
         android:id="@+id/stars_top_bar"
         android:clipChildren="false"
         android:layout_width="match_parent"
@@ -48,7 +48,7 @@
             app:layout_designWidth="446"
             app:layout_designHeight="173" />
 
-        <br.com.starspixelmon.launcher.StarsAccountSpinner
+        <br.com.starspixelmon.launcher.account.StarsAccountSpinner
             android:id="@+id/account_spinner"
             android:popupBackground="@drawable/stars_popup"
             app:layout_designRight="125"
@@ -56,7 +56,7 @@
             app:layout_designWidth="364"
             app:layout_designHeight="89" />
 
-        <br.com.starspixelmon.launcher.StarsSettingsButton
+        <br.com.starspixelmon.launcher.ui.StarsSettingsButton
             android:id="@+id/setting_button"
             android:src="@drawable/ic_px_sliders"
             android:contentDescription="@string/stars_settings"
@@ -66,13 +66,13 @@
             app:layout_designHeight="89" />
 
         <!-- Download progress: a bar along the bottom, under the news panel and JOGAR. -->
-        <br.com.starspixelmon.launcher.StarsProgressLayout
+        <br.com.starspixelmon.launcher.ui.StarsProgressLayout
             android:id="@+id/progress_layout"
             android:visibility="gone"
             app:layout_designLeft="51"
             app:layout_designRight="19"
             app:layout_designBottom="14"
             app:layout_designHeight="52" />
-    </br.com.starspixelmon.launcher.StarsDesignLayout>
+    </br.com.starspixelmon.launcher.ui.StarsDesignLayout>
 
-</br.com.starspixelmon.launcher.StarsRootLayout>
+</br.com.starspixelmon.launcher.ui.StarsRootLayout>

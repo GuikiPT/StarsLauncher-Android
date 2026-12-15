@@ -1,4 +1,9 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.play;
+
+import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.game.StarsControls;
+import br.com.starspixelmon.launcher.core.StarsFiles;
+import br.com.starspixelmon.launcher.game.StarsKeys;
 
 import android.app.Activity;
 import android.content.Context;
@@ -46,7 +51,7 @@ import git.artdeell.mojo.instances.Instances;
  * Every file is checked by size and MD5; files already right are skipped, so after the first
  * install JOGAR only checks. Downloads resume after an interruption.
  */
-final class StarsModpack {
+public final class StarsModpack {
     static final String DISTRIBUTION_URL = StarsConfig.SITE_URL + "nebula/distribution.json";
     private static final String TAG = "StarsModpack";
     private static final String PROGRESS = ProgressLayout.INSTALL_MODPACK;
@@ -63,7 +68,7 @@ final class StarsModpack {
         final String name;   // shown in the progress bar
         final String url;
         final File dest;
-        final long size;
+        public final long size;
         final String md5;
 
         Item(String name, String url, File dest, long size, String md5) {
@@ -505,7 +510,7 @@ final class StarsModpack {
     }
 
     /** "420 MB", "1,2 GB". */
-    static String size(long bytes) {
+    public static String size(long bytes) {
         double mb = bytes / 1048576.0;
         if (mb < 1000) return Math.max(1, Math.round(mb)) + " MB";
         return String.format(Locale.getDefault(), "%.1f GB", mb / 1024);

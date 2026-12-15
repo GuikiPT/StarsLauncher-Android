@@ -1,4 +1,6 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.play;
+
+import br.com.starspixelmon.launcher.ui.StarsDesignLayout;
 
 import androidx.fragment.app.FragmentActivity;
 import android.content.Context;

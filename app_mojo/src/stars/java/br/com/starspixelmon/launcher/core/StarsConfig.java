@@ -1,4 +1,4 @@
-package br.com.starspixelmon.launcher;
+package br.com.starspixelmon.launcher.core;
 
 import android.content.Context;
 import android.os.Handler;
@@ -33,8 +33,8 @@ public final class StarsConfig {
     private static final String TAG = "StarsConfig";
     private static final long REFRESH_MS = 3 * 60 * 1000;
 
-    static final ExecutorService EXECUTOR = Executors.newCachedThreadPool();
-    static final Handler MAIN = new Handler(Looper.getMainLooper());
+    public static final ExecutorService EXECUTOR = Executors.newCachedThreadPool();
+    public static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     public interface Listener {
         void onStarsConfig(Data data);
@@ -42,7 +42,7 @@ public final class StarsConfig {
 
     public static final class News {
         public final String title, message, link;
-        News(String title, String message, String link) {
+        public News(String title, String message, String link) {
             this.title = title;
             this.message = message;
             this.link = link;
