@@ -2,11 +2,18 @@
 <!-- Stars changes to Mojo's manifest (merged into it). -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Launcher updates (StarsUpdater): Android still asks the player before installing. -->
+    <!-- Launcher updates (StarsUpdater and StarsInstaller). -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- The player confirms in Stars ("Instalar"), so Android 12+ doesn't ask a second time. -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
-    <application android:localeConfig="@xml/stars_locales">
+    <!-- The name as plain text, not @string: Android's installer reads it from the update APK,
+         and when it can't read that file's resources (the old update flow deletes the file
+         before the "App installed" screen) it showed "git.artdeell.mojo.MojoApplication",
+         the Application class, instead. Plain text needs no resources. -->
+    <application
+        android:label="Stars Pixelmon"
+        android:localeConfig="@xml/stars_locales"
+        tools:replace="android:label">
         <!-- Sets Brazilian Portuguese as the app language on the first start. -->
         <provider
             android:name="br.com.starspixelmon.launcher.StarsStartup"

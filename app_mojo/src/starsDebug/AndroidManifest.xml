@@ -4,7 +4,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application
-        android:label="@string/stars_debug_app_name"
+        android:label="Stars Debug"
         tools:replace="android:label">
         <activity
             android:name="git.artdeell.mojo.TestStorageActivity"
