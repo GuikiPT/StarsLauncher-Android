@@ -96,7 +96,10 @@ public class JavaRunner {
         String resolvFile;
         resolvFile = new File(Tools.DIR_DATA,"resolv.conf").getAbsolutePath();
 
-        userArguments.add(0, "-Xms"+LauncherPreferences.PREF_RAM_ALLOCATION+"M");
+        // Stars: start with a small heap that grows up to -Xmx as the game needs it. With
+        // -Xms equal to -Xmx, Java fills the whole heap before cleaning up, and phones with
+        // about 4 GB had the game killed by Android for low memory at the end of loading.
+        userArguments.add(0, "-Xms"+Math.min(256, LauncherPreferences.PREF_RAM_ALLOCATION)+"M");
         userArguments.add(0, "-Xmx"+LauncherPreferences.PREF_RAM_ALLOCATION+"M");
 
         ArrayList<String> overridableArguments = new ArrayList<>(Arrays.asList(
