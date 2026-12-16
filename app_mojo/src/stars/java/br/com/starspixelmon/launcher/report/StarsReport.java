@@ -97,6 +97,8 @@ public final class StarsReport {
         line(out, "Version", version);
         line(out, "From", git.artdeell.mojo.BuildConfig.STARS_PLAY ? "Google Play" : "GitHub");
         line(out, "Lite mode", lite ? "on" : "off");
+        java.util.Set<String> liteOff = br.com.starspixelmon.launcher.play.StarsLite.offGroups(context);
+        if (!liteOff.isEmpty()) line(out, "Lite groups off", TextUtils.join(", ", new java.util.TreeSet<>(liteOff)));
 
         section(out, "Phone");
         line(out, "Model", phone + " (" + Build.DEVICE + ", " + Build.PRODUCT + ")");

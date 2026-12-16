@@ -1,6 +1,7 @@
 package br.com.starspixelmon.launcher.ui;
 
 import br.com.starspixelmon.launcher.core.StarsConfig;
+import br.com.starspixelmon.launcher.play.StarsLite;
 import br.com.starspixelmon.launcher.report.StarsCrash;
 
 import android.content.Context;
@@ -138,16 +139,18 @@ public class StarsSocialRow extends LinearLayout implements StarsConfig.Listener
         // Stars' own: send a report with the logs and phone details (StarsCrash).
         menu.getMenu().add(0, R.id.stars_report_item, TOOLS.length, R.string.stars_report_send);
         // Version, contact and privacy policy (Google Play asks for them inside the app).
-        menu.getMenu().add(0, R.id.stars_about_item, TOOLS.length + 1, R.string.stars_about);
+        menu.getMenu().add(0, R.id.stars_lite_choose_item, TOOLS.length + 1, R.string.stars_lite_choose);
+        menu.getMenu().add(0, R.id.stars_about_item, TOOLS.length + 2, R.string.stars_about);
         menu.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.stars_report_item || id == R.id.stars_about_item) {
+            if (id == R.id.stars_report_item || id == R.id.stars_about_item || id == R.id.stars_lite_choose_item) {
                 android.content.Context c = getContext();
                 while (c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity)) {
                     c = ((android.content.ContextWrapper) c).getBaseContext();
                 }
                 if (!(c instanceof android.app.Activity)) return true;
                 if (id == R.id.stars_report_item) StarsCrash.askReport((android.app.Activity) c);
+                else if (id == R.id.stars_lite_choose_item) StarsLite.choose((android.app.Activity) c);
                 else StarsAbout.show((android.app.Activity) c, mPrivacyUrl);
                 return true;
             }

@@ -66,6 +66,12 @@ public class StarsLiteButton extends View {
             Activity activity = findActivity();
             if (activity != null) StarsLite.toggle(activity, () -> update(true));
         });
+        // Long press: choose what Modo batata optimizes (for example, Pokémon in 3D).
+        setOnLongClickListener(v -> {
+            Activity activity = findActivity();
+            if (activity != null) StarsLite.choose(activity);
+            return true;
+        });
         mOn = StarsLite.isOn(context);
         mPosition = mOn ? 1 : 0;
         updateDescription();
@@ -81,7 +87,10 @@ public class StarsLiteButton extends View {
 
     /** Follows the choice wherever it is made (the offer on a first JOGAR, too). */
     private final SharedPreferences.OnSharedPreferenceChangeListener mListener =
-            (prefs, key) -> update(true);
+            (prefs, key) -> {
+                update(true);
+                invalidate(); // the state line ("personalizado") follows the choices too
+            };
 
     @Override
     protected void onAttachedToWindow() {
@@ -169,7 +178,9 @@ public class StarsLiteButton extends View {
         mLabel.setTextSize(h * 0.34f);
         mState.setTextSize(h * 0.24f);
         String label = getContext().getString(R.string.stars_lite_label);
-        String state = getContext().getString(mOn ? R.string.stars_lite_state_on : R.string.stars_lite_state_off);
+        String state = getContext().getString(!mOn ? R.string.stars_lite_state_off
+                : StarsLite.offGroups(getContext()).isEmpty() ? R.string.stars_lite_state_on
+                : R.string.stars_lite_state_custom);
         fit(mLabel, label, space);
         fit(mState, state, space);
         mState.setColor(mOn ? 0xFFFFD24A : 0xFFCDB8EA);
