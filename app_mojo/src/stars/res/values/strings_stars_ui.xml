@@ -37,7 +37,7 @@
     <string name="stars_memory_play">Jogar mesmo assim</string>
     <string name="stars_memory_cancel">Cancelar</string>
     <string name="stars_lite_title">Modo batata 🥔</string>
-    <string name="stars_lite_msg_off">O Modo batata deixa o jogo mais leve para celulares com pouca memória (até uns 4 GB), que às vezes fecham sozinhos no fim do carregamento.\n\nEle:\n• tira os mods que não são obrigatórios para jogar no servidor (mapa JourneyMap, JEI, zoom e visão noturna)\n• deixa os gráficos do Pixelmon mais simples: Pokémon parados, sem brilho, e Poké Bolas planas\n• baixa os gráficos do Minecraft (distância de visão, sombras, partículas)\n\nPara desligar, toque de novo no botão 🥔 acima do JOGAR: suas configurações voltam como eram.</string>
+    <string name="stars_lite_msg_off">O Modo batata deixa o jogo mais leve para celulares com pouca memória (até uns 4 GB), que às vezes fecham sozinhos no fim do carregamento.\n\nEle:\n• tira os mods que não são obrigatórios para jogar no servidor (mapa JourneyMap, JEI, zoom e visão noturna)\n• deixa os gráficos do Pixelmon mais simples: Pokémon parados, sem brilho, e Pokémon e Poké Bolas planos (sprites)\n• baixa os gráficos do Minecraft (distância de visão, sombras, partículas)\n\nPara desligar, toque de novo no botão 🥔 acima do JOGAR: suas configurações voltam como eram.</string>
     <string name="stars_lite_button_off">🥔 Modo batata: desligado</string>
     <string name="stars_lite_button_on">🥔 Modo batata: ligado</string>
     <string name="stars_lite_label">Modo batata</string>

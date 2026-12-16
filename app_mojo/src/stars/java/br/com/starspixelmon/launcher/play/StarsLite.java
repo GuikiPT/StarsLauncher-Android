@@ -57,7 +57,8 @@ public final class StarsLite {
         PIXELMON.put("stylised-lighting", "false");
         // Pokémon stand still instead of walking, flying and swaying.
         PIXELMON.put("global-animation-toggle", "false");
-        // Poké Balls as flat sprites instead of 3D models.
+        // Pokémon and Poké Balls as flat sprites instead of 3D models. Pixelmon still puts the
+        // name at the 3D model's height, and very big Pokémon (Guzzlord) are drawn off to the side.
         PIXELMON.put("global-render-type", "sprite");
         PIXELMON.put("override-poke-balls3-d-in-hand-mode", "sprite");
         // Battle effects only for the players in the battle.
@@ -231,7 +232,11 @@ public final class StarsLite {
             JSONObject profiles = profilesFile.isFile()
                     ? new JSONObject(StarsFiles.readText(profilesFile)) : new JSONObject();
             String applied = profiles.optString("applied", NORMAL);
-            if (applied.equals(want)) return;
+            if (applied.equals(want)) {
+                // Still lite: only lite defaults changed in this version are put in.
+                if (want.equals(LITE) && newDefaults(context, profiles, options, graphics)) save(profilesFile, profiles);
+                return;
+            }
 
             // Save what is there now as the mode we are leaving.
             JSONObject leaving = new JSONObject()
@@ -246,23 +251,6 @@ public final class StarsLite {
                 going = new JSONObject().put("minecraft", new JSONObject(MINECRAFT)).put("pixelmon", new JSONObject(PIXELMON))
                         .put("mojo", new JSONObject().put(RESOLUTION, Math.min(LITE_RESOLUTION, resolution())));
             }
-            if (want.equals(LITE)) {
-                // Settings added to lite mode in a later version: its saved profile has the
-                // normal values for them, so they get the lite defaults the first time.
-                org.json.JSONArray done = profiles.optJSONArray("liteKeys");
-                java.util.Set<String> liteDone = new java.util.HashSet<>();
-                for (int i = 0; done != null && i < done.length(); i++) liteDone.add(done.getString(i));
-                fillNew(going, "minecraft", MINECRAFT, liteDone);
-                fillNew(going, "pixelmon", PIXELMON, liteDone);
-                if (!liteDone.contains("mojo." + RESOLUTION)) {
-                    going.put("mojo", new JSONObject().put(RESOLUTION, Math.min(LITE_RESOLUTION, resolution())));
-                }
-                org.json.JSONArray all = new org.json.JSONArray();
-                for (String k : MINECRAFT.keySet()) all.put("minecraft." + k);
-                for (String k : PIXELMON.keySet()) all.put("pixelmon." + k);
-                all.put("mojo." + RESOLUTION);
-                profiles.put("liteKeys", all);
-            }
             if (going != null) {
                 write(options, false, going.optJSONObject("minecraft"));
                 write(graphics, true, going.optJSONObject("pixelmon"));
@@ -270,23 +258,74 @@ public final class StarsLite {
                 // Mojo keeps its settings in memory too (and picks one when none is set).
                 LauncherPreferences.loadPreferences(context);
             }
+            // Lite settings added or changed in a later version than the saved lite profile.
+            if (want.equals(LITE)) newDefaults(context, profiles, options, graphics);
             profiles.put("applied", want);
-            File dir = profilesFile.getParentFile();
-            if (dir != null && !dir.isDirectory() && !dir.mkdirs()) throw new IOException("mkdirs " + dir);
-            StarsFiles.writeText(profilesFile, profiles.toString());
+            save(profilesFile, profiles);
             Log.i(TAG, "Settings switched from " + applied + " to " + want);
         } catch (org.json.JSONException e) {
             throw new IOException("Bad lite profiles", e);
         }
     }
 
-    private static void fillNew(JSONObject profile, String part, Map<String, String> defaults,
-                                java.util.Set<String> applied) throws org.json.JSONException {
-        JSONObject values = profile.optJSONObject(part);
-        if (values == null) profile.put(part, values = new JSONObject());
-        for (Map.Entry<String, String> e : defaults.entrySet()) {
-            if (!applied.contains(part + "." + e.getKey())) values.put(e.getKey(), e.getValue());
+    private static void save(File profilesFile, JSONObject profiles) throws IOException {
+        File dir = profilesFile.getParentFile();
+        if (dir != null && !dir.isDirectory() && !dir.mkdirs()) throw new IOException("mkdirs " + dir);
+        StarsFiles.writeText(profilesFile, profiles.toString());
+    }
+
+    /**
+     * Puts in the lite defaults that are new or changed since the lite settings were last put in
+     * ("liteDefaults" keeps the values each key last got), leaving the player's other lite
+     * changes alone. Returns true when the profiles changed.
+     */
+    private static boolean newDefaults(Context context, JSONObject profiles, File options, File graphics)
+            throws IOException, org.json.JSONException {
+        JSONObject done = profiles.optJSONObject("liteDefaults");
+        if (done == null) done = legacyDefaults(profiles);
+        JSONObject mc = changed(done, "minecraft", MINECRAFT), px = changed(done, "pixelmon", PIXELMON);
+        boolean resolution = !done.has("mojo." + RESOLUTION);
+        if (mc.length() == 0 && px.length() == 0 && !resolution && profiles.has("liteDefaults")) return false;
+        write(options, false, mc);
+        write(graphics, true, px);
+        if (resolution) {
+            writeMojo(new JSONObject().put(RESOLUTION, Math.min(LITE_RESOLUTION, resolution())));
+            LauncherPreferences.loadPreferences(context);
         }
+        JSONObject now = new JSONObject();
+        for (Map.Entry<String, String> e : MINECRAFT.entrySet()) now.put("minecraft." + e.getKey(), e.getValue());
+        for (Map.Entry<String, String> e : PIXELMON.entrySet()) now.put("pixelmon." + e.getKey(), e.getValue());
+        now.put("mojo." + RESOLUTION, LITE_RESOLUTION);
+        profiles.put("liteDefaults", now);
+        profiles.remove("liteKeys");
+        if (mc.length() + px.length() > 0) Log.i(TAG, "New lite defaults: " + mc + " " + px);
+        return true;
+    }
+
+    private static JSONObject changed(JSONObject done, String part, Map<String, String> defaults)
+            throws org.json.JSONException {
+        JSONObject out = new JSONObject();
+        for (Map.Entry<String, String> e : defaults.entrySet()) {
+            if (!e.getValue().equals(done.optString(part + "." + e.getKey(), null))) out.put(e.getKey(), e.getValue());
+        }
+        return out;
+    }
+
+    /**
+     * Profiles from v1.0.3 and v1.0.4 list the keys put in ("liteKeys"), not their values: those
+     * versions gave them today's values, except Pokémon drawn as sprites.
+     */
+    private static JSONObject legacyDefaults(JSONObject profiles) throws org.json.JSONException {
+        JSONObject done = new JSONObject();
+        org.json.JSONArray keys = profiles.optJSONArray("liteKeys");
+        for (int i = 0; keys != null && i < keys.length(); i++) {
+            String k = keys.getString(i);
+            String value = k.startsWith("minecraft.") ? MINECRAFT.get(k.substring(10))
+                    : k.startsWith("pixelmon.") ? PIXELMON.get(k.substring(9)) : String.valueOf(LITE_RESOLUTION);
+            if (k.equals("pixelmon.global-render-type")) value = "sprite";
+            if (value != null) done.put(k, value);
+        }
+        return done;
     }
 
     /** Mojo's "Resolution" setting, in percent of the screen: lower draws fewer pixels. */
