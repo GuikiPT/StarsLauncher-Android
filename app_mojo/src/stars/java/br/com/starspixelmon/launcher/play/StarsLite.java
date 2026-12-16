@@ -214,6 +214,46 @@ public final class StarsLite {
                 .show();
     }
 
+    private static final String KEY_LOW_MEMORY_SEEN = "low_memory_seen";
+
+    /**
+     * On JOGAR, after Android closed the last game for lack of memory (it can't be stopped from
+     * doing that, only made less likely): says so and, with potato mode off, offers to turn it
+     * on. Each such close is mentioned once. Android 11+ (older ones don't say why a game ended).
+     */
+    public static void offerAfterLowMemory(Activity activity, Runnable next) {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) {
+            next.run();
+            return;
+        }
+        SharedPreferences prefs = prefs(activity);
+        android.app.ApplicationExitInfo exit = br.com.starspixelmon.launcher.report.StarsGameExit
+                .find(activity, prefs.getLong(KEY_LOW_MEMORY_SEEN, 0) + 1);
+        if (exit == null || exit.getReason() != android.app.ApplicationExitInfo.REASON_LOW_MEMORY) {
+            next.run();
+            return;
+        }
+        prefs.edit().putLong(KEY_LOW_MEMORY_SEEN, exit.getTimestamp()).apply();
+        AlertDialog.Builder dialog = new AlertDialog.Builder(activity)
+                .setTitle(R.string.stars_lowmem_title)
+                .setCancelable(false);
+        if (isOn(activity)) {
+            dialog.setMessage(R.string.stars_lowmem_msg_on)
+                    .setPositiveButton(R.string.stars_memory_play, (d, w) -> next.run())
+                    .setNegativeButton(R.string.stars_memory_cancel, null);
+        } else {
+            dialog.setMessage(R.string.stars_lowmem_msg_off)
+                    .setPositiveButton(R.string.stars_lite_turn_on, (d, w) -> {
+                        // The settings are swapped by StarsModpack, right after, on this JOGAR.
+                        set(activity, true);
+                        prefs.edit().putBoolean(KEY_EXPLAINED, true).apply();
+                        next.run();
+                    })
+                    .setNegativeButton(R.string.stars_lowmem_play_as_is, (d, w) -> next.run());
+        }
+        dialog.show();
+    }
+
     // ---- Settings files ----------------------------------------------------------------------
 
     private static final String NORMAL = "normal", LITE = "lite";

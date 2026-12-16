@@ -49,6 +49,10 @@
     <string name="stars_lite_game_open">Feche o jogo antes de trocar o Modo batata.</string>
     <string name="stars_lite_offer">O seu celular tem pouca memória, e o jogo pode fechar sozinho enquanto carrega.\n\nO Modo batata tira os mods que não são obrigatórios (como o mapa) e deixa os gráficos mais simples, para o jogo caber melhor na memória.\n\nVocê pode mudar isso depois no botão 🥔 acima do JOGAR.</string>
     <string name="stars_lite_turn_on">Ligar Modo batata</string>
+    <string name="stars_lowmem_title">O jogo fechou por falta de memória</string>
+    <string name="stars_lowmem_msg_off">Da última vez, o Android fechou o jogo porque o celular ficou sem memória livre.\n\nO Modo batata 🥔 deixa o jogo mais leve (tira os mods opcionais e simplifica os gráficos) e ajuda a não acontecer de novo.\n\nAntes de jogar, feche também os outros apps abertos (no botão de apps recentes).</string>
+    <string name="stars_lowmem_msg_on">Da última vez, o Android fechou o jogo porque o celular ficou sem memória livre, mesmo com o Modo batata ligado.\n\nPara ajudar:\n• Feche os outros apps abertos (no botão de apps recentes), principalmente Discord, YouTube e redes sociais\n• Se não resolver, reinicie o celular e abra só o Stars</string>
+    <string name="stars_lowmem_play_as_is">Jogar assim</string>
     <string name="stars_lite_not_now">Agora não</string>
     <string name="stars_32bit_title">Este celular não roda o Stars</string>
     <string name="stars_32bit_msg">Este celular só consegue usar apps de 32 bits, e com eles o jogo não consegue os 2 GB de memória que o Stars precisa para abrir.\n\nNão é um problema do servidor: o Stars só roda em celulares de 64 bits.</string>

@@ -34,7 +34,7 @@ public final class StarsGameExit {
     private StarsGameExit() {}
 
     /** The newest record for the game's process since {@code since} (ms), or null. */
-    static ApplicationExitInfo find(Context context, long since) {
+    public static ApplicationExitInfo find(Context context, long since) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null;
         for (ApplicationExitInfo info : all(context, 20)) {
             if (info.getTimestamp() < since) break; // newest first

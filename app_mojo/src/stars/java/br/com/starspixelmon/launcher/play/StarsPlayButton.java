@@ -106,7 +106,7 @@ public class StarsPlayButton extends MineButton {
         };
         // Without an account JOGAR opens the login screen: nothing to offer yet.
         if (activity == null || !StarsMemory.hasAccount()) next.run();
-        else StarsLite.offerOnce(activity, next);
+        else StarsLite.offerOnce(activity, () -> StarsLite.offerAfterLowMemory(activity, next));
     }
 
     private void installThenPlay() {
