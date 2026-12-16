@@ -469,6 +469,7 @@ public final class StarsModpack {
         disableEarlyWindow(gameDir);
         StarsKeys.apply(gameDir);
         StarsLite.apply(context, gameDir);
+        disableDiscordStatus(gameDir);
         StarsControls.install(context);
         selectInstance(gameDir, plan.versionId);
     }
@@ -494,6 +495,18 @@ public final class StarsModpack {
     }
 
     /** Makes the game folder a Mojo instance named "Stars Pixelmon" if needed, and selects it. */
+    /**
+     * Pixelmon's Discord status: phones have no Discord app it can talk to, so it only wastes
+     * a thread (FCL turns it off too). Pixelmon writes config.yml on its first start.
+     */
+    private static void disableDiscordStatus(File gameDir) throws IOException {
+        File config = new File(gameDir, "config/pixelmon/config.yml");
+        if (!config.isFile()) return;
+        String text = StarsFiles.readText(config);
+        String fixed = text.replaceAll("(?m)^(use-discord-rich-presence:\\s*)true\\b", "$1false");
+        if (!fixed.equals(text)) StarsFiles.writeText(config, fixed);
+    }
+
     private static void selectInstance(File gameDir, String versionId) throws IOException, JSONException {
         // Mojo's instance file. Written here so the instance lives in the Stars folder (Mojo
         // would pick a random folder name for a new one).
