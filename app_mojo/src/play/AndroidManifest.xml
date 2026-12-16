@@ -7,4 +7,7 @@
     <!-- Not used: Android adds it on its own because the mesa_libs library declares no
          targetSdkVersion, and Play asks for a reason for this permission. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <!-- Only for voice chat mods, and the Stars server's pack has none: one less permission and
+         Data safety answer for Play. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />
 </manifest>
