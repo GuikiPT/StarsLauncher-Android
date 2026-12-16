@@ -4,6 +4,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" tools:node="remove" />
     <!-- Not used: Android adds it on its own because the mesa_libs library declares no
          targetSdkVersion, and Play asks for a reason for this permission. -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />

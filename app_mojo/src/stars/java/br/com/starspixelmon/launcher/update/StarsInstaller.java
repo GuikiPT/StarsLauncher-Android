@@ -58,6 +58,11 @@ public final class StarsInstaller extends BroadcastReceiver {
                 new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         params.setAppPackageName(app.getPackageName());
         params.setSize(apk.length());
+        // The player already said "Instalar" in Stars: Android 12+ lets an app update itself
+        // without asking again (UPDATE_PACKAGES_WITHOUT_USER_ACTION). Older ones still ask.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            params.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+        }
         int id = installer.createSession(params);
         try (PackageInstaller.Session session = installer.openSession(id)) {
             try (InputStream in = new FileInputStream(apk);

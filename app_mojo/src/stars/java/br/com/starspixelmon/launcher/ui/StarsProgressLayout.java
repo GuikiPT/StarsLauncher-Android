@@ -85,8 +85,30 @@ public class StarsProgressLayout extends ProgressLayout {
 
     private final List<Task> mObserved = new ArrayList<>();
 
+    /**
+     * Starts a task with its text. Mojo's ProgressKeeper only says "started" on a task's first
+     * submit and drops its text and progress, so a task set once showed an empty "0%" bar.
+     */
+    public static void start(String progressKey, int progress, String text) {
+        com.kdt.mcgui.ProgressLayout.setProgress(progressKey, progress, text);
+        com.kdt.mcgui.ProgressLayout.setProgress(progressKey, progress, text);
+    }
+
+    /**
+     * The Stars tasks, shown with Mojo's: the launcher screen only asks for Mojo's own keys, so
+     * looking for, downloading and installing an update and switching Modo batata never showed.
+     */
+    private static final String[] STARS_KEYS = {"stars_update_check", "stars_update", "stars_lite_switch"};
+
     @Override
     public void observe(String progressKey) {
+        if (mObserved.isEmpty()) {
+            for (String key : STARS_KEYS) add(key);
+        }
+        add(progressKey);
+    }
+
+    private void add(String progressKey) {
         Task task = new Task(progressKey);
         mObserved.add(task);
         ProgressKeeper.addListener(progressKey, task);

@@ -101,7 +101,7 @@ public final class StarsModpack {
     static void prepare(Activity activity, Runnable launch) {
         if (sRunning) return;
         sRunning = true;
-        ProgressLayout.setProgress(PROGRESS, 0, activity.getString(R.string.stars_pack_checking));
+        br.com.starspixelmon.launcher.ui.StarsProgressLayout.start(PROGRESS, 0, activity.getString(R.string.stars_pack_checking));
         StarsConfig.EXECUTOR.execute(() -> {
             Plan plan;
             try {

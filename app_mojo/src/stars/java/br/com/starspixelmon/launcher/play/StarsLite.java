@@ -103,7 +103,7 @@ public final class StarsLite {
     private static void applyNow(Activity activity, int toast, Runnable done) {
         sSwitching = true;
         lock(activity, true);
-        ProgressLayout.setProgress(PROGRESS, 0, activity.getString(R.string.stars_lite_switching));
+        br.com.starspixelmon.launcher.ui.StarsProgressLayout.start(PROGRESS, 0, activity.getString(R.string.stars_lite_switching));
         Context app = activity.getApplicationContext();
         File gameDir = new File(Tools.DIR_GAME_HOME, "instances/StarsPixelmon");
         StarsConfig.EXECUTOR.execute(() -> {

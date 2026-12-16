@@ -60,6 +60,8 @@ public final class StarsUpdater {
     // sChecking: the check when the launcher opens; sDownloading: an update being downloaded;
     // sPlayCheck: the check on JOGAR; sPlayTapped: JOGAR was used, so it offers updates from now on.
     private static boolean sChecked, sChecking, sDownloading, sWaitingForPermission, sPlayCheck, sPlayTapped;
+    /** The first start after an update install was already checked (confirmUpdate). */
+    private static boolean sUpdateConfirmed;
     /** An install session is being written (StarsInstaller), so a second tap doesn't start another. */
     private static boolean sInstalling;
     private static Release sReady;
@@ -140,7 +142,7 @@ public final class StarsUpdater {
         sPlayCheck = true;
         sPlayTapped = true;
         Context app = activity.getApplicationContext();
-        ProgressLayout.setProgress(PLAY_PROGRESS, 0, app.getString(R.string.stars_update_checking));
+        br.com.starspixelmon.launcher.ui.StarsProgressLayout.start(PLAY_PROGRESS, 0, app.getString(R.string.stars_update_checking));
         StarsConfig.EXECUTOR.execute(() -> {
             Release release = null;
             try {
@@ -225,7 +227,7 @@ public final class StarsUpdater {
         if (sDownloading) return;
         sDownloading = true;
         Context app = activity.getApplicationContext();
-        ProgressLayout.setProgress(PROGRESS, 0, app.getString(R.string.stars_update_downloading,
+        br.com.starspixelmon.launcher.ui.StarsProgressLayout.start(PROGRESS, 0, app.getString(R.string.stars_update_downloading,
                 StarsModpack.size(0), StarsModpack.size(r.size)));
         StarsConfig.EXECUTOR.execute(() -> {
             boolean ok;
@@ -355,6 +357,10 @@ public final class StarsUpdater {
      * Returns true when it showed something.
      */
     private static boolean confirmUpdate(Activity activity) {
+        // Once per start of the app: the launcher screen also comes back while Android is still
+        // installing (after the confirmation, behind Play Protect), and must not judge it then.
+        if (sUpdateConfirmed) return false;
+        sUpdateConfirmed = true;
         android.content.SharedPreferences prefs = activity.getSharedPreferences("stars", Context.MODE_PRIVATE);
         long started = prefs.getLong(StarsInstaller.KEY_STARTED, 0);
         if (started == 0) return false;
@@ -397,7 +403,7 @@ public final class StarsUpdater {
         if (sInstalling) return;
         sInstalling = true;
         // There is no "Installing…" screen: the bar says it, and that Stars closes by itself.
-        ProgressLayout.setProgress(PROGRESS, 100, activity.getString(R.string.stars_update_installing));
+        br.com.starspixelmon.launcher.ui.StarsProgressLayout.start(PROGRESS, 100, activity.getString(R.string.stars_update_installing));
         StarsConfig.EXECUTOR.execute(() -> {
             try {
                 StarsInstaller.install(activity, r.apk);

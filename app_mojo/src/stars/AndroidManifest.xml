@@ -4,6 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <!-- Launcher updates (StarsUpdater): Android still asks the player before installing. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- The player confirms in Stars ("Instalar"), so Android 12+ doesn't ask a second time. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <application android:localeConfig="@xml/stars_locales">
         <!-- Sets Brazilian Portuguese as the app language on the first start. -->
         <provider
