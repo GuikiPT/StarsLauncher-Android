@@ -87,12 +87,20 @@
         app:layout_designWidth="500"
         app:layout_designHeight="60" />
 
-    <!-- Modo batata (lite mode) on/off, above JOGAR (StarsLite). -->
+    <!-- Modo batata (lite mode), above JOGAR (StarsLite): the ⚙️ button (what it optimizes)
+         and the on/off switch. Together they are as wide as JOGAR (526) and line up with it. -->
+    <br.com.starspixelmon.launcher.play.StarsLiteGear
+        android:id="@+id/stars_lite_gear"
+        app:layout_designRight="445"
+        app:layout_designBottom="254"
+        app:layout_designWidth="100"
+        app:layout_designHeight="100" />
+
     <br.com.starspixelmon.launcher.play.StarsLiteButton
         android:id="@+id/stars_lite_button"
-        app:layout_designRight="42"
+        app:layout_designRight="19"
         app:layout_designBottom="252"
-        app:layout_designWidth="480"
+        app:layout_designWidth="412"
         app:layout_designHeight="104" />
 
     <br.com.starspixelmon.launcher.play.StarsPlayButton

@@ -37,14 +37,14 @@
     <string name="stars_memory_play">Jogar mesmo assim</string>
     <string name="stars_memory_cancel">Cancelar</string>
     <string name="stars_lite_title">Modo batata 🥔</string>
-    <string name="stars_lite_msg_off">O Modo batata deixa o jogo mais leve para celulares com pouca memória (até uns 4 GB), que às vezes fecham sozinhos no fim do carregamento.\n\nEle:\n• tira os mods que não são obrigatórios para jogar no servidor (mapa JourneyMap, JEI, zoom e visão noturna)\n• deixa os gráficos do Pixelmon mais simples: Pokémon parados, sem brilho, e Pokémon e Poké Bolas planos (sprites)\n• baixa os gráficos do Minecraft (distância de visão, sombras, partículas)\n\nPara desligar, toque de novo no botão 🥔 acima do JOGAR: suas configurações voltam como eram.\n\nPara escolher o que otimizar (por exemplo, manter os Pokémon em 3D), segure o botão 🥔.</string>
+    <string name="stars_lite_msg_off">O Modo batata deixa o jogo mais leve para celulares com pouca memória (até uns 4 GB), que às vezes fecham sozinhos no fim do carregamento.\n\nEle:\n• tira os mods que não são obrigatórios para jogar no servidor (mapa JourneyMap, JEI, zoom e visão noturna)\n• deixa os gráficos do Pixelmon mais simples: Pokémon parados, sem brilho, e Pokémon e Poké Bolas planos (sprites)\n• baixa os gráficos do Minecraft (distância de visão, sombras, partículas)\n\nPara desligar, toque de novo no botão 🥔 acima do JOGAR: suas configurações voltam como eram.\n\nPara escolher o que otimizar (por exemplo, manter os Pokémon em 3D), toque no botão ⚙️ ao lado.</string>
     <string name="stars_lite_button_off">🥔 Modo batata: desligado</string>
     <string name="stars_lite_button_on">🥔 Modo batata: ligado</string>
     <string name="stars_lite_label">Modo batata</string>
     <string name="stars_lite_state_on">Ligado: jogo mais leve</string>
     <string name="stars_lite_state_off">Desligado</string>
     <string name="stars_lite_state_custom">Ligado: personalizado</string>
-    <!-- Choosing the optimizations (StarsLite.choose): long press on the potato button, or Ferramentas. -->
+    <!-- Choosing the optimizations (StarsLite.choose): the ⚙️ button next to the potato switch, a long press on the switch, or Ferramentas. -->
     <string name="stars_lite_choose">Otimizações do Modo batata</string>
     <string name="stars_lite_choose_title">O que o Modo batata otimiza 🥔</string>
     <string name="stars_lite_choose_save">Salvar</string>
@@ -61,7 +61,7 @@
     <string name="stars_lite_group_resolution">Resolução a 70%</string>
     <string name="stars_lite_group_mods">Sem os mods opcionais (mapa, JEI, zoom…)</string>
     <string name="stars_lite_switching">Trocando as configurações…</string>
-    <string name="stars_lite_on_toast">🥔 Modo batata ligado. Os mods opcionais saem no próximo JOGAR.\nSegure o botão 🥔 para escolher o que otimizar.</string>
+    <string name="stars_lite_on_toast">🥔 Modo batata ligado. Os mods opcionais saem no próximo JOGAR.\nToque no ⚙️ ao lado para escolher o que otimizar.</string>
     <string name="stars_lite_off_toast">Modo batata desligado. Os mods opcionais voltam no próximo JOGAR.</string>
     <string name="stars_lite_game_open">Feche o jogo antes de trocar o Modo batata.</string>
     <string name="stars_lite_offer">O seu celular tem pouca memória, e o jogo pode fechar sozinho enquanto carrega.\n\nO Modo batata tira os mods que não são obrigatórios (como o mapa) e deixa os gráficos mais simples, para o jogo caber melhor na memória.\n\nVocê pode mudar isso depois no botão 🥔 acima do JOGAR.</string>

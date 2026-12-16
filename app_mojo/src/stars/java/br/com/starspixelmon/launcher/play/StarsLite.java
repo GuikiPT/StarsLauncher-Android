@@ -22,7 +22,8 @@ import com.kdt.mcgui.ProgressLayout;
 /**
  * "Modo batata" (lite mode), for phones with little memory (about 4 GB), which Android often
  * closes at the end of the game's loading. Turned on and off with the potato button above
- * JOGAR (StarsLiteButton); a long press on it (or Ferramentas) chooses what it optimizes.
+ * JOGAR (StarsLiteButton); the ⚙️ button next to it (StarsLiteGear, also a long press on the
+ * switch or Ferramentas) chooses what it optimizes.
  * - The mods the server marks optional in distribution.json ("required": false) are left out,
  *   except the ones in {@link #KEEP} (Sodium makes the game faster). StarsModpack does it on JOGAR.
  * - Pixelmon's heaviest graphics are turned down (config/pixelmon/graphics.yml), Minecraft's
@@ -136,7 +137,8 @@ public final class StarsLite {
     }
 
     /**
-     * Long press on the potato button (or Ferramentas): which optimizations Modo batata uses.
+     * The ⚙️ button next to the potato switch (or a long press on it, or Ferramentas): which
+     * optimizations Modo batata uses.
      * With it on, the settings change right away; with it off, the choice waits for it.
      */
     public static void choose(Activity activity) {
@@ -182,7 +184,7 @@ public final class StarsLite {
     }
 
     private static void lock(Activity activity, boolean locked) {
-        for (int id : new int[]{R.id.play_button, R.id.stars_lite_button}) {
+        for (int id : new int[]{R.id.play_button, R.id.stars_lite_button, R.id.stars_lite_gear}) {
             android.view.View v = activity.findViewById(id);
             if (v == null) continue;
             v.setEnabled(!locked);
