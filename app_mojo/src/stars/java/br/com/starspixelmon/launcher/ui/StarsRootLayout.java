@@ -60,6 +60,17 @@ public class StarsRootLayout extends FrameLayout {
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbacks =
             new FragmentManager.FragmentLifecycleCallbacks() {
                 @Override
+                public void onFragmentViewCreated(@NonNull FragmentManager fm, @NonNull Fragment f,
+                                                  @NonNull android.view.View v, android.os.Bundle saved) {
+                    // The Play app only downloads mods from the Stars server: no CurseForge or
+                    // Modrinth modpack search when creating an instance.
+                    if (git.artdeell.mojo.BuildConfig.STARS_PLAY && f instanceof ProfileTypeSelectFragment) {
+                        android.view.View modpack = v.findViewById(R.id.modded_profile_modpack);
+                        if (modpack != null) modpack.setVisibility(GONE);
+                    }
+                }
+
+                @Override
                 public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
                     if (f.getId() != R.id.container_fragment) return;
                     mMainMenu = f instanceof MainMenuFragment;
