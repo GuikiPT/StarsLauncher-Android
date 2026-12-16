@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play build: the sign-in buttons without "Original" and "Pirata" (see
+     values/strings_play.xml). -->
+<resources>
+    <string name="auth_select_microsoft">Conta Microsoft</string>
+    <string name="auth_select_local">Conta offline</string>
+    <string name="warn_auth_type_missing">%s não está disponível, usando conta offline</string>
+</resources>

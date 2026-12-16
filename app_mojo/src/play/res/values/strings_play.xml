@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play build: replaces Stars strings (stars.gradle, "play" build type).
+     Play removes apps that encourage piracy, so offline accounts are "Conta offline" (like Mojo's
+     "Local account") and the sign-in errors don't suggest them to players without the game. -->
+<resources>
+    <string name="stars_account_microsoft">Conta Microsoft</string>
+    <string name="stars_account_local">Conta offline</string>
+    <string name="stars_login_no_minecraft">A conta Microsoft que você usou não tem o Minecraft: Java Edition.\n\nSe você comprou o jogo, peça para um adulto entrar uma vez em minecraft.net com essa conta e depois tente de novo.</string>
+    <string name="stars_login_no_profile">Essa conta ainda não tem um nome de jogador no Minecraft: Java Edition.\n\nSe você joga pelo Xbox Game Pass ou acabou de comprar, peça para um adulto entrar em minecraft.net com essa conta e escolher um nome. Depois tente de novo.</string>
+</resources>
