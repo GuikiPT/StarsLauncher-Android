@@ -45,6 +45,14 @@ public abstract class ForgelikeUtils {
         SAXParser saxParser;
         try {
             SAXParserFactory parserFactory = SAXParserFactory.newInstance();
+            // Stars: no external entities (XXE). Not every parser knows these features, so a
+            // refusal is ignored; the handler also refuses to load any entity.
+            for (String feature : new String[]{"http://xml.org/sax/features/external-general-entities",
+                    "http://xml.org/sax/features/external-parameter-entities"}) {
+                try {
+                    parserFactory.setFeature(feature, false);
+                } catch (Exception ignored) {}
+            }
             saxParser = parserFactory.newSAXParser();
         } catch (SAXException | ParserConfigurationException e) {
             e.printStackTrace();

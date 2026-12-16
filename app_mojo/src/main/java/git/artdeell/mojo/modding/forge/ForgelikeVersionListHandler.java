@@ -1,6 +1,7 @@
 package git.artdeell.mojo.modding.forge;
 
 import org.xml.sax.Attributes;
+import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 import org.xml.sax.helpers.DefaultHandler;
 
@@ -10,6 +11,13 @@ import java.util.List;
 public class ForgelikeVersionListHandler extends DefaultHandler {
     private List<String> mForgeVersions;
     private StringBuilder mCurrentVersion = null;
+
+    /** Stars: no external entities (XXE). The version list never needs one: load nothing. */
+    @Override
+    public InputSource resolveEntity(String publicId, String systemId) {
+        return new InputSource(new java.io.StringReader(""));
+    }
+
     @Override
     public void startDocument() throws SAXException {
         mForgeVersions = new ArrayList<>();
