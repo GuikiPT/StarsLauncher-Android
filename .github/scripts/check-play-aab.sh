@@ -50,6 +50,13 @@ for banned in REQUEST_INSTALL_PACKAGES READ_PHONE_STATE MANAGE_EXTERNAL_STORAGE 
     fi
 done
 
+echo "== No piracy wording (Play removes apps that encourage piracy)"
+if java -jar "$BUNDLETOOL" dump resources --bundle="$AAB" --values | grep -qi "pirata"; then
+    fail "A string says \"pirata\": replace it in app_mojo/src/play/res"
+else
+    echo "none"
+fi
+
 echo "== APKs Play would make from it (bundletool build-apks)"
 java -jar "$BUNDLETOOL" build-apks --bundle="$AAB" --output="$WORK/app.apks" --overwrite > /dev/null \
     || fail "bundletool build-apks failed"
