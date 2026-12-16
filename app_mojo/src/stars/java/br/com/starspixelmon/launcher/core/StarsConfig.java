@@ -52,7 +52,7 @@ public final class StarsConfig {
     public static final class Data {
         public String videoUrl, imageUrl;
         public final List<String> musicUrls = new ArrayList<>();
-        /** site, discord, youtube, instagram, tiktok: only the ones with a link. */
+        /** site, discord, youtube, instagram, tiktok, privacy: only the ones with a link. */
         public final Map<String, String> links = new LinkedHashMap<>();
         public final List<News> news = new ArrayList<>();
     }
@@ -161,7 +161,7 @@ public final class StarsConfig {
 
         Object links = root.get("links");
         if (links instanceof Map) {
-            for (String name : new String[]{"site", "discord", "youtube", "instagram", "tiktok"}) {
+            for (String name : new String[]{"site", "discord", "youtube", "instagram", "tiktok", "privacy"}) {
                 String url = resolve(((Map<String, Object>) links).get(name));
                 if (url != null) data.links.put(name, url);
             }

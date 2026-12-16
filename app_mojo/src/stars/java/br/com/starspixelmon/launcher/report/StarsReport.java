@@ -95,6 +95,7 @@ public final class StarsReport {
         section(out, "Launcher");
         line(out, "Package", context.getPackageName());
         line(out, "Version", version);
+        line(out, "From", git.artdeell.mojo.BuildConfig.STARS_PLAY ? "Google Play" : "GitHub");
         line(out, "Lite mode", lite ? "on" : "off");
 
         section(out, "Phone");

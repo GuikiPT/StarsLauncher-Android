@@ -2,4 +2,6 @@
 <resources>
     <!-- Ferramentas menu item: send a report (StarsSocialRow, StarsCrash). -->
     <item name="stars_report_item" type="id" />
+    <!-- Ferramentas menu item: about the launcher (StarsSocialRow, StarsAbout). -->
+    <item name="stars_about_item" type="id" />
 </resources>

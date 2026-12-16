@@ -103,4 +103,16 @@
     <string name="stars_report_error_title">Não deu para enviar</string>
     <string name="stars_report_error_msg">Não conseguimos enviar o relatório. Veja se a internet está funcionando e tente de novo.</string>
     <string name="stars_report_retry">Tentar de novo</string>
+
+    <!-- Sobre (StarsAbout), from the Ferramentas menu. -->
+    <string name="stars_about">Sobre</string>
+    <string name="stars_about_title">Launcher Stars Pixelmon</string>
+    <!-- 1: version, 2: where it came from (Google Play / GitHub / teste), 3: build date, 4: contact e-mail -->
+    <string name="stars_about_msg">Versão %1$s (%2$s)\nCriado em %3$s\n\nLauncher do servidor Stars Pixelmon, baseado no MojoLauncher (código aberto, LGPL-3.0).\n\nContato: %4$s\n\nNÃO É UM PRODUTO OFICIAL DO MINECRAFT. NÃO É APROVADO NEM ASSOCIADO À MOJANG OU À MICROSOFT.</string>
+    <string name="stars_about_channel_play">Google Play</string>
+    <string name="stars_about_channel_github">GitHub</string>
+    <string name="stars_about_channel_debug">teste</string>
+    <string name="stars_about_privacy">Privacidade</string>
+    <string name="stars_about_contact">Contato</string>
+    <string name="stars_about_close">Fechar</string>
 </resources>

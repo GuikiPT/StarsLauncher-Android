@@ -15,6 +15,17 @@ def starsVersionCode = { String v ->
     return p[0].toInteger() * 1_000_000 + p[1].toInteger() * 1_000 + p[2].toInteger()
 }
 
+// When this code was committed (the "Sobre" dialog shows it as the build date). From git, so the
+// same commit always builds the same app.
+def starsBuildTime = {
+    try {
+        def out = ['git', 'log', '-1', '--format=%ct'].execute(null, rootDir).text.trim()
+        return out.isLong() ? out.toLong() * 1000L : 0L
+    } catch (Exception ignored) {
+        return 0L
+    }
+}()
+
 // Release signing. Updates only install over an app signed with the same key, so every release
 // must use this one. The keystore is never committed: the release workflow writes it from the
 // STARS_KEYSTORE_BASE64 secret.
@@ -49,6 +60,12 @@ android {
     // Stars server. The code checks BuildConfig.STARS_PLAY.
     defaultConfig {
         buildConfigField 'boolean', 'STARS_PLAY', 'false'
+        // Shown in the "Sobre" dialog (StarsAbout). Google Play asks for a contact and a privacy
+        // policy inside the app. launcher.yml's links.privacy replaces the policy link if set.
+        buildConfigField 'long', 'STARS_BUILD_TIME', "${starsBuildTime}L"
+        buildConfigField 'String', 'STARS_CONTACT', '"contatoredestars@gmail.com"'
+        buildConfigField 'String', 'STARS_PRIVACY_URL',
+                '"https://github.com/GuikiPT/StarsLauncher-Android/blob/main/STARS_PRIVACY_POLICY.md"'
     }
     buildTypes {
         play {

@@ -32,6 +32,8 @@ public class StarsSocialRow extends LinearLayout implements StarsConfig.Listener
 
     private final ImageButton[] mLinkButtons = new ImageButton[LINKS.length];
     private final String[] mLinkUrls = new String[LINKS.length];
+    /** launcher.yml's links.privacy, for the "Sobre" dialog (null: the built-in link). */
+    private String mPrivacyUrl;
     private final ImageButton mMusicButton, mToolsButton;
     private final Runnable mMuteListener = this::updateMusicIcon;
 
@@ -108,6 +110,7 @@ public class StarsSocialRow extends LinearLayout implements StarsConfig.Listener
             mLinkUrls[i] = data.links.get(LINKS[i]);
             mLinkButtons[i].setVisibility(mLinkUrls[i] == null ? GONE : VISIBLE);
         }
+        mPrivacyUrl = data.links.get("privacy");
     }
 
     private void updateMusicIcon() {
@@ -134,13 +137,18 @@ public class StarsSocialRow extends LinearLayout implements StarsConfig.Listener
         }
         // Stars' own: send a report with the logs and phone details (StarsCrash).
         menu.getMenu().add(0, R.id.stars_report_item, TOOLS.length, R.string.stars_report_send);
+        // Version, contact and privacy policy (Google Play asks for them inside the app).
+        menu.getMenu().add(0, R.id.stars_about_item, TOOLS.length + 1, R.string.stars_about);
         menu.setOnMenuItemClickListener(item -> {
-            if (item.getItemId() == R.id.stars_report_item) {
+            int id = item.getItemId();
+            if (id == R.id.stars_report_item || id == R.id.stars_about_item) {
                 android.content.Context c = getContext();
                 while (c instanceof android.content.ContextWrapper && !(c instanceof android.app.Activity)) {
                     c = ((android.content.ContextWrapper) c).getBaseContext();
                 }
-                if (c instanceof android.app.Activity) StarsCrash.askReport((android.app.Activity) c);
+                if (!(c instanceof android.app.Activity)) return true;
+                if (id == R.id.stars_report_item) StarsCrash.askReport((android.app.Activity) c);
+                else StarsAbout.show((android.app.Activity) c, mPrivacyUrl);
                 return true;
             }
             View target = menuRoot.findViewById(item.getItemId());
