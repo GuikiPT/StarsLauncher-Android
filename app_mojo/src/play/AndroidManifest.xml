@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google Play build (stars.gradle, "play" build type): Play updates the app, so the launcher
+     may not install APKs itself. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <!-- Not used: Android adds it on its own because the mesa_libs library declares no
+         targetSdkVersion, and Play asks for a reason for this permission. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+</manifest>

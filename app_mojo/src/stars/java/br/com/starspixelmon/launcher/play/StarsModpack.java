@@ -31,6 +31,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
+import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.instances.Instance;
@@ -219,6 +220,9 @@ public final class StarsModpack {
     };
 
     private static void addForcedMods(Plan plan, File gameDir) {
+        // The Play app only downloads mods from the Stars server: there, the server's pack
+        // has to include them.
+        if (BuildConfig.STARS_PLAY) return;
         for (String[] mod : FORCED_MODS) {
             String prefix = mod[1].substring(0, mod[1].indexOf('-')).toLowerCase(java.util.Locale.ROOT);
             boolean inPack = false;

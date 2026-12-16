@@ -43,6 +43,27 @@ android {
         }
     }
 
+    // Google Play build (bundleFullStarsPlay, stars-play.yml): the release build without what
+    // Play doesn't allow. Play updates the app itself, so there is no StarsUpdater and no
+    // REQUEST_INSTALL_PACKAGES (src/play/AndroidManifest.xml), and mods only come from the
+    // Stars server. The code checks BuildConfig.STARS_PLAY.
+    defaultConfig {
+        buildConfigField 'boolean', 'STARS_PLAY', 'false'
+    }
+    buildTypes {
+        play {
+            initWith release
+            matchingFallbacks += ['release']
+            buildConfigField 'boolean', 'STARS_PLAY', 'true'
+            // ARM phones only. Mojo's prebuilt x86_64 libspirv-cross-c-shared.so (libs/spvc.aar)
+            // is aligned to 4 KB, and Play rejects 64-bit libraries that don't fit 16 KB pages.
+            // x86 phones are almost gone, and they couldn't run the game well anyway.
+            ndk {
+                abiFilters 'arm64-v8a', 'armeabi-v7a'
+            }
+        }
+    }
+
     if (starsKeystore.isFile()) {
         signingConfigs {
             starsRelease {
@@ -54,6 +75,11 @@ android {
         }
         buildTypes {
             release {
+                signingConfig signingConfigs.starsRelease
+            }
+            // Play's upload key is this same key, so the GitHub APK and the Play app can update
+            // over each other.
+            play {
                 signingConfig signingConfigs.starsRelease
             }
         }

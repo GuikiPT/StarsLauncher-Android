@@ -27,6 +27,7 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.security.MessageDigest;
 import java.util.Locale;
+import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.R;
 
 /**
@@ -81,7 +82,8 @@ public final class StarsUpdater {
 
     /** Called each time the launcher screen comes to the front. */
     public static void onLauncherResumed(Activity activity) {
-        if (activity.getPackageName().endsWith(".debug")) return;
+        // The debug app never updates; the Play app is updated by Google Play.
+        if (activity.getPackageName().endsWith(".debug") || BuildConfig.STARS_PLAY) return;
         sCurrent = activity;
         if (sOffer != null) {
             showOffer(activity);
@@ -125,8 +127,8 @@ public final class StarsUpdater {
      * updating and playing anyway; with none, or no answer from GitHub in time, the game starts.
      */
     public static void beforePlay(Activity activity, Runnable play) {
-        if (activity.getPackageName().endsWith(".debug")) {
-            play.run(); // the debug app never updates
+        if (activity.getPackageName().endsWith(".debug") || BuildConfig.STARS_PLAY) {
+            play.run(); // the debug app never updates; the Play app is updated by Google Play
             return;
         }
         // JOGAR tapped again while checking, or an update is downloading (it is offered when done):
