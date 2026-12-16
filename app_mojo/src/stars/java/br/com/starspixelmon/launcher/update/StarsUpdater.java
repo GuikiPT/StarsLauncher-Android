@@ -36,7 +36,7 @@ import git.artdeell.mojo.R;
  * When the launcher screen opens, and again on JOGAR, the latest release (tag "v1.2.3") is compared
  * with this app's version. On JOGAR a newer one is offered first ("update" or "play anyway"); the
  * check gives up quickly, so no internet never stops the game. A newer one is downloaded (right away on Wi-Fi, after asking on mobile data), checked
- * against GitHub's SHA-256, and handed to Android's installer. Android always asks the player to
+ * against GitHub's SHA-256, and installed with a PackageInstaller session (StarsInstaller). Android always asks the player to
  * confirm an install; the first time it also asks to allow the Stars app to install apps.
  *
  * Release builds only: the debug app (".debug") is a different app and is never replaced.
@@ -44,7 +44,7 @@ import git.artdeell.mojo.R;
 public final class StarsUpdater {
     static final String LATEST_URL = "https://api.github.com/repos/GuikiPT/StarsLauncher-Android/releases/latest";
     private static final String TAG = "StarsUpdater";
-    private static final String PROGRESS = "stars_update";
+    static final String PROGRESS = "stars_update";
     private static final String PLAY_PROGRESS = "stars_update_check";
     private static final String AUTHORITY_SUFFIX = ".stars-updates";
 
@@ -60,6 +60,8 @@ public final class StarsUpdater {
     // sChecking: the check when the launcher opens; sDownloading: an update being downloaded;
     // sPlayCheck: the check on JOGAR; sPlayTapped: JOGAR was used, so it offers updates from now on.
     private static boolean sChecked, sChecking, sDownloading, sWaitingForPermission, sPlayCheck, sPlayTapped;
+    /** An install session is being written (StarsInstaller), so a second tap doesn't start another. */
+    private static boolean sInstalling;
     private static Release sReady;
 
     /**
@@ -85,6 +87,7 @@ public final class StarsUpdater {
         // The debug app never updates; the Play app is updated by Google Play.
         if (activity.getPackageName().endsWith(".debug") || BuildConfig.STARS_PLAY) return;
         sCurrent = activity;
+        if (confirmUpdate(activity)) return;
         if (sOffer != null) {
             showOffer(activity);
             return;
@@ -346,6 +349,35 @@ public final class StarsUpdater {
         sDialogOwner = null;
     }
 
+    /**
+     * The first start after an update install (StarsInstaller): says whether it went in. The
+     * update closes Stars with no "installed" screen, so without this the player can't tell.
+     * Returns true when it showed something.
+     */
+    private static boolean confirmUpdate(Activity activity) {
+        android.content.SharedPreferences prefs = activity.getSharedPreferences("stars", Context.MODE_PRIVATE);
+        long started = prefs.getLong(StarsInstaller.KEY_STARTED, 0);
+        if (started == 0) return false;
+        prefs.edit().remove(StarsInstaller.KEY_STARTED).apply();
+        PackageInfo info;
+        try {
+            info = activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0);
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+        if (info.lastUpdateTime >= started) {
+            Log.i(TAG, "Updated to " + info.versionName);
+            offer(activity, a -> new AlertDialog.Builder(a)
+                    .setTitle(R.string.stars_update_done_title)
+                    .setMessage(a.getString(R.string.stars_update_done_msg, info.versionName))
+                    .setPositiveButton(R.string.stars_update_done_ok, (d, w) -> answered()));
+        } else {
+            Log.w(TAG, "The update install did not go in");
+            android.widget.Toast.makeText(activity, R.string.stars_update_not_done, android.widget.Toast.LENGTH_LONG).show();
+        }
+        return true;
+    }
+
     private static void install(Activity activity, Release r) {
         if (!canInstall(activity)) {
             offer(activity, a -> new AlertDialog.Builder(a)
@@ -360,6 +392,29 @@ public final class StarsUpdater {
                     .setNegativeButton(R.string.stars_update_later, (d, w) -> answered()));
             return;
         }
+        // A PackageInstaller session (StarsInstaller): the installer app's own screens showed
+        // "App not installed" after a good update. The installer app stays as a fallback.
+        if (sInstalling) return;
+        sInstalling = true;
+        // There is no "Installing…" screen: the bar says it, and that Stars closes by itself.
+        ProgressLayout.setProgress(PROGRESS, 100, activity.getString(R.string.stars_update_installing));
+        StarsConfig.EXECUTOR.execute(() -> {
+            try {
+                StarsInstaller.install(activity, r.apk);
+            } catch (Exception e) {
+                Log.w(TAG, "Session install failed, using the installer app", e);
+                StarsConfig.MAIN.post(() -> {
+                    ProgressLayout.clearProgress(PROGRESS);
+                    installWithApp(activity, r);
+                });
+            } finally {
+                StarsConfig.MAIN.post(() -> sInstalling = false);
+            }
+        });
+    }
+
+    /** The old way: hands the APK to the installer app. */
+    private static void installWithApp(Activity activity, Release r) {
         Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + AUTHORITY_SUFFIX, r.apk);
         Intent intent = new Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uri, "application/vnd.android.package-archive")

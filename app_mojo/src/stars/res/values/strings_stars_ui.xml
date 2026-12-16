@@ -103,6 +103,12 @@
     <string name="stars_update_downloading">Baixando a atualização do Stars (%1$s de %2$s)</string>
     <string name="stars_update_permission_msg">Para atualizar, o Android precisa que você deixe o Stars instalar apps.\n\nNa próxima tela, ative "Permitir desta fonte" e depois volte para o Stars.</string>
     <string name="stars_update_permission_go">Abrir configurações</string>
+    <string name="stars_update_installing">Instalando a atualização do Stars… confirme no aviso do Android. O Stars vai fechar sozinho: depois é só abrir de novo.</string>
+    <string name="stars_update_done_title">Stars atualizado ✅</string>
+    <string name="stars_update_done_msg">Tudo certo! Agora você está na versão %1$s do Stars.</string>
+    <string name="stars_update_done_ok">Beleza</string>
+    <string name="stars_update_not_done">A atualização do Stars não foi instalada. Você pode tentar de novo quando o aviso de atualização aparecer.</string>
+    <string name="stars_update_failed">Não deu para instalar a atualização do Stars (%1$s). Tente de novo mais tarde.</string>
     <!-- Crash reports (StarsCrash): sent to mclo.gs, the player gets a link. %1$s = the link. -->
     <string name="stars_crash_title">O jogo fechou com um erro</string>
     <string name="stars_crash_msg">Algo deu errado e o jogo fechou.\n\nSe isso continuar acontecendo, envie um relatório: ele junta o log do jogo e as informações do seu celular num link, para você mandar no Discord da Stars.</string>
