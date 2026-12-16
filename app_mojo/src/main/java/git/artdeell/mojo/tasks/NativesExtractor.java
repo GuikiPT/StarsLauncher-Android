@@ -73,7 +73,9 @@ public class NativesExtractor {
                 // getFileName may make the file name null, avoid that case.
                 if(entryName == null || LIBRARY_BLACKLIST.contains(entryName)) continue;
 
-                processEntry(entryCopyStream, entry, new File(mDestinationDir, entryName), buffer);
+                // Stars: Zip Slip guard (getFileName keeps the slash, so "a/.." became "/..").
+                processEntry(entryCopyStream, entry,
+                        git.artdeell.mojo.utils.ZipUtils.safeDestination(mDestinationDir, entryName), buffer);
             }
         }
     }

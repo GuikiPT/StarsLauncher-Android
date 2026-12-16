@@ -14,6 +14,21 @@ import java.util.zip.ZipInputStream;
 
 public class ZipUtils {
     /**
+     * Stars: Zip Slip guard. Returns destination/entryName, or throws if the entry name (like
+     * "../x") would put the file outside the destination directory. A modpack or driver archive
+     * could otherwise overwrite any of the launcher's files.
+     */
+    public static File safeDestination(File destination, String entryName) throws IOException {
+        File target = new File(destination, entryName);
+        String root = destination.getCanonicalPath();
+        String path = target.getCanonicalPath();
+        if (!path.equals(root) && !path.startsWith(root + File.separator)) {
+            throw new IOException("Archive entry is outside the destination directory: " + entryName);
+        }
+        return target;
+    }
+
+    /**
      * Gets an InputStream for a given ZIP entry, throwing an IOException if the ZIP entry does not
      * exist.
      * @param zipFile The ZipFile to get the entry from
@@ -45,7 +60,7 @@ public class ZipUtils {
             ZipEntry zipEntry = zipEntries.nextElement();
             String entryName = zipEntry.getName();
             if(!entryName.startsWith(dirName) || zipEntry.isDirectory()) continue;
-            File zipDestination = new File(destination, entryName.substring(dirNameLen));
+            File zipDestination = safeDestination(destination, entryName.substring(dirNameLen));
             FileUtils.ensureParentDirectory(zipDestination);
             try (InputStream inputStream = zipFile.getInputStream(zipEntry);
                  OutputStream outputStream = new FileOutputStream(zipDestination)) {
@@ -64,10 +79,10 @@ public class ZipUtils {
         ZipEntry entry;
         while((entry = inputStream.getNextEntry()) != null) {
             if(entry.isDirectory()) {
-                FileUtils.ensureDirectory(new File(destination, entry.getName()));
+                FileUtils.ensureDirectory(safeDestination(destination, entry.getName()));
                 continue;
             }
-            try(FileOutputStream fs = new FileOutputStream(new File(destination, entry.getName()))) {
+            try(FileOutputStream fs = new FileOutputStream(safeDestination(destination, entry.getName()))) {
                 IOUtils.copy(inputStream, fs);
             }
         }
