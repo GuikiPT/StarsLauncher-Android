@@ -8,12 +8,13 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- The name as plain text, not @string: Android's installer reads it from the update APK,
          and when it can't read that file's resources (the old update flow deletes the file
-         before the "App installed" screen) it showed "git.artdeell.mojo.MojoApplication",
-         the Application class, instead. Plain text needs no resources. -->
+         before the "App installed" screen) it showed the Application class instead. Plain text
+         needs no resources, and the class is a Stars one (StarsApplication), not Mojo's. -->
     <application
+        android:name="br.com.starspixelmon.launcher.StarsApplication"
         android:label="Stars Pixelmon"
         android:localeConfig="@xml/stars_locales"
-        tools:replace="android:label">
+        tools:replace="android:name,android:label">
         <!-- Sets Brazilian Portuguese as the app language on the first start. -->
         <provider
             android:name="br.com.starspixelmon.launcher.StarsStartup"
